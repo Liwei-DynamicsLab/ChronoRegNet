@@ -23,7 +23,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "source_data.csv"
-PALETTE = HERE.parents[3] / "packages/runtime/src/chronoregnet_runtime/palette.json"
+PALETTE = HERE.parents[2] / "packages/runtime/src/chronoregnet_runtime/palette.json"
 SOURCE_SHA256 = "d6254c6ffa0f990cee03a9b0629377d1bbf6a042a6a1b95de0655e044b966071"
 PALETTE_SHA256 = "8e01e73aba58b54db232d4e145a0b6474166a52814b28d37be24f5a3bd6437f5"
 PALETTE_VERSION = "stage1-config-2026-08-18-stage1-finalization-v1"

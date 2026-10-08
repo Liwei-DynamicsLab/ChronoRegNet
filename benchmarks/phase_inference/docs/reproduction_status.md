@@ -7,8 +7,10 @@
 | Cyclum | Author-selected final model refitted for 500 epochs | Current figures use the refit; the original untrained final-model output is historical |
 | CYCLOPS | Project PyTorch reimplementation used in the frozen experiment | It is not the original Julia execution route |
 
-`../methods/<method>/configs/selection.json` records the selected version and
-`../figures/RELEASE_STATUS.json` records scientific release limitations.
+`../methods/<method>/configs/selection.json` records the selected version.
+The scientific release remains on hold pending the exact-prior provenance and
+publication decision described here and in [the prior record](../priors/README.md).
+Technical figure QA does not lift that restriction.
 Method-specific large inputs and outputs are referenced through the submission
 archive rather than duplicated in the Git repository. A public data release
 has not yet been assigned.

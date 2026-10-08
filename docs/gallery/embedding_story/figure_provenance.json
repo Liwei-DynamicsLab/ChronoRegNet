@@ -8,7 +8,8 @@
     "sha256": "d6254c6ffa0f990cee03a9b0629377d1bbf6a042a6a1b95de0655e044b966071"
   },
   "palette": {
-    "path": "../../../shared/runtime/src/chronoregnet_runtime/palette.json",
+    "path": "../../../packages/runtime/src/chronoregnet_runtime/palette.json",
+    "original_path": "../../../shared/runtime/src/chronoregnet_runtime/palette.json",
     "size_bytes": 1579,
     "sha256": "8e01e73aba58b54db232d4e145a0b6474166a52814b28d37be24f5a3bd6437f5",
     "version": "stage1-config-2026-08-18-stage1-finalization-v1"
@@ -16,7 +17,10 @@
   "renderer": {
     "path": "render_embedding_story.py",
     "sha256": "99ab2155222141f8d1cc09eab1013feabf5cdabbdb48b8ee438e829f27a0df53",
-    "origin_sha256": "02a5f327895cf2fc31da9076f7511192b0dd9d059ab1b3cb2b04ac7842176cea"
+    "sha256_scope": "historical private renderer for the frozen figure",
+    "origin_sha256": "02a5f327895cf2fc31da9076f7511192b0dd9d059ab1b3cb2b04ac7842176cea",
+    "repository_before_relocation_sha256": "353395c41d9a50eac9caab5b123663a8530f9440d84a56b117ad3f642fb729d7",
+    "repository_sha256": "b4af2e4af8293f23af59eafbe84dfc680486ad3d03d1d4583c5d788021e7a4e1"
   },
   "historical_metadata": {
     "size_bytes": 6196,

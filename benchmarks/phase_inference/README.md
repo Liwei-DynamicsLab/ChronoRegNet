@@ -19,7 +19,7 @@ The author-selected Figure S2g uses four independently refitted ClockVAE runs wi
 
 ## Method audit status
 
-Seven local regression scripts pass; all four registered environments pass dependency imports. These checks do not establish clean installation or benchmark scientific validity. Cyclum now uses the author-selected 500-epoch formal refit and its registered evaluation. Tempo prior use is confirmed; exact project phase values and orientation-weight provenance remain unresolved. See `priors/README.md` for the distinction between fitting priors, post-prediction orientation and evaluation truths. See each method README and `figures/RELEASE_STATUS.json`.
+Seven local regression scripts pass; all four registered environments pass dependency imports. These checks do not establish clean installation or benchmark scientific validity. Cyclum now uses the author-selected 500-epoch formal refit and its registered evaluation. Tempo prior use is confirmed; exact project phase values and orientation-weight provenance remain unresolved. See `priors/README.md` for the distinction between fitting priors, post-prediction orientation and evaluation truths. See each method README and [reproduction status](docs/reproduction_status.md).
 
 [Reproduction status](docs/reproduction_status.md) identifies the selected
 version of each method, the separate official-method campaign and the remaining

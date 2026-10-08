@@ -10,6 +10,8 @@ points declared in `pyproject.toml` are `clockvae-train`, `clockvae-infer`, and
 `clockvae-pool`. Input and output requirements are in `input_contract.md`.
 Historical source candidates under `review_candidates/` are excluded from the
 distribution and must remain excluded from a public repository.
+The [encoder embedding figure](../../docs/gallery/embedding_story/README.md)
+is a separate render-only gallery asset, not part of the installable package.
 
 ## Execution scope
 

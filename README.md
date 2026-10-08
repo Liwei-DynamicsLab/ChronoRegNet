@@ -15,7 +15,7 @@ This repository is a **private code-release candidate**, not an approved public 
 | Compare GRN-inference methods | [GRN benchmark](benchmarks/grn_inference/README.md) | Frozen selected figures are distinct from a complete six-method rerun. |
 | Inspect real-liver validation | [Liver analysis](analyses/liver/README.md) | A portable end-to-end adapter and public data access remain open. |
 
-The independent installable projects are listed in [packages](packages/README.md). Shared execution code is in [runtime](packages/runtime/README.md). Benchmark scripts, registered figure data and figures are grouped under [benchmarks](benchmarks/README.md). The [reproducibility plan](docs/REPRODUCIBILITY_PLAN.md) separates available figure regeneration from model execution and unresolved input access.
+The independent installable projects are listed in [packages](packages/README.md). Shared execution code is in [runtime](packages/runtime/README.md). Benchmark scripts, registered figure data and figures are grouped under [benchmarks](benchmarks/README.md). The [figure gallery](docs/gallery/README.md) links selected descriptive figures to their source tables and renderers. The [reproducibility plan](docs/REPRODUCIBILITY_PLAN.md) separates available figure regeneration from model execution and unresolved input access.
 
 The terms Stage1 and Stage2 still describe the scientific order: phase inference precedes GRN inference. They are not repository directories. Historical paths in frozen evidence are preserved; their mapping to this layout remains in the internal provenance record.
 

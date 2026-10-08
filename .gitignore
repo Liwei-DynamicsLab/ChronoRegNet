@@ -59,10 +59,10 @@ RELEASE_STATUS.json
 /benchmarks/grn_inference/plotting/reproduced/
 
 /benchmarks/grn_inference/figures/evidence/resource_reference_layout/
-/packages/clockvae/figures/embedding_story/figure_manifest.json
-/packages/clockvae/figures/embedding_story/visual_qa_report.json
-/packages/clockvae/figures/embedding_story/decision.md
-/packages/clockvae/figures/embedding_story/render_stage1_embedding_story_strip.py
+/docs/gallery/embedding_story/figure_manifest.json
+/docs/gallery/embedding_story/visual_qa_report.json
+/docs/gallery/embedding_story/decision.md
+/docs/gallery/embedding_story/render_stage1_embedding_story_strip.py
 
 # Private frozen figure records; publish reviewed .public sidecars.
 /benchmarks/phase_inference/figures/evidence/figure_manifest.json

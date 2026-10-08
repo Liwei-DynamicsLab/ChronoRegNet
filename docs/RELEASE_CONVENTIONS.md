@@ -2,7 +2,7 @@
 
 ## Scope and review order
 
-Review root and shared contracts, Stage1, Stage2, benchmark/Stage1, benchmark/Stage2, biological validation, then manuscript figures. Review records must distinguish full content inspection, metadata checks, tests, scientific reconciliation, and clean-environment reproduction. A missing dependency or skipped test remains visible.
+Review root and shared contracts, ClockVAE, candidate-skeleton construction, CircaGRN, phase inference benchmarking, GRN inference benchmarking, biological validation, then manuscript figures. Review records must distinguish full content inspection, metadata checks, tests, scientific reconciliation, and clean-environment reproduction. A missing dependency or skipped test remains visible.
 
 ## Version and naming rules
 
@@ -13,7 +13,7 @@ Use short descriptive `snake_case` names for Python files, configuration files, 
 ## Scientific contracts
 
 - Preserve the existing colors in `packages/clockvae/src/chronoregnet_stage1/config.py`. The cross-language palette must match them. Continuous circadian phase is cyclic, with identical colors at 0 and 24 h; the six discrete ZT colors remain fixed.
-- The current Stage2 benchmark order is CircaGRN, CellOracle, Dictys, GENIE3, LINGER, SCODE. Subsets retain that order. Geneformer and scFoundation are excluded from the current comparison. The frozen `benchmark_method_display_order_v2.json` is the machine-readable authority; older eight-method prose is historical.
+- The current GRN benchmark order is CircaGRN, CellOracle, Dictys, GENIE3, LINGER, SCODE. Subsets retain that order. Geneformer and scFoundation are excluded from the current comparison. The frozen [method order](../benchmarks/grn_inference/plotting/method_order.json) is the machine-readable authority; older eight-method prose is historical.
 - Missing results remain missing in source data, ranks, normalization, and statistics. Display sentinels are annotations, not zero-valued observations. Global and ZT-resolved results must remain distinct; never synthesize Global results from ZT outputs.
 - Each formal stage retains editable SVG, publication PDF, 300-dpi white-background PNG, exact plotted data, a figure manifest, visual QA, and a recorded decision. Numeric or automated PASS does not replace actual figure inspection.
 - Keep biological sample time separate from predicted cell phase. Sampling ZT is not cell-level phase ground truth in the real-liver cohort.

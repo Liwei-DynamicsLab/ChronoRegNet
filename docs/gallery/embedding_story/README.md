@@ -9,9 +9,9 @@ model's one-angle circular latent variable.
 
 The frozen `checkpoint_figure.png`, `.svg`, and `.pdf` are retained unchanged.
 Their source and SHA-256 values are listed in `figure_provenance.json`. Its
-renderer hash records the original private snapshot; the relocated renderer
-only changes the palette lookup path, and its current hash is retained in the internal relocation record. The renderer
-checks the complete source and palette hashes and writes only to a
+historical renderer hash is retained separately from the relocated renderer
+hash; moving the file does not change the authorship of the frozen images. The
+renderer checks the complete source and palette hashes and writes only to a
 new output directory. It uses NumPy, pandas, Matplotlib, and Pillow. The
 direct package versions from the tested environment are recorded in
 `requirements.txt`; this is not a full environment lock or a clean-install
@@ -21,7 +21,7 @@ pandas 2.2.2, Matplotlib 3.10.8, and Pillow 12.3.0.
 From the repository root with the listed Python dependencies installed:
 
 ```powershell
-python packages/clockvae/figures/embedding_story/render_embedding_story.py --output ../embedding_story_render
+python docs/gallery/embedding_story/render_embedding_story.py --output ../embedding_story_render
 ```
 
 The command creates `visualization/` in that new directory, with PNG, SVG,
