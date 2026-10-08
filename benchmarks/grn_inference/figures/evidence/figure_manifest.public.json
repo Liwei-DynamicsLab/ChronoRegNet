@@ -1,0 +1,516 @@
+{
+  "status": "PASS",
+  "scope": "Frozen-table rendering only; no evaluation or fitting",
+  "scientific_claim": "Six-method Global and ZT-resolved edge recovery and conditional weight fidelity are shown separately.",
+  "figures": [
+    {
+      "scope": "global",
+      "stem": "performance_matrix",
+      "source": "global_performance_matrix.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "performance_matrix_0p5pct",
+      "source": "global_performance_matrix_0p5pct.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "sparsity_sensitivity",
+      "source": "global_sparsity_sensitivity.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "performance_radar",
+      "source": "global_performance_radar.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "edge_recovery_0p5pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "weight_fidelity_0p5pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "edge_recovery_1pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "weight_fidelity_1pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "edge_recovery_2pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "weight_fidelity_2pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "performance_matrix",
+      "source": "zt_resolved_performance_matrix.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "performance_matrix_0p5pct",
+      "source": "zt_resolved_performance_matrix_0p5pct.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "sparsity_sensitivity",
+      "source": "zt_resolved_sparsity_sensitivity.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "performance_radar",
+      "source": "zt_resolved_performance_radar.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "edge_recovery_0p5pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "weight_fidelity_0p5pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "edge_recovery_1pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "weight_fidelity_1pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "edge_recovery_2pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "zt_resolved",
+      "stem": "weight_fidelity_2pct",
+      "source": "fixed_density_per_ct.csv"
+    },
+    {
+      "scope": "global",
+      "stem": "dictys_pr_by_ct",
+      "source": "accepted Dictys threshold curves; copied unchanged"
+    }
+  ],
+  "methods": [
+    "CircaGRN",
+    "CellOracle",
+    "Dictys",
+    "GENIE3",
+    "LINGER",
+    "SCODE"
+  ],
+  "simulation_seed": 42,
+  "independent_seed_count": 1,
+  "inputs": [
+    {
+      "path": "benchmark/stage2/plotting/input_snapshot/previous_aggregate.csv",
+      "bytes": 7580,
+      "sha256": "43be8b9f09514cf689b8bb01088bb56bdc50e1ad7135974ddac5c62143e8f8a7",
+      "copied_to": "previous_aggregate.csv"
+    },
+    {
+      "path": "benchmark/stage2/plotting/input_snapshot/previous_per_ct.csv",
+      "bytes": 42525,
+      "sha256": "b89230fc9200cd1ce8c6d68ec20735d8cb391ed13c172767c14e0feef2099446",
+      "copied_to": "previous_per_ct.csv"
+    },
+    {
+      "path": "benchmark/stage2/plotting/input_snapshot/global_per_ct.csv",
+      "bytes": 11883,
+      "sha256": "1ca29c43a3412e21582742e627d86ce8b3b2b59db65591df8c6cfd5932d2df87",
+      "copied_to": "global_per_ct.csv"
+    },
+    {
+      "path": "benchmark/stage2/plotting/input_snapshot/global_ranking_per_ct.csv",
+      "bytes": 2172,
+      "sha256": "cba915c01e7699406beda4a818a8e9f77a459f0b7c4cf76cc8fbe38004b3b2c7",
+      "copied_to": "global_ranking_per_ct.csv"
+    },
+    {
+      "path": "benchmark/stage2/plotting/input_snapshot/global_high_confidence_macro.csv",
+      "bytes": 2546460,
+      "sha256": "aa182d7df47aeb8784644635078a10307aecc897ec2b966e7d8d9433cd1ed100",
+      "copied_to": "global_high_confidence_macro.csv"
+    },
+    {
+      "path": "benchmark/stage2/plotting/input_snapshot/previous_radar.csv",
+      "bytes": 18365,
+      "sha256": "c6ce63cdab906299e2b1a73399b8cb4d7c7cf17b94c779136945de8985ed012d",
+      "copied_to": "previous_radar.csv"
+    },
+    {
+      "path": "sha256:d6846eb7ae0e9e3842241430f602dc8ea6c686924de90112fb902c2a005f5d2d",
+      "bytes": 80951,
+      "sha256": "d6846eb7ae0e9e3842241430f602dc8ea6c686924de90112fb902c2a005f5d2d"
+    },
+    {
+      "path": "benchmark/stage2/figures/global/dictys_pr_by_ct.svg",
+      "bytes": 97685,
+      "sha256": "49a9ffc454f21c7f7a388703b5d2443aebb07bedea017b32b7e96212a8a5ed7c"
+    },
+    {
+      "path": "benchmark/stage2/figures/global/dictys_pr_by_ct.pdf",
+      "bytes": 44797,
+      "sha256": "624daf4cddf73e456db1336b7d90dcea2f0f40f388748fd27db47b2f08e4dbc0"
+    }
+  ],
+  "palette": {
+    "path": "benchmark/stage2/plotting/palette.json",
+    "sha256": "8e01e73aba58b54db232d4e145a0b6474166a52814b28d37be24f5a3bd6437f5",
+    "version": "stage1-config-2026-08-18-stage1-finalization-v1"
+  },
+  "method_palette": {
+    "path": "benchmark/stage2/plotting/input_snapshot/method_colors.json",
+    "sha256": "c9968c84a8718820cbbe6287ab0a52e53b3df0e84f752ed28421cc27f21fd0e1"
+  },
+  "implementation": "Original matrix/radar/profile functions from v12 and its frozen v1-v3 dependencies",
+  "matrix": "Area encodes min-max benefit; color encodes dense rank. CT-summed GT hits retained as in the original matrix.",
+  "radar": "Per metric and density, lower errors map outward via 1 - (x-min)/(max-min); other metrics map outward via (x-min)/(max-min). Six methods share one scale.",
+  "bars": "Equal-weight CT means and all four CT markers; ZT metrics retain their registered within-CT aggregation.",
+  "reference": "Gray dashed line is the CircaGRN CT mean, not a significance threshold.",
+  "inference_limits": [
+    "Weight errors are conditional on recovered true edges.",
+    "CTs are not independent simulation replicates.",
+    "No significance test or composite/radar-area score."
+  ],
+  "resource_comparison_updated": false,
+  "manuscript_ppt_updated": false,
+  "plotting_code_sha256": "84ac2fc1f3be9a6164cb4de70ccb388866906179582fa7697ba1f5f87ff8b1de",
+  "output_files": [
+    {
+      "path": "figures\\global\\dictys_pr_by_ct.pdf",
+      "bytes": 44797,
+      "sha256": "624daf4cddf73e456db1336b7d90dcea2f0f40f388748fd27db47b2f08e4dbc0"
+    },
+    {
+      "path": "figures\\global\\dictys_pr_by_ct.png",
+      "bytes": 80951,
+      "sha256": "d6846eb7ae0e9e3842241430f602dc8ea6c686924de90112fb902c2a005f5d2d"
+    },
+    {
+      "path": "figures\\global\\dictys_pr_by_ct.svg",
+      "bytes": 97685,
+      "sha256": "49a9ffc454f21c7f7a388703b5d2443aebb07bedea017b32b7e96212a8a5ed7c"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_0p5pct.pdf",
+      "bytes": 61792,
+      "sha256": "60ef7b4de559098d256605f95ddd097c01bd83b2add7c763e81013f47ba19a1f"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_0p5pct.png",
+      "bytes": 219361,
+      "sha256": "b3fa03a9869885f37fac6734fed41c64a0fc279044cc25934e8cc2e31e4a7713"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_0p5pct.svg",
+      "bytes": 86945,
+      "sha256": "54eeec6904884ac2579f4be533fd5bc09c086dba042981fc647884b63698a188"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_1pct.pdf",
+      "bytes": 66374,
+      "sha256": "7a7a2e8760e3719e8be6bc195ae06f1af6bf972ac8827b0696d6d5225ae110bd"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_1pct.png",
+      "bytes": 215323,
+      "sha256": "cb826a5d79af01e8e0ce8df0968847172d879489f7c340cb61eb9993bff8588d"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_1pct.svg",
+      "bytes": 98000,
+      "sha256": "5cfc623e31523af0469a0b51a51c9796d0ae21913c3de4a5f92d7f898be89139"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_2pct.pdf",
+      "bytes": 73295,
+      "sha256": "7ae836d17a0efab1fb9023d770e6583fa2d5aa5dbb4b19ea0a52245ac7eecdab"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_2pct.png",
+      "bytes": 207908,
+      "sha256": "e745323dd0822808e515ab7d1803b020a3ca5416783fac76e38357f61c7e43fd"
+    },
+    {
+      "path": "figures\\global\\edge_recovery_2pct.svg",
+      "bytes": 122210,
+      "sha256": "29fe8992ac50c4533ef277fcfe5c019de9789ac82bcb1bdfd08fe1fc6b5b305a"
+    },
+    {
+      "path": "figures\\global\\performance_matrix.pdf",
+      "bytes": 82727,
+      "sha256": "73e013874812c52858fc9a36e990c6ac0a694a9883850a7b50a1bdff5696de1a"
+    },
+    {
+      "path": "figures\\global\\performance_matrix.png",
+      "bytes": 629567,
+      "sha256": "185d2b4b410bb4af93d61fef1f31bf40b557e1d3b9e221d78cb2e9637ce483ed"
+    },
+    {
+      "path": "figures\\global\\performance_matrix.svg",
+      "bytes": 141409,
+      "sha256": "1927565c9c7a691f5bf692e84c05b08a7cdd0970e06215c0c396a194aeb756d5"
+    },
+    {
+      "path": "figures\\global\\performance_matrix_0p5pct.pdf",
+      "bytes": 62264,
+      "sha256": "f87e22b672f0bbe64eff8a30254afc99ad42e82f5cef15853a62f9784718b493"
+    },
+    {
+      "path": "figures\\global\\performance_matrix_0p5pct.png",
+      "bytes": 322121,
+      "sha256": "e6f1a8ad7ee9babf78bbad57d32ce71737f54f1460b0a87a0a8e7160752fbb8c"
+    },
+    {
+      "path": "figures\\global\\performance_matrix_0p5pct.svg",
+      "bytes": 66768,
+      "sha256": "1ac14a4b425afc9f66581dc6c3fe7bb14a69fef3bc310968a47df9c151577c72"
+    },
+    {
+      "path": "figures\\global\\performance_radar.pdf",
+      "bytes": 51419,
+      "sha256": "59c2a7be879e8331d17e4b7da30a832628dac827e258deeb2bd3e765fb98ee76"
+    },
+    {
+      "path": "figures\\global\\performance_radar.png",
+      "bytes": 368134,
+      "sha256": "6b636306f7a19ef39a212360e749cb72211302050ff56b481f5055db88b21983"
+    },
+    {
+      "path": "figures\\global\\performance_radar.svg",
+      "bytes": 67914,
+      "sha256": "86bb525f75c42b453a8c5dcc89d952e90264a0c34ef02203c051a40a5ae9d04e"
+    },
+    {
+      "path": "figures\\global\\sparsity_sensitivity.pdf",
+      "bytes": 50534,
+      "sha256": "a5934b0eb1bd01fc1eefba85800bdddcca8f77864b89b33504afd1b5e292a19b"
+    },
+    {
+      "path": "figures\\global\\sparsity_sensitivity.png",
+      "bytes": 188182,
+      "sha256": "cd300695cafcb3096a0ab0732e7649d14592ccdad7b963d7612890144cf74038"
+    },
+    {
+      "path": "figures\\global\\sparsity_sensitivity.svg",
+      "bytes": 45445,
+      "sha256": "bac137d344d1c639e9068b8a2a856f5a84402f9f4979760eb6a7c6468155b6e7"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_0p5pct.pdf",
+      "bytes": 45592,
+      "sha256": "25461b384178aa1f655988b2570ee2ab16f825306aaa642139d75ace4b33647d"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_0p5pct.png",
+      "bytes": 86291,
+      "sha256": "73f70bb93d6f9c22f96ceb31a45b02a6dd986ccb3185c3f972dec7306dc3f584"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_0p5pct.svg",
+      "bytes": 40449,
+      "sha256": "9a5509207e3ec984ed891e3134d1007bce62a3c669e6542154206d448ed65241"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_1pct.pdf",
+      "bytes": 44889,
+      "sha256": "2b4a0d8ad35eeef5874bc19944988d7fc352f17336c013565be48e8acac584de"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_1pct.png",
+      "bytes": 84280,
+      "sha256": "37966ff8bca4e1126549e5c2958cdcc14d88bb11572489e01a336c019d8251e7"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_1pct.svg",
+      "bytes": 40419,
+      "sha256": "8a1ae941fd4e5420fb1c8de64a0b195f235d7d269ce34b7116eec45c6e7ad9d6"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_2pct.pdf",
+      "bytes": 45290,
+      "sha256": "e2d4b1723525a12fc0dd232977a8f37671405d36a1886c468f4161c1cd3086f2"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_2pct.png",
+      "bytes": 84940,
+      "sha256": "4277cd9acdc0133c39da0e9ed2f8419f2f265521d95f345ce8a28b8846bb879b"
+    },
+    {
+      "path": "figures\\global\\weight_fidelity_2pct.svg",
+      "bytes": 40396,
+      "sha256": "cdc52db692631e5af77a88025f15343512541c3294492d74caabe8814646e433"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_0p5pct.pdf",
+      "bytes": 57584,
+      "sha256": "44ef36d87674fabcd9c3ecb4ad8915756797aa01a5e4355e0e0f14c7a64b7317"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_0p5pct.png",
+      "bytes": 106525,
+      "sha256": "54ec6a588482fbe169cf7c50db2556b12d9dceb5f2881b88ffd759a8b3550e46"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_0p5pct.svg",
+      "bytes": 56923,
+      "sha256": "5dcc384a30046342bb478602c1b1ff9859e39be8c9ba5fb550e0ec8192aac696"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_1pct.pdf",
+      "bytes": 56779,
+      "sha256": "9771dc1d7a90d183a5007dac2a948e6be2400d34d28e693df929d6b10ad11eb7"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_1pct.png",
+      "bytes": 101990,
+      "sha256": "4ead9098cb0e2741ad051ed06864dd848fda777cb861032fe8bf35712f5f6fc2"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_1pct.svg",
+      "bytes": 58226,
+      "sha256": "7bf862eaefa0b006f20afe43e8c3f22293adb0c4242d7fb9923899e0f913b2c0"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_2pct.pdf",
+      "bytes": 55978,
+      "sha256": "9f4c75a798bb6755ef7f98bacc77ea3001c1fcb99572e014a3f42955fe3ed094"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_2pct.png",
+      "bytes": 101071,
+      "sha256": "fc7cdc95453509266bb52f56bb2fbdd36a77a118781c86dc0db0ed30244a72ed"
+    },
+    {
+      "path": "figures\\zt_resolved\\edge_recovery_2pct.svg",
+      "bytes": 56969,
+      "sha256": "b056f03c53bd9284687fa7ebc837719ae4d1a37dfb2df7232471b8e85adfb2f3"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_matrix.pdf",
+      "bytes": 82879,
+      "sha256": "d5f8512ae0cad5da592163ebcb281ce8c553a371d245f298df038aa6e3a80b3a"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_matrix.png",
+      "bytes": 635461,
+      "sha256": "e2c9a431096c173a43261b8ffd805e2cfb072656da53169fb242f334ae203ebe"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_matrix.svg",
+      "bytes": 141493,
+      "sha256": "5652484a083784e4d9b6155b77eee9dee9ba5c54cab8bfe5769656b8d6033a58"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_matrix_0p5pct.pdf",
+      "bytes": 62390,
+      "sha256": "49bfa41a19945c788df24a65b7a6abad73437a86fc681161cf6a7469feba5b13"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_matrix_0p5pct.png",
+      "bytes": 324456,
+      "sha256": "091d902667f7255c4bd356a1812e9d3d6eb71cbc2537109506d5f585f377169c"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_matrix_0p5pct.svg",
+      "bytes": 66892,
+      "sha256": "aac3137c727ce9c17be507786eb92934d8d1f9540aefe9d8fda409a41743f38a"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_radar.pdf",
+      "bytes": 52015,
+      "sha256": "37cf0a60e6617b09667ae03e38521c10f5b8e9cfde5ae34a2d2a5ec4f1cb890a"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_radar.png",
+      "bytes": 350280,
+      "sha256": "5fb6c943205112032a93a9d3a97b843e7c539cfeed47f101490352209c37d84f"
+    },
+    {
+      "path": "figures\\zt_resolved\\performance_radar.svg",
+      "bytes": 67943,
+      "sha256": "716fcd3b37f4093249378a6999e90cde7c05c4a27c1159a945ea7b07d77fe39c"
+    },
+    {
+      "path": "figures\\zt_resolved\\sparsity_sensitivity.pdf",
+      "bytes": 51863,
+      "sha256": "8084e7a0c52b7e88a6bedc71a3c01d84877d791b4490468f574895ee2db075c5"
+    },
+    {
+      "path": "figures\\zt_resolved\\sparsity_sensitivity.png",
+      "bytes": 175088,
+      "sha256": "271dd1d8fa6526c7e889404bb3176fcac7eba0ed1461241a4d39bd550e5abedb"
+    },
+    {
+      "path": "figures\\zt_resolved\\sparsity_sensitivity.svg",
+      "bytes": 46109,
+      "sha256": "1dc6795c4d086a5debf5d4bac97fed9ac3ed161a4d8975e09e0cbbee524c00ad"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_0p5pct.pdf",
+      "bytes": 47093,
+      "sha256": "b95907eac75fd7613c8bc3e2d7babbc1fbf0d9e94ef9376eae9d669a39822293"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_0p5pct.png",
+      "bytes": 90220,
+      "sha256": "4617e32ee2959eb4e058f21d37889811a1d284628020556a306eb1310acda8da"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_0p5pct.svg",
+      "bytes": 40462,
+      "sha256": "b86ed9ac635cf7ea31c1ab460244f79fc039884a8009381938fa4676cd3a01cc"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_1pct.pdf",
+      "bytes": 46396,
+      "sha256": "aff467ea0205a15ecb2ed78aab0eb916336cc0c5335f899ce25290455a2a3f2f"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_1pct.png",
+      "bytes": 87931,
+      "sha256": "c5ff3145070f38352188801f1d685a707797e9bed5aa407d9391e385e7f8e6c4"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_1pct.svg",
+      "bytes": 40424,
+      "sha256": "d57b75ceac1c9b68ebf1a7cf731ac88a3a5d918335f101afb0ba8a76427643af"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_2pct.pdf",
+      "bytes": 46930,
+      "sha256": "d355b89249ae766fd7a88c08862657a4be1bd395a05dc8c234fdbe714a06f0b6"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_2pct.png",
+      "bytes": 93686,
+      "sha256": "9f172fe09489a9fea0da47d6492613d97c7438849b2e15fb88a01bc781b4df62"
+    },
+    {
+      "path": "figures\\zt_resolved\\weight_fidelity_2pct.svg",
+      "bytes": 40417,
+      "sha256": "2dd78a4f44fc8cee056ce50abf3a510ce84c8cc0a7cbf950dd3bcff8045a723f"
+    }
+  ],
+  "visual_decision": "PASS",
+  "reviewed_at_utc": "2026-09-30T06:40:35.412902+00:00"
+}

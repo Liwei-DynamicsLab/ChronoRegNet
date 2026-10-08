@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronoregnet-stage2"
+version = "0.1.0rc1"
+description = "Continuous periodic gene regulatory network inference"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "chronoregnet-runtime==0.1.0rc1",
+  "numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "scikit-learn>=1.3", "torch>=2.2"
+]
+
+[project.scripts]
+chronoregnet-stage2 = "stage2.run_stage2:main"
+chronoregnet-stage2-check = "stage2.check_inputs:main"
+chronoregnet-bootstrap = "stage2.bootstrap_edges:main"
+chronoregnet-export = "stage2.export_edges:main"
+chronoregnet-recover = "stage2.recover_interruption:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["stage2*"]

@@ -1,0 +1,83 @@
+{
+  "upstream": "https://github.com/KChen-lab/Cyclum",
+  "license": "MIT",
+  "license_file": "vendor/LICENSE",
+  "copyright_preserved": true,
+  "source_modifications": false,
+  "full_vendor_review": "FULL_FILE_READING_COMPLETE_WITH_KNOWN_LIMITATIONS",
+  "git_upload": "EXCLUDED_PENDING_RUNTIME_AND_RELEASE_GATES",
+  "files": [
+    {
+      "path": "vendor/cyclum/__init__.py",
+      "bytes": 123,
+      "sha256": "06dbec16ff8cc173055011b09589eef4ed37d8369b84210ec394845d626acf7a"
+    },
+    {
+      "path": "vendor/cyclum/evaluation.py",
+      "bytes": 2619,
+      "sha256": "6f5ef0e63cbfbfb64bb53132b956a77d0ecd60e5c68a56d93629677530c0fb93"
+    },
+    {
+      "path": "vendor/cyclum/hdfrw.py",
+      "bytes": 1710,
+      "sha256": "8cb6c33557f143da83a9fa28ef39631f030cdfcae80cd12c69356e8d33f66329"
+    },
+    {
+      "path": "vendor/cyclum/illustration.py",
+      "bytes": 6245,
+      "sha256": "15112d00919cf191a6fe56b5ee1f50b16f43b3b0008f865264d7b20c28c07b85"
+    },
+    {
+      "path": "vendor/cyclum/models/__init__.py",
+      "bytes": 28,
+      "sha256": "40e9bb89c446f14e380a42a1cf6b5096a477ad9cef506c2cf0ccde519e037d67"
+    },
+    {
+      "path": "vendor/cyclum/models/ae.py",
+      "bytes": 15809,
+      "sha256": "78eee92695ed6a4ea64bdf78cbb1b3216dda1d2889961d6f0b3cb877053d0d72"
+    },
+    {
+      "path": "vendor/cyclum/models/misc.py",
+      "bytes": 4438,
+      "sha256": "ba115b88ae28758db1fda37e2d1d2eddddf9880ff8481701023dc11aa9dc474f"
+    },
+    {
+      "path": "vendor/cyclum/models/zipae.py",
+      "bytes": 6808,
+      "sha256": "03bed2f6d1444df589eb185bf3569c2cad8e16105203dde9cb5a508cdc8092fe"
+    },
+    {
+      "path": "vendor/cyclum/postproc.py",
+      "bytes": 2570,
+      "sha256": "f9c609165b572713dbb315500f9b8c160928b8c9fce9518892b17ff0d29a6dfb"
+    },
+    {
+      "path": "vendor/cyclum/tuning.py",
+      "bytes": 7037,
+      "sha256": "c3001cf070055015476ddd1902181317fdeab9a7a6d2cd0e34e81077323bd8c4"
+    },
+    {
+      "path": "vendor/cyclum/writer.py",
+      "bytes": 2797,
+      "sha256": "041261954f2bce46006dca8014e659db4c18246a940e280ff2065bad1bfeebbe"
+    },
+    {
+      "path": "vendor/LICENSE",
+      "bytes": 1066,
+      "sha256": "75ff286add864453c15eae39025806e06f5369c07b4b10216e8b5f69ebb45a70"
+    },
+    {
+      "path": "vendor/README.md",
+      "bytes": 6590,
+      "sha256": "b19bc0abbf976a957b0d8c84fff7394aeefb7115cb1fd3b12de8768df9363400"
+    },
+    {
+      "path": "vendor/setup.py",
+      "bytes": 821,
+      "sha256": "20acd0541961c1a731a18ed58734e8da39e96dc29ed0a132f5307f06ab235a2a"
+    }
+  ],
+  "full_clean_install": false,
+  "review_evidence": "Submission archive: docs/release_review/benchmark_closeout/vendor_review_zh.md"
+}

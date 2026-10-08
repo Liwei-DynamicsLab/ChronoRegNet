@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "document_role": "reference_contract_not_executable_configuration",
+  "public_liver_pipeline": false,
+  "authoritative_result": "target_aligned_stage1_and_matched_stage2_selected_2026-10-03",
+  "historical_result": "standardized_target_comparison_only",
+  "cohort": {
+    "condition": "WT",
+    "cells": 20753,
+    "sample_zt_hours": [
+      2,
+      6,
+      10,
+      14,
+      18,
+      22
+    ],
+    "stage1_cell_types": [
+      "Hep.PV",
+      "Hep.CV",
+      "Endothelial",
+      "Kupffer cells",
+      "Fibroblasts",
+      "Lymphocytes",
+      "Cholangiocytes"
+    ],
+    "stage2_cell_types": [
+      "Hep.PV",
+      "Hep.CV",
+      "Endothelial",
+      "Kupffer cells",
+      "Fibroblasts"
+    ]
+  },
+  "axes": {
+    "stage1_rna_features": 2000,
+    "stage1_atac_gene_activity_features": 2000,
+    "stage2_genes": 16437,
+    "stage2_motif_qualified_tfs": 451,
+    "candidate_tfs_per_target_maximum": 20,
+    "cell_order": "identical across H5AD, phase, KNN, RNA and fixed Stage2 inputs"
+  },
+  "phase": {
+    "predicted_hours_interval": "[0,24)",
+    "predicted_radians_interval": "[0,2*pi)",
+    "kappa": "positive model concentration; not calibrated accuracy",
+    "sample_zt": "collection label; not independent single-cell phase truth",
+    "training_label_use": "sample ZT participates in the frozen training objective"
+  },
+  "pooling": {
+    "neighbor_count_excluding_self": 30,
+    "pool_size_including_self": 31,
+    "constraints": [
+      "exclude self from neighbor indices",
+      "unique neighbors in each row",
+      "preserve cell identity"
+    ]
+  },
+  "stage2": {
+    "primary_checkpoint": "module_b/latest.pt",
+    "primary_checkpoint_epoch": 500,
+    "diagnostic_checkpoint": "best_train_nll.pt",
+    "continuous_phase": true,
+    "phase_window_skeleton": false,
+    "export_phase_grid_size": 96,
+    "sparsities": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "expression_jitter": "declared unclipped Gaussian jitter; retain frozen construction parameters"
+  },
+  "programs": {
+    "light_hours": "[8,20)",
+    "dark_hours": "[20,24) union [0,8)",
+    "edge_assignment": "analytic phase of the largest absolute first-harmonic weight",
+    "edge_strength": "cycle RMS",
+    "tf_assignment": "larger aggregate light or dark strength",
+    "activity_curve": "log2(phase-wise retained target count + 1)"
+  },
+  "visualization_bundle": [
+    "checkpoint_figure.svg",
+    "checkpoint_figure.pdf",
+    "checkpoint_figure.png",
+    "source_data.csv",
+    "figure_manifest.json",
+    "visual_qa_report.json",
+    "decision.md"
+  ],
+  "data_access": {
+    "accession": null,
+    "download_url": null,
+    "redistribution_cleared": false
+  },
+  "evidence": {
+    "frozen_chain_status": "PASS",
+    "frozen_chain_checks": 55,
+    "selected_source_candidates": 29,
+    "additional_registered_helper_files": 2,
+    "source_hash_scope": "all selected source copies rehashed locally",
+    "reference_data_hash_scope": "historical standardized-target chain copied from prior frozen audit; not rehashed here",
+    "selected_target_aligned_reference_manifest": "LOCAL_IDENTITIES_VERIFIED_PUBLIC_ACCESS_PENDING",
+    "selected_target_aligned_reference_file": "selected_reference_files.tsv",
+    "selected_target_aligned_reference_files": 126,
+    "selected_target_aligned_reference_bytes": 5742413914
+  }
+}

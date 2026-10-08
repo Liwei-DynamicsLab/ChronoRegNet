@@ -1,0 +1,115 @@
+{
+  "technical_status": "PASS",
+  "manual_review_status": "PASS",
+  "old_method_metric_checks": 105,
+  "radar_direction_checks": 42,
+  "old_radar_raw_values_unchanged": 105,
+  "reference_lines": 42,
+  "png_dpi": 300,
+  "methods": [
+    "CircaGRN",
+    "CellOracle",
+    "Dictys",
+    "GENIE3",
+    "LINGER",
+    "SCODE"
+  ],
+  "status": "PASS",
+  "reviewed_at_utc": "2026-09-30T06:40:35.412902+00:00",
+  "review_method": "Attended image-tool inspection: all four matrices individually; other panels in full-size views and five contact sheets.",
+  "old_radar_display_max_absolute_difference": 3.47499806707674e-14,
+  "reviewed_images": [
+    {
+      "path": "figures/global/dictys_pr_by_ct.png",
+      "sha256": "d6846eb7ae0e9e3842241430f602dc8ea6c686924de90112fb902c2a005f5d2d"
+    },
+    {
+      "path": "figures/global/edge_recovery_0p5pct.png",
+      "sha256": "b3fa03a9869885f37fac6734fed41c64a0fc279044cc25934e8cc2e31e4a7713"
+    },
+    {
+      "path": "figures/global/edge_recovery_1pct.png",
+      "sha256": "cb826a5d79af01e8e0ce8df0968847172d879489f7c340cb61eb9993bff8588d"
+    },
+    {
+      "path": "figures/global/edge_recovery_2pct.png",
+      "sha256": "e745323dd0822808e515ab7d1803b020a3ca5416783fac76e38357f61c7e43fd"
+    },
+    {
+      "path": "figures/global/performance_matrix.png",
+      "sha256": "185d2b4b410bb4af93d61fef1f31bf40b557e1d3b9e221d78cb2e9637ce483ed"
+    },
+    {
+      "path": "figures/global/performance_matrix_0p5pct.png",
+      "sha256": "e6f1a8ad7ee9babf78bbad57d32ce71737f54f1460b0a87a0a8e7160752fbb8c"
+    },
+    {
+      "path": "figures/global/performance_radar.png",
+      "sha256": "6b636306f7a19ef39a212360e749cb72211302050ff56b481f5055db88b21983"
+    },
+    {
+      "path": "figures/global/sparsity_sensitivity.png",
+      "sha256": "cd300695cafcb3096a0ab0732e7649d14592ccdad7b963d7612890144cf74038"
+    },
+    {
+      "path": "figures/global/weight_fidelity_0p5pct.png",
+      "sha256": "73f70bb93d6f9c22f96ceb31a45b02a6dd986ccb3185c3f972dec7306dc3f584"
+    },
+    {
+      "path": "figures/global/weight_fidelity_1pct.png",
+      "sha256": "37966ff8bca4e1126549e5c2958cdcc14d88bb11572489e01a336c019d8251e7"
+    },
+    {
+      "path": "figures/global/weight_fidelity_2pct.png",
+      "sha256": "4277cd9acdc0133c39da0e9ed2f8419f2f265521d95f345ce8a28b8846bb879b"
+    },
+    {
+      "path": "figures/zt_resolved/edge_recovery_0p5pct.png",
+      "sha256": "54ec6a588482fbe169cf7c50db2556b12d9dceb5f2881b88ffd759a8b3550e46"
+    },
+    {
+      "path": "figures/zt_resolved/edge_recovery_1pct.png",
+      "sha256": "4ead9098cb0e2741ad051ed06864dd848fda777cb861032fe8bf35712f5f6fc2"
+    },
+    {
+      "path": "figures/zt_resolved/edge_recovery_2pct.png",
+      "sha256": "fc7cdc95453509266bb52f56bb2fbdd36a77a118781c86dc0db0ed30244a72ed"
+    },
+    {
+      "path": "figures/zt_resolved/performance_matrix.png",
+      "sha256": "e2c9a431096c173a43261b8ffd805e2cfb072656da53169fb242f334ae203ebe"
+    },
+    {
+      "path": "figures/zt_resolved/performance_matrix_0p5pct.png",
+      "sha256": "091d902667f7255c4bd356a1812e9d3d6eb71cbc2537109506d5f585f377169c"
+    },
+    {
+      "path": "figures/zt_resolved/performance_radar.png",
+      "sha256": "5fb6c943205112032a93a9d3a97b843e7c539cfeed47f101490352209c37d84f"
+    },
+    {
+      "path": "figures/zt_resolved/sparsity_sensitivity.png",
+      "sha256": "271dd1d8fa6526c7e889404bb3176fcac7eba0ed1461241a4d39bd550e5abedb"
+    },
+    {
+      "path": "figures/zt_resolved/weight_fidelity_0p5pct.png",
+      "sha256": "4617e32ee2959eb4e058f21d37889811a1d284628020556a306eb1310acda8da"
+    },
+    {
+      "path": "figures/zt_resolved/weight_fidelity_1pct.png",
+      "sha256": "c5ff3145070f38352188801f1d685a707797e9bed5aa407d9391e385e7f8e6c4"
+    },
+    {
+      "path": "figures/zt_resolved/weight_fidelity_2pct.png",
+      "sha256": "9f172fe09489a9fea0da47d6492613d97c7438849b2e15fb88a01bc781b4df62"
+    }
+  ],
+  "checks": [
+    "Labels and axes readable",
+    "No visible collisions",
+    "Original matrix layout retained",
+    "All six methods present",
+    "CircaGRN reference lines visible",
+    "Raw error curves distinct from radar benefits"
+  ]
+}

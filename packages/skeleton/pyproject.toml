@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circagrn-skeleton"
+version = "0.1.2"
+description = "Result-blind candidate-edge skeleton construction for CircaGRN"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "chronoregnet-runtime==0.1.0rc1",
+  "anndata>=0.10",
+  "h5py>=3.9",
+  "matplotlib>=3.7",
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+]
+
+[project.scripts]
+circagrn-skeleton = "circagrn_skeleton.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

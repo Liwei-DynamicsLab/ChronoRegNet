@@ -1,0 +1,35 @@
+{
+  "method": "tempo",
+  "results_location": "Submission archive: benchmark/stage1/methods/tempo/results/",
+  "publication_ready": false,
+  "code_review": "STANDARDIZED_CPU_ONLY_RERUN_PASS",
+  "input_sizes": [
+    60,
+    600,
+    6000,
+    10000
+  ],
+  "results_scope": "Frozen input-size experiment",
+  "training_cost_comparable": false,
+  "environment_imports": "PASS_CURRENT_REGISTERED_ENVIRONMENT",
+  "clean_install": "NOT_VERIFIED",
+  "frozen_results_modified": false,
+  "candidate_behavior_changed": true,
+  "protocol_status": "EXACT_PRIOR_ORIGIN_UNRECOVERABLE_PUBLICATION_DECISION_REQUIRED",
+  "prior_concentration_column": "IGNORED_BY_PINNED_TEMPO_IMPLEMENTATION",
+  "selected_vendor_files_read": 23,
+  "vendor_runtime_acceptance": "KNOWN_LIMITATIONS",
+  "native_evidence_gate": {
+    "n_00060": false,
+    "n_00600": false,
+    "n_06000": true,
+    "n_10000": true
+  },
+  "native_reporting_policy": "DISCLOSE_60_AND_600_AS_EXPLORATORY_INTERMEDIATE_POSTERIORS",
+  "archived_loss_argmin_agreement": "EIGHT_OF_EIGHT",
+  "upstream_implementation_modified": false,
+  "prediction_parity": "FOUR_OF_FOUR_SHA256_IDENTICAL",
+  "evaluation_parity": "FOUR_OF_FOUR_EXACT",
+  "resource_protocol": "CPU_ONLY_GPU_SAMPLING_DISABLED",
+  "standardized_rerun": true
+}

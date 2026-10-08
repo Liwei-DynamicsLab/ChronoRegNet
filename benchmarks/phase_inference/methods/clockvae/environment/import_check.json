@@ -1,0 +1,11 @@
+{
+  "python": "3.10.20",
+  "imports": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.2",
+    "pandas": "2.3.3",
+    "torch": "2.6.0+cu124"
+  },
+  "packages": 156,
+  "status": "CURRENT_REGISTERED_ENVIRONMENT_IMPORT_PASS_NOT_CLEAN_INSTALL"
+}

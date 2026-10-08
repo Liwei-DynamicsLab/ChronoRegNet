@@ -1,0 +1,15 @@
+{
+  "status": "LOCAL_ARCHIVE_ONLY",
+  "data_release_published": false,
+  "stage_manifest": "../../../data/manifest.json",
+  "files": [
+    {
+      "bytes": 57661480,
+      "sha256": "2b471d6ae9f263a1cf02aff872854e86feb6a1863c64d609363151b980e61873",
+      "role": "Frozen benchmark checkpoint",
+      "public_download_url": null,
+      "redistribution_status": "NOT_CLEARED"
+    }
+  ],
+  "note": "Checkpoint is identified by size and SHA-256; shared inputs are not duplicated per method."
+}

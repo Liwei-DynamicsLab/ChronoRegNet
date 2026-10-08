@@ -1,0 +1,202 @@
+{
+  "storage": "Submission archive only",
+  "files": [
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT1/ZT0/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT1/ZT0/genie3_native.csv",
+      "bytes": "13658847",
+      "sha256": "c6e0fa01d5001ee2da0cb9fc7f6975b793075d1cf91c2d3d3010f938b98b3872",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT1/ZT4/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT1/ZT4/genie3_native.csv",
+      "bytes": "13607672",
+      "sha256": "ca4f86a25f4f781549550afd57b580932a94a27c47886742afafd37e54b5cc93",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT1/ZT8/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT1/ZT8/genie3_native.csv",
+      "bytes": "13578038",
+      "sha256": "2cc2f421e7a7c844ffe436a7b1d8b81b3549233ab4da56ce7bd972232748de1d",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT1/ZT12/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT1/ZT12/genie3_native.csv",
+      "bytes": "13659851",
+      "sha256": "0641118c06450dca1b7ba6955118039d45969da57b25d8fc5e343ebfb8923886",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT1/ZT16/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT1/ZT16/genie3_native.csv",
+      "bytes": "13680971",
+      "sha256": "031e16c9d44f3dc0f6eb6f8ccf50b5b0375ad6ec8c37c4d368505bca42ce815b",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT1/ZT20/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT1/ZT20/genie3_native.csv",
+      "bytes": "13812433",
+      "sha256": "8ab27591926f71d28fe873fc71075b0a9e97cd01e81255f365811742750dc83d",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT1/pooled/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT1/pooled/genie3_native.csv",
+      "bytes": "14209677",
+      "sha256": "cc50204d387b3523a25816e029726bf4bd99ae9e73e478914831e3963c4206c7",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT2/ZT0/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT2/ZT0/genie3_native.csv",
+      "bytes": "13760462",
+      "sha256": "5e7886c432eb747b23ab55e42b2ff0b2ba0950ed63d8fffe077d98988d901c0c",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT2/ZT4/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT2/ZT4/genie3_native.csv",
+      "bytes": "13750709",
+      "sha256": "771c7eb5bf89b38f55f56e68a536115fd7946fb25b5e7b518151b1eed3abeae3",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT2/ZT8/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT2/ZT8/genie3_native.csv",
+      "bytes": "13746645",
+      "sha256": "066be8b755c81b0ed7087889286dda8b9449bfa17e6c67de9e2a4113368ef5c6",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT2/ZT12/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT2/ZT12/genie3_native.csv",
+      "bytes": "13780221",
+      "sha256": "e5dd5fd12ac7a8e3e0a76658c7b9af9e27dad0319c5544bac7a30c930b4ec627",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT2/ZT16/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT2/ZT16/genie3_native.csv",
+      "bytes": "13680585",
+      "sha256": "9c2988510531d20d38a03304808338f9fb824811a6da18b4b9d0d3c2f95181e5",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT2/ZT20/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT2/ZT20/genie3_native.csv",
+      "bytes": "13742316",
+      "sha256": "dfc34dd89cec2fda98f961597a2f756e5ea900fcfceaf1fa0e6b515acd4c36c3",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT2/pooled/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT2/pooled/genie3_native.csv",
+      "bytes": "14144562",
+      "sha256": "57e307a11a5edd48f33b05d0bdff65318ae32c26f7d2205d8f36537a14c1846d",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT3/ZT0/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT3/ZT0/genie3_native.csv",
+      "bytes": "13738076",
+      "sha256": "2f8eccb4de1edc282adbd69493a54dcf8097aa5e3a8dcf64fadddaf7d5392ba6",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT3/ZT4/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT3/ZT4/genie3_native.csv",
+      "bytes": "13771838",
+      "sha256": "a0a1d5ca81da599c55158b5d4792102dd96d8541cafd782dbce49e93684cec42",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT3/ZT8/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT3/ZT8/genie3_native.csv",
+      "bytes": "13833137",
+      "sha256": "02bdd9fe6cfd7e77d29c3b4f6b402f6d664d135585ad85370cc69658bd0ba4a8",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT3/ZT12/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT3/ZT12/genie3_native.csv",
+      "bytes": "13724331",
+      "sha256": "69d539d9ebbc1a155056b288697a8a742c366e38c5367708cc4d62d737d9e58f",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT3/ZT16/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT3/ZT16/genie3_native.csv",
+      "bytes": "13702491",
+      "sha256": "74fcd1a4b7ecf643d7886645d9473aea5a34b88711648295a5dfe5e08d01925f",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT3/ZT20/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT3/ZT20/genie3_native.csv",
+      "bytes": "13705082",
+      "sha256": "34dbb2b2c8f09b7e067be7cfecb012e380656feb95cb05d8927504d09fbfe7fa",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT3/pooled/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT3/pooled/genie3_native.csv",
+      "bytes": "14243534",
+      "sha256": "2686b1297f53057a0f861687a69e5fcd7c8c45604dd58800a9d388bd1083d7b6",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT4/ZT0/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT4/ZT0/genie3_native.csv",
+      "bytes": "13675087",
+      "sha256": "d3c6e93c45a7f475cdccd21dd35da76be2f90e812e507476787d85c064b8784c",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT4/ZT4/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT4/ZT4/genie3_native.csv",
+      "bytes": "13633326",
+      "sha256": "b3f81bac291db81201d4b914cc59deb08950f7dbaf47e9adcee5999efbd69b56",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT4/ZT8/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT4/ZT8/genie3_native.csv",
+      "bytes": "13853601",
+      "sha256": "3d9e10078dc42c02c2a36e2e6ed5161b9577ccd64c11a7cf06baf9bd732a602e",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT4/ZT12/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT4/ZT12/genie3_native.csv",
+      "bytes": "13616957",
+      "sha256": "3db0c1a756608aeb603d94e431887e1942a3675d559f325357c9141604572874",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT4/ZT16/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT4/ZT16/genie3_native.csv",
+      "bytes": "13672841",
+      "sha256": "56341c7178e597c3e653f5278e31c0cac0bedf4341aa9a0e9234ea87bcfac4a7",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT4/ZT20/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT4/ZT20/genie3_native.csv",
+      "bytes": "13841941",
+      "sha256": "2c7a4a8d6829dd8bf9b4477966de9f136cb96b62206832c0d6afdab591b792db",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/genie3/results/native/CT4/pooled/genie3_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/genie3/results/native/CT4/pooled/genie3_native.csv",
+      "bytes": "14163538",
+      "sha256": "e5d7b70df466a6b9ece840750a059a159ff2310de7d334d5b66a385666fef48c",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    }
+  ],
+  "public_redistribution": "NOT_CLEARED"
+}

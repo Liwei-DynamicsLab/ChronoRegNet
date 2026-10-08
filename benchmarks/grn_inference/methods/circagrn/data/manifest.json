@@ -1,0 +1,7 @@
+{
+  "status": "LOCAL_ARCHIVE_ONLY",
+  "data_release_published": false,
+  "stage_manifest": "../../../data/manifest.json",
+  "files": [],
+  "note": "Paths are relative to the submission archive root. Shared inputs are not duplicated per method."
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "technical_status": "PASS",
+  "selection_status": "AUTHOR_SELECTED_FIGURE_S2",
+  "claim": "Circular phase error, fit-plus-inference time, and peak host memory across four input sizes.",
+  "decision": "The author selected this three-panel figure and its new 16-row source table for Figure S2 and the GitHub release.",
+  "panels": [
+    "phase recovery",
+    "end-to-end time",
+    "host memory"
+  ],
+  "methods": [
+    "ClockVAE",
+    "Tempo",
+    "Cyclum",
+    "CYCLOPS"
+  ],
+  "input_cells": [60, 600, 6000, 10000],
+  "source_data": {
+    "path": "source_data.csv",
+    "bytes": 11251,
+    "md5": "d66ad882a9fd43e55c563f38342d3ab4",
+    "sha256": "1463b6c0dd03eac4f7bc3cc3aa4645d48c00d1e34468469279e85293acbb58e0",
+    "rows": 16
+  },
+  "palette": {
+    "path": "palette.json",
+    "bytes": 1579,
+    "md5": "dabe4b6a082435a67f21ceb05dabbfd5",
+    "sha256": "8e01e73aba58b54db232d4e145a0b6474166a52814b28d37be24f5a3bd6437f5",
+    "version": "stage1-config-2026-08-18-stage1-finalization-v1"
+  },
+  "render_code": {
+    "path": "../render_figure.py",
+    "bytes": 12839,
+    "md5": "cb1e7202dd3d74429243ec9748aa131d",
+    "sha256": "6ad0b7a599cb22d8f9419740c3957604083e7cd019d757a6d1be35291730ea2a"
+  },
+  "original_plotting_module_sha256": "619d8f7da964148951b8859920357c5cf2d8a96fff8ea59af27b17658ef5e205",
+  "original_render_driver_sha256": "62361f3184254dc2d90b155d3da542177e6d64e82af766f64ec651db5c03085c",
+  "outputs": {
+    "checkpoint_figure.svg": {
+      "bytes": 49780,
+      "md5": "da1ed29e8044a1e8c9f6ca959bb42b29",
+      "sha256": "6e165113ada95a0002d8361cae5c47af52f0e49920c4a4afd4779ac233517522"
+    },
+    "checkpoint_figure.png": {
+      "bytes": 139246,
+      "md5": "069430aea40a71141f17bd02099cef02",
+      "sha256": "7f3dbf61d6e826298ff599c1bbccc6c770fd492b8c9cf2fc208e786b9c44ccb9"
+    },
+    "checkpoint_figure.pdf": {
+      "bytes": 51522,
+      "md5": "d1acf0749317ca92a3bbcff0c6cf9132",
+      "sha256": "f8a5147cf32b519a3c9f4ecd6961b0c129d24c7dfc9fd03a199b58ab0cc9e2b1"
+    }
+  },
+  "parameters": {
+    "dpi": 300,
+    "figure_inches": [7.2, 2.75],
+    "clockvae_training_seed": 42,
+    "clockvae_sample_zt_supervision_weight": 0.3,
+    "cohort_selection_key": 2026,
+    "accuracy_interval": "95% cell-type-by-sampled-ZT stratified percentile bootstrap; 1000 draws; seed 2026; cell sampling only",
+    "wall_time_scope": "fit plus inference",
+    "wall_time_axis": "logarithmic"
+  },
+  "qualification": "ClockVAE uses sample-ZT supervision, a protocol exception to the historical method-input boundary. Its four rows are independently fitted and reevaluated; the 12 other-method rows retain historical numeric values. This is one nested development-cohort family with one ClockVAE training seed and transductive evaluation, not external generalization or an input/hardware-matched speed ranking.",
+  "omitted_panel": "Circular correlation remains in the source CSV but was omitted from the figure by author selection.",
+  "provenance": "Per-run input, truth, method, evaluation, resource, and metric SHA-256 values remain in each CSV row. The bundled renderer plots this frozen summary; it does not fit methods or recompute metrics."
+}
