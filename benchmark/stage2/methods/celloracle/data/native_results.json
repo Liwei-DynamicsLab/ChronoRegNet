@@ -1,0 +1,202 @@
+{
+  "storage": "Submission archive only",
+  "files": [
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT1/ZT0/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT1/ZT0/celloracle_native.csv",
+      "bytes": "30881107",
+      "sha256": "a579ef8046ff15209ccca7c6d18858c8681251e92c3b1435bb2360eeee65a6d5",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT1/ZT4/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT1/ZT4/celloracle_native.csv",
+      "bytes": "30929511",
+      "sha256": "9fb00f1ec65a310ff42421678787aa0c957fcc5ca3326d233d077609ed33f3fb",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT1/ZT8/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT1/ZT8/celloracle_native.csv",
+      "bytes": "30470505",
+      "sha256": "f32b220a7f90ea38101aebc9ce18e707716bd0f7f69c1d6c4b49204ea9848071",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT1/ZT12/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT1/ZT12/celloracle_native.csv",
+      "bytes": "30903922",
+      "sha256": "ebc0fcedca95706056f23232322437eb8a171c9c52a7d3fbee7a657a02635ea5",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT1/ZT16/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT1/ZT16/celloracle_native.csv",
+      "bytes": "30824352",
+      "sha256": "6136f6c231685b56ca1a57daf1537ff33066465ab29abe47a4b614cb027bb8c9",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT1/ZT20/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT1/ZT20/celloracle_native.csv",
+      "bytes": "31352786",
+      "sha256": "a3423c0e28e12c3b6128c0be36c4e3b33e88040b8fcb308e45b15d4fff239cdf",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT2/ZT0/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT2/ZT0/celloracle_native.csv",
+      "bytes": "30852881",
+      "sha256": "80cc4faaf90a9d2d383e217f3f7c11cfead24517ebbf9c956aca106b2b2c81d9",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT2/ZT4/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT2/ZT4/celloracle_native.csv",
+      "bytes": "30951557",
+      "sha256": "8225810fa8dd3f07ab6ea1bd902bfc301a054775031cddeb31c069478a110311",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT2/ZT8/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT2/ZT8/celloracle_native.csv",
+      "bytes": "30914161",
+      "sha256": "2d496c61f24fc9a73550f3e80e6ecf37a088f1e8e7ca00094a228cdbe82b4538",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT2/ZT12/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT2/ZT12/celloracle_native.csv",
+      "bytes": "30841039",
+      "sha256": "fa9f678c116da33bebb30c97aa6d31daf4a51782add9189d9d2fc8e566a977f4",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT2/ZT16/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT2/ZT16/celloracle_native.csv",
+      "bytes": "30631895",
+      "sha256": "03b586cb0172f16845ad27510b0e7699e940702381ad33aeba6c719f15f9d9d0",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT2/ZT20/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT2/ZT20/celloracle_native.csv",
+      "bytes": "30906796",
+      "sha256": "e0fa5696f6ddab0a019b7b1594984f9eac6399e6611c49967448191583a9cf73",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT3/ZT0/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT3/ZT0/celloracle_native.csv",
+      "bytes": "30971883",
+      "sha256": "e2340c3159a965d13b29dbc23951168b597f1817c3d60e5b12fb54b4f1d1db68",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT3/ZT4/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT3/ZT4/celloracle_native.csv",
+      "bytes": "31032952",
+      "sha256": "b056f38e4c9ca696432b5904c641272e4671d135110f4a9b0dedddc638838a06",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT3/ZT8/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT3/ZT8/celloracle_native.csv",
+      "bytes": "31370617",
+      "sha256": "2990ea20b7b949de0e5e5e740f3d237112a5072eb4df54edcb59b688b18f1e47",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT3/ZT12/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT3/ZT12/celloracle_native.csv",
+      "bytes": "30977161",
+      "sha256": "7b5d145cc25971e3cf98d227b5203817247d43b1cac22a444ddd91185e651f5e",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT3/ZT16/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT3/ZT16/celloracle_native.csv",
+      "bytes": "30972777",
+      "sha256": "a859a37cb5ce47ef42d9efec207aacdb9b9ee238c80a3da0123134f959eb1627",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT3/ZT20/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT3/ZT20/celloracle_native.csv",
+      "bytes": "30933824",
+      "sha256": "04135c6a404d0134ea8034a6d3cb0d9060f59510be3cbbca0d5c788b9c2a417d",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT4/ZT0/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT4/ZT0/celloracle_native.csv",
+      "bytes": "30424936",
+      "sha256": "ddd08ea4017afa0fb8bd8eddbc92cadc7f0e5d05e0727c75eff9fdb09ee56909",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT4/ZT4/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT4/ZT4/celloracle_native.csv",
+      "bytes": "30302416",
+      "sha256": "896c7458fdfc8129fe42f45f7ce0e87e1dc9cd4ab9055293c39ca8bf39d6384a",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT4/ZT8/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT4/ZT8/celloracle_native.csv",
+      "bytes": "31024709",
+      "sha256": "82430747fc08a85ccf28a62d3036c31bfe4a032197e6a15c8a14d1aeba162197",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT4/ZT12/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT4/ZT12/celloracle_native.csv",
+      "bytes": "30333304",
+      "sha256": "5c42a4b0fa832c424ece3301e3643a8e873e16215c1e256b6af22ca1e3312e23",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT4/ZT16/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT4/ZT16/celloracle_native.csv",
+      "bytes": "30386558",
+      "sha256": "b96abc4134e45a5a5d33cf41813004a09e978e5b3b7004cd79c3734e16159327",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT4/ZT20/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT4/ZT20/celloracle_native.csv",
+      "bytes": "31096748",
+      "sha256": "15aeca1c25f51b36f48f4af14b3bfa80785837655b4614f7165cbb131d724c6c",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT1/pooled/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT1/pooled/celloracle_native.csv",
+      "bytes": "31986522",
+      "sha256": "c97f13c34fa4a40f5898c6e75d3552dbc7fc2fc1687306badd45900057be3b70",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT2/pooled/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT2/pooled/celloracle_native.csv",
+      "bytes": "31578165",
+      "sha256": "5cf3e2c4ec9b2c4c1b26d195ecacdd1f3da3aefa09bb92841079b7f06827531e",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT3/pooled/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT3/pooled/celloracle_native.csv",
+      "bytes": "32034878",
+      "sha256": "155bed18d50ca0491c68528de50c4f88f2b12f8b6642e13b58372d4cd69422ba",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "path": "benchmark/stage2/methods/celloracle/results/native/CT4/pooled/celloracle_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/celloracle/results/native/CT4/pooled/celloracle_native.csv",
+      "bytes": "31612100",
+      "sha256": "b5bd26a98bd5048eb94263c3ba659e48cd990dd1b488572851b99187879fb980",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    }
+  ],
+  "public_redistribution": "NOT_CLEARED"
+}

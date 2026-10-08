@@ -1,0 +1,27 @@
+{
+  "method": "genie3",
+  "execution_device": "Device B",
+  "results_location": "Submission archive: benchmark/stage2/methods/genie3/results/",
+  "publication_ready": false,
+  "scientific_parameters_changed": false,
+  "code_review": "SIX_FILES_READ_NINE_BOUNDARY_TESTS_PASS",
+  "cell_types": [
+    "CT1",
+    "CT2",
+    "CT3",
+    "CT4"
+  ],
+  "scopes": [
+    "global",
+    "zt_resolved"
+  ],
+  "source_manifest": "results/campaign_manifest.json",
+  "global_definition": "A separately fitted pooled network within each CT; not a network merged across CTs",
+  "portable_release_verified": false,
+  "native_runner_exact_historical_match": true,
+  "campaign_to_assembly_registrations": 28,
+  "all_native_bytes_reverified": true,
+  "formal_refit_started": false,
+  "unresolved_input_bindings": 0,
+  "cell_axes": "ALL_28_EXACT_HASH_AND_MEMBERSHIP_PASS"
+}

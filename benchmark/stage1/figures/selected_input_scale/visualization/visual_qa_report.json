@@ -1,0 +1,13 @@
+{
+  "machine_status": "PASS",
+  "manual_status": "PASS_LAYOUT_AND_PIXEL_MATCH",
+  "manual_review": "The selected 2099-by-773 PNG and a fresh redraw were inspected at original resolution. All three panels, labels, axes, error bars and the shared legend are legible without overlap. The redraw has identical RGBA pixels to the selected PNG.",
+  "selected_png_pixels": [2099, 773],
+  "redraw_png_pixels": [2099, 773],
+  "png_dpi": [299.9994, 299.9994],
+  "background_rgb": [255, 255, 255],
+  "pixel_difference_count": 0,
+  "vector_exports_present": ["checkpoint_figure.svg", "checkpoint_figure.pdf"],
+  "pdf_text_audit": "Original selected PDF: PASS; minimum text size 5.6 pt against the recorded 5 pt threshold.",
+  "scope": "Layout, file integrity, and numeric-source consistency; no independent refit or external validation is implied."
+}

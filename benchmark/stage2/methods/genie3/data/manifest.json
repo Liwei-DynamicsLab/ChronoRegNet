@@ -1,0 +1,15 @@
+{
+  "status": "LOCAL_ARCHIVE_ONLY",
+  "data_release_published": false,
+  "stage_manifest": "../../../data/manifest.json",
+  "files": [],
+  "note": "Paths are relative to the submission archive root. Shared inputs are not duplicated per method.",
+  "current_shared_input_record": "../../../data/shared/method_inputs.json",
+  "exact_shared_input_status": "SELECTED_INPUTS_VERIFIED_ON_DEVICE_A",
+  "missing_shared_input_names": [],
+  "selected_native_files_verified": 28,
+  "native_assembly_content_check": "PASS",
+  "shared_inputs": "../../../data/shared/method_inputs.json",
+  "raw_input_closed": true,
+  "public_redistribution": "NOT_CLEARED"
+}

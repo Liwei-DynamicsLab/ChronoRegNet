@@ -1,0 +1,128 @@
+{
+  "upstream": "https://github.com/bauerbach95/tempo",
+  "license": "MIT",
+  "license_file": "vendor/LICENSE",
+  "copyright_preserved": true,
+  "source_modifications": false,
+  "full_vendor_review": "FULL_FILE_READING_COMPLETE_WITH_KNOWN_LIMITATIONS",
+  "git_upload": "EXCLUDED_PENDING_RUNTIME_AND_RELEASE_GATES",
+  "files": [
+    {
+      "path": "vendor/LICENSE",
+      "bytes": 1068,
+      "sha256": "1bdbebef464f8089eabfa410dec7f760a380c00686aa5fef8fdd15f3ad6921cc"
+    },
+    {
+      "path": "vendor/README.md",
+      "bytes": 1640,
+      "sha256": "ec705d94df981a88cfc88a5a0115329edf02bc79340e7dbdbcb47e854f6b6cb3"
+    },
+    {
+      "path": "vendor/setup.py",
+      "bytes": 243,
+      "sha256": "56558b319484023f5f362bd536c3a479b3e101c4553e56d563581b1b654f7b18"
+    },
+    {
+      "path": "vendor/tempo/__init__.py",
+      "bytes": 810,
+      "sha256": "df53588e8d2f37ec4e18f0524e7f7869ed0af2d7ba00e73839018013c7f58863"
+    },
+    {
+      "path": "vendor/tempo/cell_posterior.py",
+      "bytes": 8348,
+      "sha256": "c7d7c6981cdd4ed7f9edb1802cbb6ad30c5a81703e5a7779b574f1086cc94d26"
+    },
+    {
+      "path": "vendor/tempo/clock_gene_posterior.py",
+      "bytes": 6069,
+      "sha256": "55207cfc07c4a0a0ff26b35aa3e0818471c92db2dd712a9f9d28826967cdab19"
+    },
+    {
+      "path": "vendor/tempo/clock_posterior_opt.py",
+      "bytes": 8623,
+      "sha256": "b3c61b988064fe6491fda279b7f1f7fc8680299ca8f1570e4cc393707ba465a5"
+    },
+    {
+      "path": "vendor/tempo/compute_cell_posterior.py",
+      "bytes": 14721,
+      "sha256": "43598f0a2fdf47c134070b84eab0e74981203ceba8453a4995595449a907b011"
+    },
+    {
+      "path": "vendor/tempo/compute_clock_evidence.py",
+      "bytes": 2689,
+      "sha256": "6c40265313fe3694c2c9b2ba0ae05fa2a880563d39dbfb48a20daf3940871bfb"
+    },
+    {
+      "path": "vendor/tempo/data_loader.py",
+      "bytes": 3661,
+      "sha256": "c6e2d31b580167c6e55f1c3b7f66148ea21632623c8b90f27052b392551139ce"
+    },
+    {
+      "path": "vendor/tempo/est_cell_phase_from_current_cyclers.py",
+      "bytes": 8544,
+      "sha256": "82b862b20b8f54238e07a19a2f4b4c5982f274cf9144d12ad18527ff72d1c259"
+    },
+    {
+      "path": "vendor/tempo/estimate_mean_disp_relationship.py",
+      "bytes": 7263,
+      "sha256": "8e67ab0e14651c318eb2b1a81cc670ebb50eedce908cdcae5ae82053e9f98b8a"
+    },
+    {
+      "path": "vendor/tempo/gene_fit.py",
+      "bytes": 10399,
+      "sha256": "f1269b66c78f7ae8deb8fa88c7e7221cfc17d7bc63725b2a9a26b22dfc7ffd8a"
+    },
+    {
+      "path": "vendor/tempo/generate_null_dist.py",
+      "bytes": 4111,
+      "sha256": "081d59d3dcf917311865c848e21456256796e63fa9585f5f1e0710d1ac7db93b"
+    },
+    {
+      "path": "vendor/tempo/harmonic_regression.py",
+      "bytes": 13877,
+      "sha256": "2e359cf5ca1ee1509dfc55fc83ff46f7e8c6e2c4b70215a9d76813117b6993f9"
+    },
+    {
+      "path": "vendor/tempo/hvg_selection.py",
+      "bytes": 3807,
+      "sha256": "ade312430bdd1c69a57ca3af80e4f94f23fbe36824e6c74c8598c301fed47bb5"
+    },
+    {
+      "path": "vendor/tempo/identify_de_novo_cyclers.py",
+      "bytes": 14033,
+      "sha256": "0ea379a0dc430c9cc8f0877b2c322f40308319be9cfafd52bceeac383094d0d1"
+    },
+    {
+      "path": "vendor/tempo/objective_functions.py",
+      "bytes": 22078,
+      "sha256": "9ee52a4e47a5122df759c88e853d8b51ac0eb23805ea7b10b92ce277238cb903"
+    },
+    {
+      "path": "vendor/tempo/params_to_df.py",
+      "bytes": 4994,
+      "sha256": "0a1e0eba4a922492fdaa91f2382632fafaa31849f79495127e03447a8396d98e"
+    },
+    {
+      "path": "vendor/tempo/prep.py",
+      "bytes": 28718,
+      "sha256": "a9d855b5b60b0cbcaa05ba61b9cae89b899669ab12d36116c4dfacc7400fdf1c"
+    },
+    {
+      "path": "vendor/tempo/run_tempo.py",
+      "bytes": 1324,
+      "sha256": "45b61e2f5d17f48a78297a63929e0c0c0bd998e5c7a8669631be3298675b6ac8"
+    },
+    {
+      "path": "vendor/tempo/unsupervised_alg.py",
+      "bytes": 25039,
+      "sha256": "70a52ff9efdeae4b1648060acaba027c07457823c7e454f12164df218e77b064"
+    },
+    {
+      "path": "vendor/tempo/utils.py",
+      "bytes": 20784,
+      "sha256": "be069d5fcc7df7ae09e9ef64e52e7eaf77ab6c26f609927a32a31c03cbe3c1d7"
+    }
+  ],
+  "full_clean_install": false,
+  "review_evidence": "Submission archive: docs/release_review/benchmark_closeout/vendor_review_zh.md"
+}

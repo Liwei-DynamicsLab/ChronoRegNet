@@ -1,0 +1,272 @@
+{
+  "status": "SELECTED_INPUTS_VERIFIED_ON_DEVICE_A",
+  "archive_root": "Submission archive: benchmark/stage2/data/shared",
+  "files": [
+    {
+      "relative_path": "cell_axes/CT1/cell_axis_pooled.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT1/cell_axis_pooled.txt",
+      "sha256": "63af2ad531e15ba577aa95163ea019ca7ce870923d38f1939fa162cdf109dc32",
+      "bytes": 48893,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT1/cell_axis_ZT0.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT1/cell_axis_ZT0.txt",
+      "sha256": "f2e34b90810529e7e060992261511935058c7ed001e0259cb4439b887d578a3f",
+      "bytes": 8150,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT1/cell_axis_ZT4.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT1/cell_axis_ZT4.txt",
+      "sha256": "c19bee1959bb50afb3db0d3802889a025bbb28cff060db32ab86c027446ec800",
+      "bytes": 8016,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT1/cell_axis_ZT8.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT1/cell_axis_ZT8.txt",
+      "sha256": "aecf3032c413331b81004eec16c90e391675679af33411b6114742587fa98520",
+      "bytes": 8333,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT1/cell_axis_ZT12.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT1/cell_axis_ZT12.txt",
+      "sha256": "f98f52722f6a16dcd47efe0324104c703fb48c71407afd2f2f7e27f5802f9dbe",
+      "bytes": 8045,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT1/cell_axis_ZT16.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT1/cell_axis_ZT16.txt",
+      "sha256": "19782b8fac03b9b761916118203343e13479ab73b8aa642ee470b39a8323d576",
+      "bytes": 8164,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT1/cell_axis_ZT20.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT1/cell_axis_ZT20.txt",
+      "sha256": "df5d12188058340e1b5c1c563111d298d0503d27ef227a8e3d46b22a0f39c110",
+      "bytes": 8185,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT2/cell_axis_pooled.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT2/cell_axis_pooled.txt",
+      "sha256": "f1292429f13a1c818aba9ae5fef956c116545e3988d886647547414154339305",
+      "bytes": 50001,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT2/cell_axis_ZT0.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT2/cell_axis_ZT0.txt",
+      "sha256": "15319657638b06ee9bdd244970e9fb7a4850efb4a60fac23f92f7e4d228b6cc1",
+      "bytes": 8420,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT2/cell_axis_ZT4.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT2/cell_axis_ZT4.txt",
+      "sha256": "c26508395ab5f5917e654f15ec372fb81d7f4dfd24fb9819e0ab839577b31e75",
+      "bytes": 8470,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT2/cell_axis_ZT8.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT2/cell_axis_ZT8.txt",
+      "sha256": "ea11ae22f41e1d17099fed54fe2838e767b8e77eb7d463cc124ddc43ad4404af",
+      "bytes": 8190,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT2/cell_axis_ZT12.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT2/cell_axis_ZT12.txt",
+      "sha256": "1811ab54010e4c2e20c1067cce1187c18ed2cb6f62cc0ed7bc3ea70795f0e842",
+      "bytes": 8450,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT2/cell_axis_ZT16.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT2/cell_axis_ZT16.txt",
+      "sha256": "06a1ee6d27a704fb2607fb178a75b6a27546cd374f0500fa77c7169f5ca4f1fd",
+      "bytes": 8210,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT2/cell_axis_ZT20.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT2/cell_axis_ZT20.txt",
+      "sha256": "9831ee365aef25ab384c0cb65b33f27ee5f5feaaec8a0c1d0afa863003dc5d18",
+      "bytes": 8261,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT3/cell_axis_pooled.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT3/cell_axis_pooled.txt",
+      "sha256": "536f53b977d3615509862924ed67d871769d41f1f7fcd24b4deff52c66bd90d2",
+      "bytes": 55000,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT3/cell_axis_ZT0.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT3/cell_axis_ZT0.txt",
+      "sha256": "20278d220031fe4291a9b53b7c562b747f402853fb58db33c7bae4c924d423f0",
+      "bytes": 9328,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT3/cell_axis_ZT4.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT3/cell_axis_ZT4.txt",
+      "sha256": "7aa40cb53cfac998b922e11b4f59b475b8dfded07f04023fab0458c5f556e928",
+      "bytes": 8943,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT3/cell_axis_ZT8.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT3/cell_axis_ZT8.txt",
+      "sha256": "90d2506aad416fe6dcc8f974becc45019ce17ece6239c9920b8ffd94678dfd20",
+      "bytes": 9273,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT3/cell_axis_ZT12.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT3/cell_axis_ZT12.txt",
+      "sha256": "18f392642ced1570f956b8d318dfab511df080a3e1be0ad13cf043c769436d84",
+      "bytes": 9449,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT3/cell_axis_ZT16.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT3/cell_axis_ZT16.txt",
+      "sha256": "51784c6caff74a838da0d0e86f3a5bc6415fffedbfff40ec4229d072c425b724",
+      "bytes": 9053,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT3/cell_axis_ZT20.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT3/cell_axis_ZT20.txt",
+      "sha256": "a11ea052686f3392daec7a50e45472e344950ffb222bee57921e11194f472b1b",
+      "bytes": 8954,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT4/cell_axis_pooled.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT4/cell_axis_pooled.txt",
+      "sha256": "c06cc3ddb835f124b327cc17439d166654b0fcbae0119f29cad732d6c952f139",
+      "bytes": 55000,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT4/cell_axis_ZT0.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT4/cell_axis_ZT0.txt",
+      "sha256": "2f05493004bcc55ff01fbf19c4d5c24b76885297cd0ea9824d1d767f4155548d",
+      "bytes": 8866,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT4/cell_axis_ZT4.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT4/cell_axis_ZT4.txt",
+      "sha256": "0729383c4df5234a063388a6c67c10cb80c25efe6ea741b0642a35ee0504bc80",
+      "bytes": 9405,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT4/cell_axis_ZT8.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT4/cell_axis_ZT8.txt",
+      "sha256": "1eb734ebb236a209726fe7f7d394ccbfb697f08fcc9f4fc37d96ae8ac00c2472",
+      "bytes": 9306,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT4/cell_axis_ZT12.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT4/cell_axis_ZT12.txt",
+      "sha256": "3c0e6eae35de162798959c2c382d104d4c6d80b5bd459b1ecd6d7ee784842b33",
+      "bytes": 9328,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT4/cell_axis_ZT16.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT4/cell_axis_ZT16.txt",
+      "sha256": "cbab52cb55d44df59a3ca46669ec3813954797be430ae2d4e52fc6b4f627cc0f",
+      "bytes": 8866,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "cell_axes/CT4/cell_axis_ZT20.txt",
+      "original_source": "submission-archive:benchmark/stage2/data/shared/cell_axes/CT4/cell_axis_ZT20.txt",
+      "sha256": "5b015cf265efde6e0420132b5cd8fc247fcca60ed9989257add420d56a0a3d7e",
+      "bytes": 9229,
+      "role": "Frozen cell membership and order"
+    },
+    {
+      "relative_path": "tf_axis.csv",
+      "original_source": "submission-archive:tf_axis.csv",
+      "sha256": "d94f13ec2253231860e2bb7fd1c47648164c46886035866c4f8b639f874f4ae1",
+      "bytes": 3202,
+      "role": "Frozen gene axis"
+    },
+    {
+      "relative_path": "target_axis.csv",
+      "original_source": "submission-archive:target_axis.csv",
+      "sha256": "d3e8c71ae67ce04d0c2867850fb49bb1bc24a19b2a0e541615c81901c32c992b",
+      "bytes": 250987,
+      "role": "Frozen gene axis"
+    },
+    {
+      "relative_path": "candidate_edges.csv",
+      "original_source": "submission-archive:candidate_edges.csv",
+      "sha256": "739411c81499e5b470feaabbdfb89880d9a4dc4de23d62d515f48ffc0fad9fe1",
+      "bytes": 6924222,
+      "role": "Training candidate edges without truth labels"
+    },
+    {
+      "relative_path": "cell_id.npy",
+      "original_source": "submission-archive:cell_id.npy",
+      "sha256": "363a88e1e9c244ee81f868f4636a336c89943053a99eb370d9c9a8f42551d416",
+      "bytes": 249237,
+      "role": "SCODE registered Stage1 phase and identity input"
+    },
+    {
+      "relative_path": "cell_type.npy",
+      "original_source": "submission-archive:cell_type.npy",
+      "sha256": "d1e023703b8dfe32e117b4a0dc98c46618485b9196897b51ad3f4c75ec78c970",
+      "bytes": 40332,
+      "role": "SCODE registered Stage1 phase and identity input"
+    },
+    {
+      "relative_path": "phase.npy",
+      "original_source": "submission-archive:phase.npy",
+      "sha256": "3c86973f43c8b254e37de3d8b83bc5ca537ccc26aeb089c369c84d97b2ecf0b9",
+      "bytes": 80128,
+      "role": "SCODE registered Stage1 phase and identity input"
+    },
+    {
+      "relative_path": "rna_adata.h5ad",
+      "original_source": "submission-archive:rna_adata.h5ad",
+      "sha256": "e92dd3b0419572ff2bf19f33ff6e2550e2f49855bf4cecb759a282d9ae01b9df",
+      "bytes": "492594913",
+      "role": "Registered shared model input; distinct raw versus transformed representations",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "relative_path": "rna_raw.h5ad",
+      "original_source": "submission-archive:rna_raw.h5ad",
+      "sha256": "91889ff110b25541820387333f1a556d0f0cb2a80d7b09dd5d6296eb6dbdd90a",
+      "bytes": "1047684767",
+      "role": "Registered shared model input; distinct raw versus transformed representations",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    },
+    {
+      "relative_path": "atac_raw.h5ad",
+      "original_source": "submission-archive:atac_raw.h5ad",
+      "sha256": "422eeb7932e9ad607a4ac7efd8563c57a79f534221ec2322d24ba1ebb4aa9371",
+      "bytes": "634009319",
+      "role": "Registered shared model input; distinct raw versus transformed representations",
+      "status": "HASH_AND_CONTENT_VERIFIED_ON_DEVICE_A"
+    }
+  ],
+  "pending": [],
+  "scope": "Named CellOracle, GENIE3, SCODE and LINGER inputs; not all project inputs",
+  "download_url": null,
+  "public_redistribution": "NOT_CLEARED"
+}

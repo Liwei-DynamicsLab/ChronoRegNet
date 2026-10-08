@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "circagrn-benchmark"
+version = "0.2.1"
+description = "Scheme2 evaluation and process profiling for the ChronoRegNet benchmark"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+profile = ["psutil>=5.9,<8"]
+
+[project.scripts]
+circagrn-scheme2 = "circagrn_benchmark.scheme2_cli:main"
+chronoreg-profile = "runners.profile_command:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

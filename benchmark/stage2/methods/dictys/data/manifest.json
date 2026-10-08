@@ -1,0 +1,28 @@
+{
+  "status": "LOCAL_ARCHIVE_ONLY",
+  "data_release_published": false,
+  "stage_manifest": "../../../data/manifest.json",
+  "files": [
+    {
+      "path": "benchmark/stage2/methods/dictys/data/input_manifests/CT1/manifest.json",
+      "bytes": 4447,
+      "sha256": "58b7afbd03cf717edab8fdb364bfc0fc4024c1340e506d4fe168002f63d538fe"
+    },
+    {
+      "path": "benchmark/stage2/methods/dictys/data/input_manifests/CT2/manifest.json",
+      "bytes": 4448,
+      "sha256": "c58d0761e7adca61d1c85a2057263d6d2db8847289efb6725fb6e7e5fb1407e7"
+    },
+    {
+      "path": "benchmark/stage2/methods/dictys/data/input_manifests/CT3/manifest.json",
+      "bytes": 4447,
+      "sha256": "c4c8052ba7a2cfbb4fc4f410f612644a0f012b8fb5949f057a3e19b57c07fb6b"
+    },
+    {
+      "path": "benchmark/stage2/methods/dictys/data/input_manifests/CT4/manifest.json",
+      "bytes": 4448,
+      "sha256": "a25fabeed3ef6bd37c57c7dae0261e173b492cddf8cf4347875725a02f5f364a"
+    }
+  ],
+  "note": "Paths are relative to the submission archive root. Shared inputs are not duplicated per method."
+}

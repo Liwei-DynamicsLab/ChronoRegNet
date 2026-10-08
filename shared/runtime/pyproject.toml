@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronoregnet-runtime"
+version = "0.1.0rc1"
+description = "Execution records and process coordination for ChronoRegNet"
+requires-python = ">=3.10"
+dependencies = ["matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+chronoregnet_runtime = ["palette.json"]

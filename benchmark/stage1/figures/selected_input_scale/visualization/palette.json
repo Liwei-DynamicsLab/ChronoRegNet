@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "palette_version": "stage1-config-2026-08-18-stage1-finalization-v1",
+  "source_of_truth": "stage1/config.py",
+  "policy": "Existing Stage1 colors are immutable here; duplicate roles reference the same hex values.",
+  "palette": {
+    "C1": "#FB5A3E",
+    "C2": "#FBB03B",
+    "C3": "#6EB17E",
+    "C4": "#038584",
+    "C5": "#385581",
+    "C6": "#6dbac6",
+    "C7": "#dac190",
+    "C8": "#c9052c",
+    "benchmark_box_blue": "#1E74B0",
+    "benchmark_box_orange": "#F97C0E",
+    "benchmark_box_purple": "#9165B9",
+    "gray_dark": "#5C5C5C",
+    "gray_light": "#E8E8E8",
+    "ZT0": "#fed789",
+    "ZT4": "#023743",
+    "ZT8": "#72874e",
+    "ZT12": "#476f84",
+    "ZT16": "#a4bed5",
+    "ZT20": "#453947"
+  },
+  "modality": {
+    "RNA": "#93c8c0",
+    "ATAC": "#1c3c63",
+    "Prior": "#d3d5d4"
+  },
+  "benchmark_method": {
+    "ClockVAE": "#FB5A3E",
+    "Tempo": "#385581",
+    "Cyclum": "#6EB17E",
+    "CYCLOPS": "#038584"
+  },
+  "cell_type": {
+    "CT1": "#FB5A3E",
+    "CT2": "#FBB03B",
+    "CT3": "#6EB17E",
+    "CT4": "#038584",
+    "CT5": "#385581",
+    "CT6": "#6dbac6",
+    "CT7": "#dac190",
+    "CT8": "#c9052c"
+  },
+  "zeitgeber_time": {
+    "ZT0": "#fed789",
+    "ZT4": "#023743",
+    "ZT8": "#72874e",
+    "ZT12": "#476f84",
+    "ZT16": "#a4bed5",
+    "ZT20": "#453947"
+  },
+  "semantic": {
+    "pass": "#6EB17E",
+    "warning": "#FBB03B",
+    "fail": "#FB5A3E",
+    "ground_truth": "#FBB03B",
+    "inferred": "#385581",
+    "control": "#E8E8E8",
+    "activation": "#FB5A3E",
+    "repression": "#385581",
+    "neutral": "#5C5C5C"
+  }
+}
