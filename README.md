@@ -1,10 +1,21 @@
-# ChronoRegNet
+<img src="docs/assets/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="180">
 
-<p align="center"><img src="docs/assets/chronoregnet-logo.png" alt="ChronoRegNet logo" width="180"></p>
+# ChronoRegNet
 
 ChronoRegNet combines ClockVAE phase inference from paired single-cell RNA and gene-activity measurements with CircaGRN inference of continuous circadian regulatory networks.
 
 This repository is a **private code-release candidate**, not an approved public release. The selected real-liver analysis uses the target-aligned ClockVAE fit and its matched five-cell-type GRN results. The older standardized-target fit is comparison evidence and must not be mixed with that selected chain. See the [biological-validation selection](docs/BIOLOGICAL_VALIDATION_SELECTION.md).
+
+## Getting started
+
+In a Python 3.10+ environment with the declared package dependencies, run the synthetic circular-pooling example:
+
+```sh
+python -m pip install -e packages/clockvae
+python examples/circular_pooling.py
+```
+
+This checks one component using invented cells; it does not reproduce model training or the manuscript results. See the [example notes](examples/README.md) and [reproducibility plan](docs/REPRODUCIBILITY_PLAN.md) for the current limits.
 
 ## Find the relevant component
 
@@ -18,8 +29,6 @@ This repository is a **private code-release candidate**, not an approved public 
 | Inspect real-liver validation | [Liver analysis](analyses/liver/README.md) | A portable end-to-end adapter and public data access remain open. |
 
 The independent installable projects are listed in [packages](packages/README.md). Shared execution support is in [packages/runtime](packages/runtime/README.md); benchmark resource profiling is in [benchmarks/grn_inference/runtime](benchmarks/grn_inference/runtime/README.md). Benchmark scripts, registered figure data and figures are grouped under [benchmarks](benchmarks/README.md). The [figure gallery](docs/gallery/README.md) links selected descriptive figures to their source tables and renderers. The [reproducibility plan](docs/REPRODUCIBILITY_PLAN.md) separates available figure regeneration from model execution and unresolved input access.
-
-For a small code-only check, run the [synthetic circular-pooling example](examples/README.md). It does not require a dataset or checkpoint and is not a training reproduction.
 
 See [data availability](docs/DATA_AVAILABILITY.md) for the current input-access limits and [third-party notices](docs/THIRD_PARTY_NOTICES.md) for external method attribution.
 
