@@ -1,10 +1,16 @@
-<img src="docs/assets/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="180">
-
 # ChronoRegNet
 
-ChronoRegNet combines ClockVAE phase inference from paired single-cell RNA and gene-activity measurements with CircaGRN inference of continuous circadian regulatory networks.
+<img src="docs/assets/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="180">
 
-This repository is a **private code-release candidate**, not an approved public release. The selected real-liver analysis uses the target-aligned ClockVAE fit and its matched five-cell-type GRN results. The older standardized-target fit is comparison evidence and must not be mixed with that selected chain. See the [biological-validation selection](docs/BIOLOGICAL_VALIDATION_SELECTION.md).
+ChronoRegNet combines ClockVAE phase inference from paired single-cell RNA and
+gene-activity measurements with CircaGRN inference of continuous circadian
+regulatory networks.
+
+This repository is a **private code-release candidate**, not an approved public
+release. The selected real-liver analysis uses the target-aligned ClockVAE fit
+and its matched five-cell-type GRN results. The older standardized-target fit is
+comparison evidence and must not be mixed with that selected chain. See the
+[biological-validation selection](docs/BIOLOGICAL_VALIDATION_SELECTION.md).
 
 ## Getting started
 
