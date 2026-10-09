@@ -9,9 +9,9 @@ have not replaced the frozen benchmark or liver execution snapshots.
 |---|---|---|
 | [CircaGRN engine](../packages/circagrn/README.md) | `chronoregnet-stage2` | Input checks, Module A correction, Module B fitting, export, bootstrap and interruption recovery |
 | [Candidate skeleton](../packages/skeleton/README.md) | `circagrn-skeleton` | Result-blind TF-target candidate support from motif or registered matrix evidence |
-| [Shared runtime](../packages/runtime/README.md) | `chronoregnet-runtime` | Progress, process locks and operational failure evidence |
+| [Shared execution support](../packages/execution_support/README.md) | `chronoregnet-runtime` | Progress, process locks and operational failure evidence |
 
-Install the runtime together with the required component; dependency declarations
+Install the execution-support package together with the required component; dependency declarations
 are in each package's `pyproject.toml`. The older `review_candidates` tree remains
 internal provenance and is excluded from public staging.
 

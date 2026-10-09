@@ -7,7 +7,7 @@ import types
 import unittest
 from unittest.mock import MagicMock, patch
 
-import run_scheme2_v3_2_ordered_method_task as controller
+import run_ordered_method_evaluation as controller
 
 
 class ControllerResourceTests(unittest.TestCase):

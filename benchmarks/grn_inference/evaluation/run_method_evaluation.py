@@ -295,7 +295,7 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument(
         "--threshold-script",
         type=Path,
-        default=Path(__file__).with_name("scheme2_v3_threshold_metrics.py"),
+        default=Path(__file__).with_name("evaluate_threshold_metrics.py"),
     )
     regression = result.add_mutually_exclusive_group(required=True)
     regression.add_argument("--legacy-v2-task", type=Path)
@@ -534,7 +534,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                     "error": f"{type(error).__name__}: {error}",
                 })
                 _write_json(manifest_path, manifest)
-            import scheme2_v3_threshold_metrics as threshold
+            import evaluate_threshold_metrics as threshold
 
             input_paths = [
                 args.core_python, args.universe, args.prediction, args.palette,

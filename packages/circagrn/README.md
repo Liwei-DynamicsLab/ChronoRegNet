@@ -8,7 +8,7 @@ Production Stage2 training, bootstrap and evaluation require a suitable
 compute environment. CPU unit fixtures were run locally; no formal model campaign
 was launched by this review. Historical input paths in module docstrings are nonportable.
 
-Install the [shared runtime](../runtime/README.md)
+Install the [shared execution support](../execution_support/README.md)
 (`chronoregnet-runtime`) together with this package (`chronoregnet-stage2`).
 Python dependencies are declared in their
 `pyproject.toml` files. Do not copy an installed environment into Git. Retain the

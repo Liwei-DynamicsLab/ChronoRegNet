@@ -1,4 +1,4 @@
-# Shared execution runtime
+# Shared execution support
 
 Shared dependency for the selected [Stage2 engine](../circagrn/README.md)
 and [candidate-skeleton package](../skeleton/README.md).

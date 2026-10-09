@@ -5,7 +5,7 @@ Each component has its own `pyproject.toml`. Keep their dependencies and executi
 | Component | Distribution | Purpose |
 | --- | --- | --- |
 | [ClockVAE](clockvae/README.md) | `chronoregnet-stage1` | Phase inference, uncertainty and circular pooling |
-| [Execution support](runtime/README.md) | `chronoregnet-runtime` | Output locking, failure records, file hashes and progress for Skeleton and CircaGRN |
+| [Execution support](execution_support/README.md) | `chronoregnet-runtime` | Output locking, failure records, file hashes and progress for Skeleton and CircaGRN |
 | [Skeleton](skeleton/README.md) | `circagrn-skeleton` | Candidate TF-target support |
 | [CircaGRN](circagrn/README.md) | `chronoregnet-stage2` | Continuous GRN inference, export and bootstrap |
 

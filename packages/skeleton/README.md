@@ -2,7 +2,7 @@
 
 `circagrn-skeleton` constructs result-blind TF-target candidate support for
 Stage2. It does not fit network weights or evaluate a benchmark. Install the
-[shared runtime](../runtime/README.md) with this package. Python
+[shared execution support](../execution_support/README.md) with this package. Python
 dependencies and the `circagrn-skeleton` command are declared in `pyproject.toml`.
 
 The current cohort adapter expects registered multimodal input axes and raw

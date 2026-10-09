@@ -9,8 +9,8 @@ import unittest
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).with_name("scheme2_v3_dynamic_fidelity.py")
-SPEC = importlib.util.spec_from_file_location("scheme2_v3_dynamic_fidelity", SCRIPT)
+SCRIPT = Path(__file__).with_name("evaluate_dynamic_fidelity.py")
+SPEC = importlib.util.spec_from_file_location("evaluate_dynamic_fidelity", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)

@@ -16,7 +16,7 @@
   ],
   "source_manifest": "results/campaign_manifest.json",
   "global_definition": "A separately fitted pooled network within each CT; not a network merged across CTs",
-  "formal_training_started": false,
+  "formal_training_started": true,
   "full_clean_install": false,
   "current_review": "docs/release_review/benchmark_methods/review_zh.md",
   "assembly_fixture": "PASS",

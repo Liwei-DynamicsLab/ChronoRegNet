@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
-import scheme2_v3_threshold_metrics as v31
+import evaluate_threshold_metrics as v31
 
 
 RELEASE_ID = "scheme2-formal-v3-contract-20260827-v2"
@@ -92,7 +92,7 @@ def _split_parser() -> argparse.ArgumentParser:
     result.add_argument(
         "--renderer",
         type=Path,
-        default=Path(__file__).with_name("render_scheme2_v3_2_threshold_checkpoint.py"),
+        default=Path(__file__).with_name("render_threshold_checkpoint.py"),
     )
     return result
 

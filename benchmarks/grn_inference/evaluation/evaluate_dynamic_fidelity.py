@@ -859,7 +859,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                     str(path.resolve()): _sha256(path) for path in input_paths if path.is_file()
                 },
             })
-            import scheme2_v3_threshold_metrics as threshold
+            import evaluate_threshold_metrics as threshold
 
             threshold._write_failure_visualization(
                 args.output,

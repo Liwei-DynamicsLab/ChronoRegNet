@@ -7,8 +7,8 @@ import unittest
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).with_name("scheme2_v3_threshold_metrics.py")
-SPEC = importlib.util.spec_from_file_location("scheme2_v3_threshold_metrics", SCRIPT)
+SCRIPT = Path(__file__).with_name("evaluate_threshold_metrics.py")
+SPEC = importlib.util.spec_from_file_location("evaluate_threshold_metrics", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)

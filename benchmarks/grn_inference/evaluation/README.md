@@ -10,13 +10,13 @@ compute environment. Local validation covers small fixtures and frozen results o
 | Component | Purpose |
 |---|---|
 | `../runtime/` | Installable readers, metrics, Scheme2 CLI and command profiler |
-| `run_scheme2_v3_method_task.py` | Fixed-density and threshold-free task orchestration |
-| `run_scheme2_v3_2_method_task.py` | V3.2 wrapper and diagnostic rendering |
-| `run_scheme2_v3_2_ordered_method_task.py` | Exact 1% historical-regression gate before downstream endpoints |
-| `scheme2_v3_threshold_metrics.py` | AP, partial AUPR, F0.1 and threshold curves |
-| `scheme2_v3_2_threshold_metrics.py` | Registered V3.2 selection policy |
-| `scheme2_v3_dynamic_fidelity.py` | Trajectory correlation, phase error and sign concordance |
-| `render_scheme2_v3_2_threshold_checkpoint.py` | Source-bound threshold diagnostic bundle |
+| `run_method_evaluation.py` | Fixed-density and threshold-free task orchestration |
+| `run_method_evaluation_split_env.py` | Method task with separate numeric and plotting Python environments |
+| `run_ordered_method_evaluation.py` | Ordered endpoints, optional historical 1% check and evaluation resource samples |
+| `evaluate_threshold_metrics.py` | AP, partial AUPR, F0.1 and threshold curves |
+| `evaluate_threshold_metrics_split_env.py` | The same numeric metrics with rendering delegated to a separate Python environment |
+| `evaluate_dynamic_fidelity.py` | Trajectory correlation, phase error and sign concordance |
+| `render_threshold_checkpoint.py` | Source-bound threshold diagnostic bundle |
 | Five `test_*.py` files | Boundary, mathematical and output-contract tests |
 
 The original `review_pending/` copies remain excluded from Git. Its loose
@@ -25,8 +25,8 @@ entry point. The current importable implementation is exclusively
 `../runtime/src/circagrn_benchmark/scheme2.py`; do not add the loose file to a
 Python package or treat it as a second evaluator.
 
-The V3 threshold script imports the installed `../runtime/` package. Plotting
-requires Matplotlib; the ordered controller also requires psutil. The V3.2
+The threshold metrics script imports the installed `../runtime/` package. Plotting
+requires Matplotlib; the ordered controller also requires psutil. The split-environment
 controller accepts separate numeric and plotting Python executables and checks
 their roles. Pass an existing project palette and registered method colors as
 input files. Method-specific environments, input licenses and native training

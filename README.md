@@ -6,6 +6,8 @@
 [![Status](https://img.shields.io/badge/status-private%20candidate-orange)](#)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](#)
 
+## Overview
+
 ChronoRegNet combines ClockVAE phase inference from paired single-cell RNA and
 gene-activity measurements with CircaGRN inference of continuous circadian
 regulatory networks.
@@ -18,19 +20,35 @@ comparison evidence and must not be mixed with that selected chain. See the
 
 <br clear="right"/>
 
-## Getting started
+## Installation
 
-In a Python 3.10+ environment with the declared package dependencies, run the
-synthetic circular-pooling example:
+The components have separate Python packages and dependency declarations. For the bounded ClockVAE example, use Python 3.10+ in a dedicated environment and install:
 
 ```sh
 python -m pip install -e packages/clockvae
+```
+
+Candidate-skeleton and CircaGRN installations also require the [shared execution-support package](packages/execution_support/README.md); see their package guides for external tools and compute requirements. A full clean dependency installation and CUDA-enabled run are not yet verified.
+
+## Quick start
+
+From the repository root, run:
+
+```sh
 python examples/circular_pooling.py
 ```
 
-This checks one component using invented cells; it does not reproduce model training or the manuscript results. See the [example notes](examples/README.md) and [reproducibility plan](docs/REPRODUCIBILITY_PLAN.md) for the current limits.
+The example uses eight invented cells and checks circular neighbor selection across midnight and RNA count pooling. It does not reproduce model training or manuscript results.
 
-## Find the relevant component
+## Tutorials
+
+- [Circular pooling walkthrough](examples/README.md): a small example that needs no dataset or checkpoint.
+- [GRN benchmark figure reproduction](benchmarks/grn_inference/plotting/README.md): render the bundled comparison tables without refitting methods.
+- [Encoder embedding figure](docs/gallery/embedding_story/README.md): redraw the descriptive Stage1 figure from its recorded source table.
+
+A complete real-data training tutorial is pending input access and a portable liver adapter. The [reproducibility plan](docs/REPRODUCIBILITY_PLAN.md) records those limits.
+
+## Repository guide
 
 | Goal | Location | Current boundary |
 | --- | --- | --- |
@@ -41,7 +59,7 @@ This checks one component using invented cells; it does not reproduce model trai
 | Compare GRN-inference methods | [GRN benchmark](benchmarks/grn_inference/README.md) | Frozen selected figures are distinct from a complete six-method rerun. |
 | Inspect real-liver validation | [Liver analysis](analyses/liver/README.md) | A portable end-to-end adapter and public data access remain open. |
 
-The independent installable projects are listed in [packages](packages/README.md). Shared execution support is in [packages/runtime](packages/runtime/README.md); benchmark resource profiling is in [benchmarks/grn_inference/runtime](benchmarks/grn_inference/runtime/README.md). Benchmark scripts, registered figure data and figures are grouped under [benchmarks](benchmarks/README.md). The [figure gallery](docs/gallery/README.md) links selected descriptive figures to their source tables and renderers. The [reproducibility plan](docs/REPRODUCIBILITY_PLAN.md) separates available figure regeneration from model execution and unresolved input access.
+The independent installable projects are listed in [packages](packages/README.md). Shared execution support is in [packages/execution_support](packages/execution_support/README.md); benchmark resource profiling is in [benchmarks/grn_inference/runtime](benchmarks/grn_inference/runtime/README.md). Benchmark scripts, registered figure data and figures are grouped under [benchmarks](benchmarks/README.md). The [figure gallery](docs/gallery/README.md) links selected descriptive figures to their source tables and renderers.
 
 See [data availability](docs/DATA_AVAILABILITY.md) for the current input-access limits and [third-party notices](docs/THIRD_PARTY_NOTICES.md) for external method attribution.
 

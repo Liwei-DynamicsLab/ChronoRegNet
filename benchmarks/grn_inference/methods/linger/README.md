@@ -6,11 +6,11 @@ The registered comparison uses LingerGRN 1.110, the mouse/mm10 scNN path, ReLU, 
 
 The task creates an isolated compatibility overlay: it defines the missing `seed_value` alias and limits SHAP background sampling to the available pseudobulk profiles. It does not modify site-packages. These adaptations must be disclosed with the pinned environment; tests against a synthetic source fragment do not establish package compatibility.
 
-- `code/`: paired input preparation, native scNN task, campaign, assembly and tests.
 - `configs/selection.json`: scientific scope and release boundaries.
-- `data/manifest.json`: raw paired input and resource references.
-- `environment/`: dependency and resource review status.
-- `results/`: frozen outputs in the submission archive.
+- `data/`: manifests for raw paired inputs, official resources and native results.
+- `environment/`: observed software versions and installation limits.
+
+The task runner, upstream LingerGRN source and frozen native outputs are retained in the private submission archive; they are not files in this repository.
 
 Assembly now requires formal mode and binds task manifests to the completed-task registry. Resume verifies task identity and every registered output file before skipping completed work. All 28 archived tasks are formal and their manifest chains match the assembly records. Eight archived prediction tables pass the byte and candidate-set checks. Twenty-two unit tests pass; the installed-LingerGRN test is skipped in the audit environment. The small complete assembly fixture passes without training or automatic visual attestation.
 

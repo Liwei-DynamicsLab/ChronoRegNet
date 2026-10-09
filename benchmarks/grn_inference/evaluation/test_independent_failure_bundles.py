@@ -9,9 +9,9 @@ import types
 import unittest
 from unittest.mock import MagicMock, patch
 
-import run_scheme2_v3_method_task as v3
-import scheme2_v3_dynamic_fidelity as dynamic
-import scheme2_v3_threshold_metrics as threshold
+import run_method_evaluation as v3
+import evaluate_dynamic_fidelity as dynamic
+import evaluate_threshold_metrics as threshold
 
 
 REQUIRED = (

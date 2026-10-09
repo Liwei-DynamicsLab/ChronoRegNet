@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import render_scheme2_v3_2_threshold_checkpoint as renderer
-import scheme2_v3_threshold_metrics as metrics
+import render_threshold_checkpoint as renderer
+import evaluate_threshold_metrics as metrics
 
 
 class SourceGuards(unittest.TestCase):
