@@ -1,6 +1,10 @@
 # ChronoRegNet
 
-<img src="docs/assets/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="180">
+<img src="docs/assets/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="220">
+
+<!-- Optional badges -->
+[![Status](https://img.shields.io/badge/status-private%20candidate-orange)](#)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](#)
 
 ChronoRegNet combines ClockVAE phase inference from paired single-cell RNA and
 gene-activity measurements with CircaGRN inference of continuous circadian
@@ -12,9 +16,12 @@ and its matched five-cell-type GRN results. The older standardized-target fit is
 comparison evidence and must not be mixed with that selected chain. See the
 [biological-validation selection](docs/BIOLOGICAL_VALIDATION_SELECTION.md).
 
+<br clear="right"/>
+
 ## Getting started
 
-In a Python 3.10+ environment with the declared package dependencies, run the synthetic circular-pooling example:
+In a Python 3.10+ environment with the declared package dependencies, run the
+synthetic circular-pooling example:
 
 ```sh
 python -m pip install -e packages/clockvae
