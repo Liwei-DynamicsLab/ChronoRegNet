@@ -1,6 +1,0 @@
-relative_path	purpose	bytes	sha256	status
-benchmark/stage2/methods/circagrn/code/export_circagrn_scheme2.py	Four-CT model export with unit identity and input hashes	11701	5a256f0f971b6baf15814684ed0b6947f757a6028a073807a3bab44ad416d2b0	REVIEWED_WITH_OPEN_GATES
-benchmark/stage2/methods/circagrn/code/ct1/launch_sequential.py	CT1 historical launcher only; CT2-CT4 continuation source remains separately required	4267	cb27758a2248056c7771ae41ad76e7b5cf812887885294aee1d2abeb4ade947f	INDIVIDUAL_AND_PORTABILITY_REVIEW_PENDING
-benchmark/stage2/methods/circagrn/code/test_circagrn_guards.py	Boundary, mathematical or artifact-contract regression tests	2319	ce5388df63b43c8ae0e14e3cb3bd99533ab43eb6cc317b79fe35975d63656112	REVIEWED_WITH_OPEN_GATES
-benchmark/stage2/methods/circagrn/README.md	Reviewed method file roles and limitations	1304	9bb023fd8003b7c5f51224e7cfba6966ca359780b9de565cdf37256a9d81a00f	REVIEWED_WITH_OPEN_GATES
-benchmark/stage2/methods/circagrn/configs/selection.json	Current method review without overstating release readiness	838	095ced7e182528a3f2b056069cce9a467887dffac6f2e9cfb05ddcb949b3f7de	REVIEWED_WITH_OPEN_GATES

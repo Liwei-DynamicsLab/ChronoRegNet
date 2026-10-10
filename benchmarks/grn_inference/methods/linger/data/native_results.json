@@ -1,0 +1,202 @@
+{
+  "storage": "Submission archive only",
+  "files": [
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT1/ZT0/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT1/ZT0/linger_native.csv",
+      "bytes": "177112971",
+      "sha256": "17f9f7353568a59c75aa59ad21aca40b3f57938edf8e185dc5580542e64aed4a",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT1/ZT4/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT1/ZT4/linger_native.csv",
+      "bytes": "177583095",
+      "sha256": "ade1a1f482140f9913d479b410bb003c46b914736582a25448ef7e752a959005",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT1/ZT8/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT1/ZT8/linger_native.csv",
+      "bytes": "177484486",
+      "sha256": "0469937ef6316818b06a8f9b40fc7aa17744c518cd6a7ec41bb63ad0b2179920",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT1/ZT12/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT1/ZT12/linger_native.csv",
+      "bytes": "177502543",
+      "sha256": "2c27d438db6ceabf3011b17c74e14ff92671a3d7dc68b1a898308debcdf40bf1",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT1/ZT16/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT1/ZT16/linger_native.csv",
+      "bytes": "177267425",
+      "sha256": "837f8809615a08c174f9435f5ade70ad9608be486d91c97377ec6777e658dae6",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT1/ZT20/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT1/ZT20/linger_native.csv",
+      "bytes": "177372628",
+      "sha256": "a04ad66a545490007e3b3bdbd494e9e1c5eea826d590073b7a16511b1c02b28e",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT1/pooled/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT1/pooled/linger_native.csv",
+      "bytes": "179747973",
+      "sha256": "df5cef2a5d000001f3ada88a8054c3e1097cadf63339859886ea0595f9ab1fb2",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT2/ZT0/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT2/ZT0/linger_native.csv",
+      "bytes": "176463823",
+      "sha256": "87aefd881904a292b1094f2bf3026c3c39c57549e8c0fabb2d47a9aac7dd50c6",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT2/ZT4/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT2/ZT4/linger_native.csv",
+      "bytes": "176630862",
+      "sha256": "24a842649468abbed0ae13d19945d379484d23911eb34f0c2394dda5ae918814",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT2/ZT8/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT2/ZT8/linger_native.csv",
+      "bytes": "176543040",
+      "sha256": "ddcfe3102d77a71ac14a1a67a98444ad45730cbb4185d64e487e7211ddd35867",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT2/ZT12/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT2/ZT12/linger_native.csv",
+      "bytes": "176710117",
+      "sha256": "9c930c9fbe2e2ef40bd2f10ed873b3afa5c374e13b5cdd7c9cb6075aaad17936",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT2/ZT16/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT2/ZT16/linger_native.csv",
+      "bytes": "176525371",
+      "sha256": "04a2700471f33a2053cd8eac17f22a1a373d1d22fae530f18475ba62da3ca8c2",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT2/ZT20/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT2/ZT20/linger_native.csv",
+      "bytes": "176228070",
+      "sha256": "52cf995f0f0590280a579b8b2ff6b4b7eee8762eaeacacfc690588e4d7a58cf3",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT2/pooled/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT2/pooled/linger_native.csv",
+      "bytes": "179489034",
+      "sha256": "19510273f12fb39b9c6ee7849af348af8385d70bfee029deb4d805fca4465616",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT3/ZT0/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT3/ZT0/linger_native.csv",
+      "bytes": "176722221",
+      "sha256": "c50c27721e186aabff7153f6d5eb17d94f2fdeb7591241b4c4bc89cfef3357ee",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT3/ZT4/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT3/ZT4/linger_native.csv",
+      "bytes": "177198220",
+      "sha256": "d2725824a37404df2c03abda948cb759aea67348e2a5214661b25f498f42a717",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT3/ZT8/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT3/ZT8/linger_native.csv",
+      "bytes": "177394575",
+      "sha256": "9e22bd82e7deab963bfc3dca9fd68a1a7acbd9c328e68a2eaca1a7338fb2d270",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT3/ZT12/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT3/ZT12/linger_native.csv",
+      "bytes": "176883190",
+      "sha256": "92b5092689fd8c5813aa3efab1da7372ad786a181320238be343eb9dba31f10c",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT3/ZT16/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT3/ZT16/linger_native.csv",
+      "bytes": "176627766",
+      "sha256": "b89f1423c6e7dba02ea22e59104824d7e567dcf493a431caf1482c63ec481c86",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT3/ZT20/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT3/ZT20/linger_native.csv",
+      "bytes": "176766042",
+      "sha256": "ab4548750cf32502df9ed07b7f0f8a244d4964e85b21f94af97802c0854e4597",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT3/pooled/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT3/pooled/linger_native.csv",
+      "bytes": "179615540",
+      "sha256": "de943a2cda360b1b5d854893eb6bb08c376339661d3274f2e8aa72dd4eb986b7",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT4/ZT0/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT4/ZT0/linger_native.csv",
+      "bytes": "178599556",
+      "sha256": "b7783cbcd75862e6f876329d6edccfb8c8e6e240bcfbb1734a110916770289f6",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT4/ZT4/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT4/ZT4/linger_native.csv",
+      "bytes": "178755309",
+      "sha256": "11af9b47b4637df93a529af4047788f9e4c8b0b99672f2fa558d92bb59e90562",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT4/ZT8/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT4/ZT8/linger_native.csv",
+      "bytes": "178909311",
+      "sha256": "ebbef0537b1f73d98b4d7b5f82d8f54db38b1345e4f16cf25c8a936582c8c168",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT4/ZT12/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT4/ZT12/linger_native.csv",
+      "bytes": "178495256",
+      "sha256": "15259e299240aaf30c8c77440e27ba81683130cc739c21ab43b4fa93566b4559",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT4/ZT16/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT4/ZT16/linger_native.csv",
+      "bytes": "178256686",
+      "sha256": "019bb7d54259d99ed7d002f941d40d1c461d9a9590172eafedd88f4b248fd659",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT4/ZT20/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT4/ZT20/linger_native.csv",
+      "bytes": "178647820",
+      "sha256": "9ff7ef4e695c4da6818749ab1bbb0f40885f8523089becd68a753c498e25e537",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    },
+    {
+      "path": "benchmark/stage2/methods/linger/results/native/CT4/pooled/linger_native.csv",
+      "original_source": "submission-archive:benchmark/stage2/methods/linger/results/native/CT4/pooled/linger_native.csv",
+      "bytes": "180467279",
+      "sha256": "bb4ad0dd3402b98a6c4306a34d2ac6e549b264e34ee2b16e62459e6af4a542c6",
+      "status": "HASH_AND_CONTENT_VERIFIED"
+    }
+  ],
+  "public_redistribution": "NOT_CLEARED"
+}

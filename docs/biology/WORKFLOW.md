@@ -4,17 +4,17 @@ This module covers the real-liver application of both model stages. The public g
 
 ## Analysis order
 
-| Step | Recorded input and output | Execution placement | Reproduction requirement |
-| --- | --- | --- | --- |
-| Prepare the cohort | Registered WT metadata, 10x HDF5 and mm10 TSS reference to H5AD, training scalers and feature axes | Device A | Match cell identities; fit feature selection and scalers on training cells only; retain the original split. |
-| Fit and infer ClockVAE | Scaled RNA/ATAC features to checkpoint, circular phase and concentration | Device A | Use the selected target contract and a trusted checkpoint; preserve cell order. |
-| Pool observations | Phase posterior and original observations to KNN indices and all-eligible-gene pooled RNA | Device A | Thirty distinct neighbors excluding self, plus the cell itself; recompute pooling when phases change. |
-| Construct candidate skeletons | Observed ATAC support, motif references and target genes to CT-specific Top20 candidates | Device A WSL | Preserve reference versions, gene/TF axes and full-cycle CT-specific skeletons. |
-| Construct and fit Stage2 | Fixed expression, phase, concentration and skeletons to five CT runs | Device B | Match frozen parameters and input hashes; use epoch-500 `latest.pt` for the primary export. |
-| Export network quantities | Checkpoint, parameter archive and candidate skeleton to activity and retained-edge coefficient tables | Device B | Verify checkpoint/archive equality and keep the separate 0.5%, 1% and 2% edge-selection definitions. |
-| Interpret and render | Frozen exports to light/dark programs, expression/activity curves, target sets and ORA | Device A | Use the selected continuous-phase methods, database snapshots and plotted source tables. |
+| Step | Recorded input and output | Reproduction requirement |
+| --- | --- | --- |
+| Prepare the cohort | Registered WT metadata, 10x HDF5 and mm10 TSS reference to H5AD, training scalers and feature axes | Match cell identities; fit feature selection and scalers on training cells only; retain the original split. |
+| Fit and infer ClockVAE | Scaled RNA/ATAC features to checkpoint, circular phase and concentration | Use the selected target contract and a trusted checkpoint; preserve cell order. |
+| Pool observations | Phase posterior and original observations to KNN indices and all-eligible-gene pooled RNA | Thirty distinct neighbors excluding self, plus the cell itself; recompute pooling when phases change. |
+| Construct candidate skeletons | Observed ATAC support, motif references and target genes to CT-specific Top20 candidates | Preserve reference versions, gene/TF axes and full-cycle CT-specific skeletons. |
+| Construct and fit Stage2 | Fixed expression, phase, concentration and skeletons to five CT runs | Match frozen parameters and input hashes; use epoch-500 `latest.pt` for the primary export. |
+| Export network quantities | Checkpoint, parameter archive and candidate skeleton to activity and retained-edge coefficient tables | Verify checkpoint/archive equality and keep the separate 0.5%, 1% and 2% edge-selection definitions. |
+| Interpret and render | Frozen exports to light/dark programs, expression/activity curves, target sets and ORA | Use the selected continuous-phase methods, database snapshots and plotted source tables. |
 
-Execution placement describes the registered project workflow. It does not impose hardware names on future users. Exact published commands will be provided after the adapters and portable paths pass reproduction checks.
+Exact published commands will be provided after the adapters and portable paths pass reproduction checks. External motif tools and suitable training hardware remain workflow requirements.
 
 ## Data and scientific definitions
 
@@ -42,4 +42,4 @@ Each formal transition requires `visualization/checkpoint_figure.svg`, `checkpoi
 4. Regenerate frozen tables and figures with the portable entry points. Compare numeric values and selected identities, inspect the figures, and register the new code hashes separately from historical execution sources.
 5. Register source-data accessions, database versions, redistribution terms, download manifests and a permitted example. External notebook authorship and license remain unresolved.
 
-Source dispositions and SHA-256 identities are in [source_index.tsv](../../biological_validation/source_index.tsv); the machine-readable data contract is [data_contract.json](../../biological_validation/data_contract.json). [reference_files.tsv](../../biological_validation/reference_files.tsv) documents the historical standardized-target chain only. [selected_reference_files.tsv](../../biological_validation/selected_reference_files.tsv) identifies the 126 local files of the author-selected chain without redistributing them or providing a download route. These records do not claim that the withheld adapters are ready to run.
+Source dispositions and SHA-256 identities remain in the internal provenance record; the machine-readable data contract is [data_contract.json](../../analyses/liver/data_contract.json). [reference_files.tsv](../../analyses/liver/reference_files.tsv) documents the historical standardized-target chain only. [selected_reference_files.tsv](../../analyses/liver/selected_reference_files.tsv) identifies the 126 local files of the author-selected chain without redistributing them or providing a download route. These records do not claim that the withheld adapters are ready to run.
