@@ -133,7 +133,7 @@ for the source boundary and interpretation.
 | Compare phase-inference methods | [Phase benchmark](benchmarks/phase_inference/README.md) | Method environments are separate; prior provenance and some portability checks remain open. |
 | Compare GRN-inference methods | [GRN benchmark](benchmarks/grn_inference/README.md) | Frozen selected figures are distinct from a complete six-method rerun. |
 | Inspect real-liver validation | [Liver analysis](analyses/liver/README.md) | A portable end-to-end adapter and public data access remain open. |
-| Report a reproducible issue or propose a change | [GitHub templates](.github/README.md) | Templates guide reports and review; automated clean-clone CI is not yet configured. |
+| Report a reproducible issue or propose a change | [GitHub templates](.github/COLLABORATION.md) | Templates guide reports and review; automated clean-clone CI is not yet configured. |
 
 We list the independent installable projects in [packages](packages/README.md).
 Shared execution support is in [packages/execution_support](packages/execution_support/README.md);
