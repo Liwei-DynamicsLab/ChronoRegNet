@@ -17,8 +17,9 @@ CUDA compatibility. The prior Stage2 source audit recorded 74 passing tests,
 an isolated CPU installation, and a CUDA fixture in an existing
 environment. Clean CUDA installation remains unverified following denial
 of access to the new isolated Python executable. Those historical checks are
-distinct from validation of this packaging layout. Licensing, fully resolved
-dependency locks and scientific acceptance remain release gates.
+distinct from validation of this packaging layout. External resource rights,
+fully resolved dependency locks and scientific acceptance remain release gates;
+first-party code uses the repository's [MIT license](../../LICENSE).
 
 Installed commands are `chronoregnet-stage2-check`, `chronoregnet-stage2`,
 `chronoregnet-bootstrap`, `chronoregnet-export` and `chronoregnet-recover`;

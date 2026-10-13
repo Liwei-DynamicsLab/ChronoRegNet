@@ -1,6 +1,6 @@
 # Third-party software and resources
 
-ChronoRegNet's benchmark compares independently developed methods. Their upstream source code is not included in this tracked release candidate. The metadata files linked below record the versions and license statements used during the local review; each upstream project retains its own terms.
+ChronoRegNet's benchmark compares independently developed methods. The repository's MIT license covers first-party code and accompanying documentation, not the upstream methods or reference resources. Their upstream source code is not included in this tracked release candidate. The metadata files linked below record the versions and license statements used during the local review; each upstream project retains its own terms.
 
 | Method | Upstream | Recorded license information | Local record |
 | --- | --- | --- | --- |

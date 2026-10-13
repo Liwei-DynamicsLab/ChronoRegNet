@@ -56,5 +56,6 @@ installation, a training rerun, or acceptance of manuscript results.
   checkpoints and any external data; do not invent missing cell IDs.
 - Complete biological-validation decisions, benchmark review, and required
   visualization evidence before changing authoritative results.
-- Confirm authorship, license, third-party notices, dependency constraints,
-  and the public data-access route before publication.
+- Confirm rights to selected figure assets and external data, dependency
+  constraints, and the public data-access route before publication. First-party
+  code is covered by the repository's [MIT license](../../LICENSE).
