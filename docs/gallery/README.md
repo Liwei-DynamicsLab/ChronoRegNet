@@ -1,53 +1,39 @@
 # Gallery
 
-These are previews of recorded figures, linked to the source tables and
-renderers bundled with this repository. Figure rendering is distinct from
-repeating model fits or reproducing the complete manuscript analysis. The
-[tutorial index](../tutorials/README.md) distinguishes those routes.
+We use this gallery to introduce selected ChronoRegNet outputs. These are
+recorded figures, not outputs of the eight-cell Quick start. We distinguish
+figures that readers can redraw from bundled tables from liver previews whose
+complete inputs and plotting route are not yet available here.
 
 ## ClockVAE encoder states
 
-[<img src="embedding_story/checkpoint_figure.png" alt="RNA, ATAC and joint encoder embeddings and diagnostics" width="900">](embedding_story/README.md)
+[<img src="embedding_story/checkpoint_figure.png" alt="RNA, ATAC and joint encoder embeddings and phase diagnostics" width="900">](embedding_story/README.md)
 
-Paired synthetic RNA and ATAC encoder views show how the recorded cell
-representation relates to phase. The eight panels use precomputed UMAP
-coordinates; the figure is descriptive, not a newly inferred phase from the
-gallery table. See the [source table, renderer, and provenance](embedding_story/README.md).
+We inspect the RNA, ATAC, and joint encoder representations of paired synthetic
+cells alongside phase diagnostics. The eight panels use recorded UMAP
+coordinates of high-dimensional states. They do not depict ClockVAE's
+one-angle circular latent variable. We provide the
+[source table and renderer](embedding_story/README.md) for a plotting-only redraw.
 
-## Phase inference across input sizes
+## Hep.PV TF regulatory-activity programs
 
-[<img src="../../benchmarks/phase_inference/figures/selected_input_scale/visualization/checkpoint_figure.png" alt="Circular phase error, elapsed time and host memory" width="850">](../../benchmarks/phase_inference/figures/selected_input_scale/README.md)
+[<img src="liver/hep_pv_tf_programs.png" alt="Hep.PV light- and dark-dominant TF regulatory-activity programs" width="900">](liver/README.md)
 
-The author-selected three-panel figure uses a
-[16-row plotted table](../../benchmarks/phase_inference/figures/selected_input_scale/visualization/source_data.csv)
-and a [standalone renderer](../../benchmarks/phase_inference/figures/selected_input_scale/render_figure.py).
-The ClockVAE entries were fitted with sampled-ZT supervision on the same
-development cohort used for evaluation. Hardware and inputs differ between
-methods; the linked guide explains the comparison boundary.
+We show the selected Hep.PV light- and dark-dominant TF programs across
+ClockVAE-predicted phase. The figure displays regulatory-activity curves,
+dominant phase, mode contrast, and program strength. It does not establish
+independent single-cell phase ground truth.
 
-## Global GRN performance
+## Hep.PV regulatory dynamics
 
-[<img src="../../benchmarks/grn_inference/figures/global/performance_matrix.png" alt="Global GRN performance matrix at three sparsities" width="500">](../../benchmarks/grn_inference/figures/README.md)
+[<img src="liver/hep_pv_regulatory_dynamics.png" alt="Hep.PV TF expression, regulatory activity and dynamic edge strength" width="900">](liver/README.md)
 
-The matrix compares edge recovery, weight fidelity and ranking at three
-sparsities without ZT stratification. Its
-[plotted table](../../benchmarks/grn_inference/figures/source_data/global_performance_matrix.csv)
-and [rendering guide](../../benchmarks/grn_inference/plotting/README.md) are
-included. Circle size and color encode relative scores and ranks as indicated
-in the figure; they are not absolute effect sizes.
+We compare TF expression with inferred regulatory activity and display
+selected phase-dependent regulatory edges in Hep.PV. The heatmap is a
+row-scaled view of selected signed edge-strength profiles, not an absolute
+comparison of edge magnitudes. See the [liver figure notes](liver/README.md)
+for the evidence and availability boundary.
 
-## ZT-resolved GRN profiles
-
-[<img src="../../benchmarks/grn_inference/figures/zt_resolved/performance_radar.png" alt="ZT-resolved performance profiles at three sparsities" width="850">](../../benchmarks/grn_inference/figures/README.md)
-
-The radar panels display per-metric normalized benefit. Lower raw MAE,
-MedAE and RMSE correspond to larger benefit radii. The
-[plotted table](../../benchmarks/grn_inference/figures/source_data/zt_resolved_performance_radar.csv)
-and [rendering guide](../../benchmarks/grn_inference/plotting/README.md) are
-available; radar area is not used as a composite score.
-
-The complete benchmark image sets are under
-[phase-inference figures](../../benchmarks/phase_inference/figures/README.md)
-and [GRN-inference figures](../../benchmarks/grn_inference/figures/README.md).
-Real-liver figures are not in this gallery while a portable route to their
-underlying input and selected analysis remains incomplete.
+Benchmark figures remain available in the [phase-inference figure archive](../../benchmarks/phase_inference/figures/README.md)
+and [GRN-inference figure archive](../../benchmarks/grn_inference/figures/README.md),
+outside this gallery.

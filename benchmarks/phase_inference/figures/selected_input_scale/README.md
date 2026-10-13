@@ -1,6 +1,6 @@
 # Figure S2: Stage1 input-scale comparison
 
-The author-selected Figure S2 is the one-row, three-panel comparison in
+We selected the one-row, three-panel Figure S2 comparison in
 `visualization/checkpoint_figure.{pdf,png,svg}`. Panel a shows circular MAE
 (hours, lower is better) with 95% cell-resampling intervals; panel b shows
 fit-plus-inference wall time on a logarithmic axis; panel c shows peak process

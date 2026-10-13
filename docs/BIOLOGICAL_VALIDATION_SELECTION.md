@@ -1,6 +1,6 @@
 # Selected biological-validation method and results
 
-On 2026-10-03, the author selected the target-aligned ClockVAE reconstruction targets (nonnegative log1p RNA and gene activity) and the matched five-cell-type Stage2 liver run. The older standardized-target outputs are retained as historical comparison evidence. Phase, KNN pooling, Stage2 edges, TF programs and ORA must come from the same selected chain.
+On 2026-10-03, we selected the target-aligned ClockVAE reconstruction targets (nonnegative log1p RNA and gene activity) and the matched five-cell-type Stage2 liver run. We retain the older standardized-target outputs as historical comparison evidence. Phase, KNN pooling, Stage2 edges, TF programs and ORA must come from the same selected chain.
 
 The internal submission archive contains the verified selected figures and their evidence records. It is distributed separately from this code-release candidate. The historical figure deck still requires a new asset registration and resolution of remaining old panels before submission. Neither the internal archive nor its local provenance paths are public data-access instructions.
 

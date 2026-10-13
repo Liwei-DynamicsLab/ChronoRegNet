@@ -1,8 +1,8 @@
 # Biological validation
 
-The real-liver multimodal analysis evaluates the combined ClockVAE and CircaGRN workflow. All liver-specific preparation, inference, network analysis and figures belong to this module, including steps that use the shared Stage1 or Stage2 implementations.
+We use the real-liver multimodal analysis to evaluate the combined ClockVAE and CircaGRN workflow. We keep all liver-specific preparation, inference, network analysis and figures in this module, including steps that use the shared Stage1 or Stage2 implementations.
 
-The author selected the target-aligned nonnegative-log1p Stage1 fit and its matched five-cell-type Stage2 results on 2026-10-03. The historical standardized-target fit remains comparison evidence. The selected results and figures are registered in the adjacent manuscript staging directory; the source candidates here have not been promoted to public entry points.
+We selected the target-aligned nonnegative-log1p Stage1 fit and its matched five-cell-type Stage2 results on 2026-10-03. We retain the historical standardized-target fit as comparison evidence. We register the selected results and figures in our separate manuscript archive; the source candidates here have not been promoted to public entry points.
 
 The historical fit used standardized targets with a nonnegative Softplus decoder. Approximately 49.33% of RNA targets and 43.39% of ATAC targets are negative. The selected fit retains the encoder inputs and decoder, and reconstructs nonnegative pre-standardization values instead. Native validation losses use different target scales and must not be ranked directly. Do not mix the historical phase or downstream tables with the selected chain.
 
@@ -13,7 +13,7 @@ The historical fit used standardized targets with a nonnegative Softplus decoder
 | [Workflow and release boundary](../../docs/biology/WORKFLOW.md) | Analysis order, execution placement, figure meaning and remaining release work. |
 | [Data contract](data_contract.json) | Frozen cohort, axes, units, expected files and scientific interpretation. This is documentation, not an executable configuration. |
 | [Historical reference files](reference_files.tsv) | Recorded sizes and SHA-256 values for the older standardized-target chain and Stage1 comparison inputs. This is not the selected target-aligned download manifest. |
-| [Selected reference files](selected_reference_files.tsv) | File identities for 126 files in the local author-selected archive. Access and redistribution remain uncleared; the table contains no download links or data files. |
+| [Selected reference files](selected_reference_files.tsv) | File identities for 126 files in our selected local archive. Access and redistribution remain uncleared; the table contains no download links or data files. |
 | [Stage1 input preflight](preflight.py) | Read-only technical check of the registered selected H5AD, gene axis and scalers. It does not load a checkpoint or train a model. |
 
 The 29 selected source candidates and their imported helpers remain registered in an internal source inventory for further portability work. Hash verification identifies files; it does not certify every branch, dependency or scientific interpretation. The preflight is the only executable liver-specific entry point here; no end-to-end real-liver reproduction route is currently available.

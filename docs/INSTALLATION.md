@@ -1,6 +1,6 @@
 # Installation from a source checkout
 
-ChronoRegNet is not published as a single package on PyPI. Install the
+We do not publish ChronoRegNet as a single package on PyPI yet. Install the
 components you need from this repository. Each component has its own
 `pyproject.toml`; do not assume that one installation provides the entire
 ClockVAE-to-GRN workflow.

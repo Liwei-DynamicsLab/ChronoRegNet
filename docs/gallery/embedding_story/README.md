@@ -1,13 +1,13 @@
 # Stage1 encoder embedding figure
 
-This eight-panel figure uses 20,000 synthetic paired RNA–ATAC cells. The
+We use 20,000 synthetic paired RNA–ATAC cells in this eight-panel figure. The
 bundled `source_data.csv` contains the UMAP coordinates, true and predicted
 phase, circular error, and posterior concentration used in every panel. The
 renderer redraws the panels; it does not refit ClockVAE or recompute UMAP.
 These high-dimensional encoder embeddings are descriptive and are not the
 model's one-angle circular latent variable.
 
-The frozen `checkpoint_figure.png`, `.svg`, and `.pdf` are retained unchanged.
+We retain the frozen `checkpoint_figure.png`, `.svg`, and `.pdf` unchanged.
 Their source and SHA-256 values are listed in `figure_provenance.json`. Its
 historical renderer hash is retained separately from the relocated renderer
 hash; moving the file does not change the authorship of the frozen images. The
@@ -31,5 +31,5 @@ metadata even when rendered pixels agree; compare the image and source data,
 not only the PNG file hash. The local verification reproduced the frozen PNG
 pixels exactly at 5640 × 1230 and 300 dpi with Matplotlib 3.10.8.
 
-The author chose to retain these assets in the private GitHub candidate.
-Manuscript placement and public release remain separate decisions.
+We retain these assets in the private GitHub candidate. Manuscript placement
+and public release remain separate decisions.

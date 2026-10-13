@@ -1,8 +1,9 @@
 # Tutorials and example figures
 
-The tutorials have different scopes. Start with the small executable example,
-then inspect or redraw recorded figures. Rendering a figure from its source
-table does not repeat model fitting, inference, or benchmark evaluation.
+We offer a small executable example and separate figure-redraw guides. We
+recommend starting with the example, then inspecting the recorded figures.
+Rendering a figure from its source table does not repeat model fitting,
+inference, or benchmark evaluation.
 
 | Route | Inputs | Output | Full method rerun? |
 | --- | --- | --- | --- |
@@ -13,10 +14,10 @@ table does not repeat model fitting, inference, or benchmark evaluation.
 
 ## 1. Run the installed ClockVAE pooling component
 
-Follow the [installation guide](../INSTALLATION.md), then from the repository
+Follow our [installation guide](../INSTALLATION.md), then from the repository
 root run `python examples/circular_pooling.py`. The first two cells lie on
-opposite sides of midnight. The example verifies the neighbor choice and
-count sum; it does not estimate their phases. The
+opposite sides of midnight. We use this example to check neighbor selection
+and count summation; it does not estimate their phases. The
 [example source](../../examples/circular_pooling.py) contains the complete
 eight-cell input.
 
@@ -24,33 +25,32 @@ eight-cell input.
 
 [![ClockVAE RNA, ATAC and joint encoder panels](../gallery/embedding_story/checkpoint_figure.png)](../gallery/embedding_story/README.md)
 
-The linked page records the source table, plotting dependencies, output
-command and limits. The UMAP coordinates are precomputed; the renderer
-redraws them without retraining ClockVAE or recomputing UMAP.
+We provide the source table, plotting dependencies, output command, and limits
+on the [figure page](../gallery/embedding_story/README.md). The UMAP
+coordinates are precomputed; our renderer redraws them without retraining
+ClockVAE or recomputing UMAP.
 
 ## 3. Redraw the phase-inference comparison
 
-[![Phase error, time and memory across input sizes](../../benchmarks/phase_inference/figures/selected_input_scale/visualization/checkpoint_figure.png)](../../benchmarks/phase_inference/figures/selected_input_scale/README.md)
-
-The [figure guide](../../benchmarks/phase_inference/figures/selected_input_scale/README.md)
-provides the command and identifies the 16-row source table. Its methods do
-not have identical inputs or hardware conditions. The plotted ClockVAE fits
-used sampled-ZT supervision and are not a test of external generalization.
+We provide the command and 16-row source table in the
+[phase figure guide](../../benchmarks/phase_inference/figures/selected_input_scale/README.md).
+The methods do not have identical inputs or hardware conditions. We trained
+the plotted ClockVAE fits with sampled-ZT supervision; this figure is not a
+test of external generalization.
 
 ## 4. Redraw the GRN comparison figures
 
-[![Global GRN performance across sparsities](../../benchmarks/grn_inference/figures/global/performance_matrix.png)](../../benchmarks/grn_inference/plotting/README.md)
-
-The [plotting guide](../../benchmarks/grn_inference/plotting/README.md) gives
-the exact environment, test, and rendering commands. It uses bundled frozen
-tables and generates Global and ZT-resolved plots. It does not rerun the six
-inference methods. The [gallery](../gallery/README.md) links additional views
-to their source and interpretation.
+Our [GRN plotting guide](../../benchmarks/grn_inference/plotting/README.md)
+provides the environment, test, and rendering commands. We use bundled frozen
+tables to generate Global and ZT-resolved plots; this step does not rerun the
+six inference methods. We keep those comparisons in the benchmark archive,
+outside the [main gallery](../gallery/README.md).
 
 ## Full pipeline boundary
 
-No public training-ready liver input, fitted checkpoint, complete benchmark
-input archive, or small end-to-end ClockVAE-to-GRN fixture is distributed here.
+We do not yet distribute a public training-ready liver input, fitted
+checkpoint, complete benchmark input archive, or small end-to-end
+ClockVAE-to-GRN fixture.
 The [input contracts](../../packages/clockvae/input_contract.md),
 [data availability](../DATA_AVAILABILITY.md), and
 [reproducibility plan](../REPRODUCIBILITY_PLAN.md) describe what remains to
