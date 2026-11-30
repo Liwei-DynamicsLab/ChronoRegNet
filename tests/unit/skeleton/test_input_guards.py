@@ -29,7 +29,7 @@ class ConfigGuards(unittest.TestCase):
             path = Path(directory) / 'config.json'
             path.write_text(json.dumps(payload), encoding='utf-8')
             result = load_config(path)
-            self.assertEqual(result.output_dir, Path(directory) / 'output')
+            self.assertEqual(result.output_dir, (Path(directory) / 'output').resolve())
             return result
 
     def test_valid_defaults_are_preserved(self):
