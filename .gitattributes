@@ -1,3 +1,2 @@
-* -text
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 *.svg whitespace=-trailing-space
-benchmark/stage1/methods/*/environment/observed_packages.tsv whitespace=-trailing-space

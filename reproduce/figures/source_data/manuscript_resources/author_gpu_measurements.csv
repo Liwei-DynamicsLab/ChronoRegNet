@@ -1,0 +1,7 @@
+simulation,scope,method,gpu_memory_mib,unit,source_status,raw_logs_independently_replayed,declared_measurement_basis
+2,global,CircaGRN,1429,MiB,AUTHOR_SUPPLIED_MEASURED,False,Author states same method as current manuscript; measured on another computer
+2,zt_resolved,CircaGRN,1147,MiB,AUTHOR_SUPPLIED_MEASURED,False,Author states same method as current manuscript; measured on another computer
+2,zt_resolved,Dictys,15240,MiB,AUTHOR_SUPPLIED_MEASURED,False,Author states same method as current manuscript; measured on another computer
+3,global,CircaGRN,1405,MiB,AUTHOR_SUPPLIED_MEASURED,False,Author states same method as current manuscript; measured on another computer
+3,zt_resolved,CircaGRN,1378,MiB,AUTHOR_SUPPLIED_MEASURED,False,Author states same method as current manuscript; measured on another computer
+3,zt_resolved,Dictys,21470,MiB,AUTHOR_SUPPLIED_MEASURED,False,Author states same method as current manuscript; measured on another computer

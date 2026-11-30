@@ -36,61 +36,7 @@ logs/
 **/review_candidates/
 /provenance/
 **/CODE_REVIEW*.tsv
-RELEASE_STATUS.json
-
-# Benchmark sources awaiting individual and portability review.
-/benchmarks/grn_inference/methods/*/code/
-/benchmarks/grn_inference/plotting/review_pending/
-/benchmarks/grn_inference/evaluation/review_pending/
-/benchmarks/phase_inference/provenance/
-/benchmarks/phase_inference/methods/cyclops/run_cyclops.py
-/benchmarks/phase_inference/methods/cyclops/run_cyclops_legacy.jl
-# Superseded Figure S2 input-scale artifacts remain in the local archive.
-/benchmarks/phase_inference/figures/input_scale/
-/benchmarks/phase_inference/figures/source_data/input_size_summary.csv
-/benchmarks/phase_inference/figures/evidence/
-/benchmarks/phase_inference/figures/selected_input_scale/redraw_*/
-/benchmarks/grn_inference/figures/global/performance_radar_01.png
-/benchmarks/grn_inference/figures/global/sparsity_sensitivity_01.png
-
-# Third-party benchmark snapshots pending full dependency review.
-/benchmarks/phase_inference/methods/*/vendor/
-
-/benchmarks/grn_inference/plotting/reproduced/
-
-/benchmarks/grn_inference/figures/evidence/resource_reference_layout/
-/docs/gallery/embedding_story/figure_manifest.json
-/docs/gallery/embedding_story/visual_qa_report.json
-/docs/gallery/embedding_story/decision.md
-/docs/gallery/embedding_story/render_stage1_embedding_story_strip.py
-
-# Private frozen figure records; publish reviewed .public sidecars.
-/benchmarks/phase_inference/figures/evidence/figure_manifest.json
-/benchmarks/grn_inference/figures/evidence/figure_manifest.json
-/benchmarks/grn_inference/figures/source_data/input_inventory.csv
-/benchmarks/grn_inference/figures/source_data/method_capabilities.csv
-
-# Retain exclusions for untracked source archives at their original local paths.
-/benchmark/stage2/methods/*/code/
-/benchmark/stage2/plotting/review_pending/
-/benchmark/stage2/evaluation/review_pending/
-/benchmark/stage1/provenance/
-/benchmark/stage1/methods/cyclops/run_cyclops.py
-/benchmark/stage1/methods/cyclops/run_cyclops_legacy.jl
-/benchmark/stage1/figures/input_scale/
-/benchmark/stage1/figures/source_data/input_size_summary.csv
-/benchmark/stage1/figures/evidence/
-/benchmark/stage1/figures/selected_input_scale/redraw_*/
-/benchmark/stage2/figures/global/performance_radar_01.png
-/benchmark/stage2/figures/global/sparsity_sensitivity_01.png
-/benchmark/stage1/methods/*/vendor/
-/benchmark/stage2/plotting/reproduced/
-/benchmark/stage2/figures/evidence/resource_reference_layout/
-/stage1/figures/embedding_story/figure_manifest.json
-/stage1/figures/embedding_story/visual_qa_report.json
-/stage1/figures/embedding_story/decision.md
-/stage1/figures/embedding_story/render_stage1_embedding_story_strip.py
-/benchmark/stage1/figures/evidence/figure_manifest.json
-/benchmark/stage2/figures/evidence/figure_manifest.json
-/benchmark/stage2/figures/source_data/input_inventory.csv
-/benchmark/stage2/figures/source_data/method_capabilities.csv
+/results/
+/reproduce/data/downloads/
+.coverage
+htmlcov/

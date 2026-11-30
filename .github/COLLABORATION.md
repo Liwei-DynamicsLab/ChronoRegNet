@@ -4,6 +4,7 @@ We use `ISSUE_TEMPLATE/bug_report.md` to request the smallest reproducible
 example and relevant environment details. We use `pull_request_template.md` to
 record the purpose, validation, and release checks for proposed changes.
 
-We have not added an automated workflow yet. We will add CI after the
-redistributable small end-to-end fixture and clean-install commands pass on a
-fresh clone, so a green badge does not overstate current reproducibility.
+`workflows/software-check.yml` builds and installs the Python wheel, runs unit
+tests and executes our invented small paired-input example on Windows and Linux.
+These checks cover software integration. They do not establish successful
+reproduction of the manuscript, a GPU environment or the external motif tools.

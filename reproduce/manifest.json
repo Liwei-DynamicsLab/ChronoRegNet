@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "LOCAL_MIGRATION_VALIDATED_WITH_EXTERNAL_DATA_GAPS",
+  "phase_benchmark": "native_official_zt_calibrated",
+  "grn_benchmark": "selected_six_method_frozen_results",
+  "biology": "seed_genes_99_random_seed_42_lambda_reg_0.1",
+  "final_manuscript_additions": [],
+  "scientific_results_recomputed": false,
+  "implemented_additions": [
+    "simulation2",
+    "simulation3",
+    "cell_gene_scale_eight_tasks",
+    "low_kappa_collection_zt_comparison",
+    "modality_ablation"
+  ],
+  "complete_research_rerun_certified": false,
+  "data_access": "External URLs and frozen-runtime distribution remain pending",
+  "open_gates": [
+    {
+      "id": "external_assets",
+      "status": "PENDING",
+      "scope": "Stable download locations for registered large matrices, native outputs, trained weights, external references and frozen first-party snapshots"
+    },
+    {
+      "id": "liver_orchestration",
+      "status": "PARTIAL",
+      "scope": "Portable selected training and TF export are present; complete preprocessing, inference, pooling, Stage2, target-set and ORA orchestration still requires migration"
+    },
+    {
+      "id": "native_refit_equivalence",
+      "status": "NOT_RUN",
+      "scope": "Native phase methods, low-kappa comparison and modality ablation were not refitted in the new layout; utility tests and CLI checks are not full scientific equivalence"
+    },
+    {
+      "id": "r_conda_validation",
+      "status": "PARTIAL",
+      "scope": "R source parsing and 14 waveform contracts passed with an existing R library; a fresh conda construction and full generator run were not performed"
+    },
+    {
+      "id": "resource_remeasurement_provenance",
+      "status": "DOCUMENTED_LIMITATION",
+      "scope": "Final manuscript resource inputs include author-reported remeasurements without independent replay of all raw logs"
+    }
+  ]
+}

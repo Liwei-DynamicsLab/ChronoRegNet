@@ -1,0 +1,268 @@
+{
+  "status": "PREPARED",
+  "scope": "EXPERIMENTAL_ONLY",
+  "authoritative_replacement_authorized": false,
+  "original_table": "Table S5",
+  "dataset": "synthetic_stage1_v31_edge010_rna080_atac060_seed42",
+  "n_cells": 20000,
+  "n_train": 10000,
+  "n_val": 10000,
+  "new_fits": 15,
+  "reuse_rows": 3,
+  "seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "arms": [
+    "rna_only",
+    "rna_atac_concat",
+    "rna_atac_poe"
+  ],
+  "dropout": [
+    0,
+    0.1
+  ],
+  "new_seed_count": 79,
+  "new_background_count": 1921,
+  "seed_rule": "104 candidate genes; raw RNA detection >= 1% in the frozen 10,000 training cells",
+  "background_rule": "Frozen training-only full-gene log variance ranking, descending variance, ascending gene symbol; exclude selected seeds",
+  "normalization": "Unchanged selected-feature library scaling to 10,000, log1p, separately for RNA and ATAC; no gene-wise standardization",
+  "normalization_audit": {
+    "original_shared_raw_rna_equal": true,
+    "original_rna_reconstruction_max_error": 2.3840805862818115e-07,
+    "original_atac_raw_to_normalized_scaling_max_relative_error": 2.9809288482063323e-07
+  },
+  "phase_path": "Original predict_full theta_hat; no candidate posterior_mean/75%-25% seed objective",
+  "loss_contract": {
+    "lambda_rna": 1.0,
+    "lambda_atac": 0.4,
+    "lambda_kl": 0.1,
+    "lambda_reg": 0.3,
+    "lambda_anch": 0.1,
+    "lambda_cons": 0.15,
+    "lambda_unif": 0.0001,
+    "lambda_clock": 0.0,
+    "kappa_zt": 0.0,
+    "max_epochs": 150,
+    "kl_warmup_epochs": 30,
+    "batch_size": 128,
+    "patience": 12,
+    "lr": 0.0001
+  },
+  "selection_metric": "val_total_loss_post_kl_warmup",
+  "truth_used_for_training_or_selection": false,
+  "old_protocols": [
+    {
+      "path": "protocol.json",
+      "bytes": 3652,
+      "sha256": "ccb9b53a1cb04336d259320dce5862f2acf6db901dd1d223d21505b52430e3f0"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 4007,
+      "sha256": "12d0914535374802f63a01a22abc5826a274c37fa588509298b449ad2786d99c"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "atac_activity.npy",
+      "bytes": 167440128,
+      "sha256": "a5d8fd46f3e8e715b7a800b9d6e2fd328e980d6c54172f9866e68b1fa4e4eb54"
+    },
+    {
+      "path": "background_order.txt",
+      "bytes": 176403,
+      "sha256": "67a1a1be08908714d831c9385905d1dd285efce4c1ed65560fb84a218506ea05"
+    },
+    {
+      "path": "cell_metadata.csv",
+      "bytes": 550318,
+      "sha256": "e06e974125c86291fe7c01b3082884c741b4c5f94a067c105764a7f96be913cb"
+    },
+    {
+      "path": "files.csv",
+      "bytes": 477,
+      "sha256": "1b757cdf904a52f4dae320e92a123f27d5899020efc6448fb6844d8dce7c731a"
+    },
+    {
+      "path": "full_gene_diagnostics.csv",
+      "bytes": 1064185,
+      "sha256": "4693b0b80163508ce975b8729ce2e093c099c81ff0bfbb62c62478e474b02756"
+    },
+    {
+      "path": "gene_names.txt",
+      "bytes": 18532,
+      "sha256": "d2ce4bc49270138fc6a780bb339b4d26a87ef4cd172e04492855c31f6be3fbb8"
+    },
+    {
+      "path": "rna_counts.npy",
+      "bytes": 167440128,
+      "sha256": "1c950bcaeff0523711049da56269ac663ff4056012b197c86c220f3e47ea5450"
+    },
+    {
+      "path": "rna_library.npy",
+      "bytes": 160128,
+      "sha256": "fb5c46a8df11222decff8410bcd07d360cfcbce6b1502635f5aba1799ceb2fca"
+    },
+    {
+      "path": "source_manifest.json",
+      "bytes": 1762,
+      "sha256": "b5b3bf95c97a0ecae8cebe7e076e04898fa2cd56102229f17cb85855873feb65"
+    }
+  ],
+  "input_files": [
+    {
+      "path": "inputs/condition_ids.npy",
+      "bytes": 80128,
+      "sha256": "8376397e35b999182f53ff373b2d55f4a9678ee4af328d80b69dad065803f664"
+    },
+    {
+      "path": "inputs/ct_labels.npy",
+      "bytes": 80128,
+      "sha256": "f57a89a140de1472abd8bcaa69f502b010b8b365ead361a89f3e9a1ab754635a"
+    },
+    {
+      "path": "inputs/gene_names.txt",
+      "bytes": 17759,
+      "sha256": "f0ad74de7aa6db57a4db15c9a8bf9d5f53b056502454bbc943b392af37804515"
+    },
+    {
+      "path": "inputs/n_hvg.npy",
+      "bytes": 136,
+      "sha256": "53612d1206683f6da51ea45b21b19a69b0e38ce92a6d6be57e1162c4873f34bd"
+    },
+    {
+      "path": "inputs/n_marker.npy",
+      "bytes": 136,
+      "sha256": "af0e1bf2a58ee159747ebbbbf2770354f1c9bc4dd8a3e9b7e253fab8e893cace"
+    },
+    {
+      "path": "inputs/sample_ids.npy",
+      "bytes": 80128,
+      "sha256": "b579d893c1c5a98a9b72403fa25c094e1f9b6eb11953c86fe403234d9c6df753"
+    },
+    {
+      "path": "inputs/sample_zt.npy",
+      "bytes": 152,
+      "sha256": "9bb74df952b711c81ac018792682e9dc147b431b44d3c69af032754dc95866b0"
+    },
+    {
+      "path": "inputs/seed_genes.txt",
+      "bytes": 532,
+      "sha256": "9029181241a163fd1dc1615d09ccb63542e7ecfc12e15a6b60b828ad07850329"
+    },
+    {
+      "path": "inputs/seed_selection.json",
+      "bytes": 1662,
+      "sha256": "b717b447585a49caba163e614bd130481517e66735b9a6185e7704a46dcd559e"
+    },
+    {
+      "path": "inputs/seed_selection_audit.csv",
+      "bytes": 32647,
+      "sha256": "625622927d4c894e2398a5d22da262914cf024452ec534ac55e7285e10bc2e46"
+    },
+    {
+      "path": "inputs/theta_true.npy",
+      "bytes": 80128,
+      "sha256": "0cda4daabd6196ea3e0bfb8377ee68f0ba9b71937163f95ac07719704301774b"
+    },
+    {
+      "path": "inputs/train_idx.npy",
+      "bytes": 80128,
+      "sha256": "04b2aa5e87a4dac3d609139275b964b13222010bbb072a5f0e3037bfbb06f983"
+    },
+    {
+      "path": "inputs/val_idx.npy",
+      "bytes": 80128,
+      "sha256": "716108835654bb6bafa287f3dd055b4b5acabf45dd5f4565b582ef64c9ef269b"
+    },
+    {
+      "path": "inputs/x_atac.npy",
+      "bytes": 160000128,
+      "sha256": "52e4fe2289baf13c291ae32dbddf48692bf0598b9cbd8e50b788d6d89105f89d"
+    },
+    {
+      "path": "inputs/x_rna.npy",
+      "bytes": 160000128,
+      "sha256": "32cee92f0dea713ae45410cbb105a1cb0cb69032003d5fdd1ecfc1718113a726"
+    },
+    {
+      "path": "inputs/x_rna_raw.npy",
+      "bytes": 160000128,
+      "sha256": "35ff50ec762015a25376be39240093c7809daa2e94bcb6260b2ab8bdfeb75792"
+    }
+  ],
+  "runtime_files": [
+    {
+      "path": "src/stage1/02_train.py",
+      "bytes": 50859,
+      "sha256": "babdf12f217ba6412431907a50d3dd8e9193d49a9d90ddcc26968a6268cff6e0"
+    },
+    {
+      "path": "src/stage1/config.py",
+      "bytes": 27034,
+      "sha256": "850341187815d61a563628abe290f70343420d2ede64f0a1f5640a50d5c59894"
+    },
+    {
+      "path": "src/stage1/data_loader.py",
+      "bytes": 19353,
+      "sha256": "9644333bc632dbcfa156d57704f2befeaf6f4e6f0017a30178aeb5eae4554de0"
+    },
+    {
+      "path": "src/stage1/decoders.py",
+      "bytes": 8594,
+      "sha256": "9d1f945ea504c86d91d8458842b272b6980194936e88652ec272534b43805ce3"
+    },
+    {
+      "path": "src/stage1/encoders.py",
+      "bytes": 8869,
+      "sha256": "2aa93a2b3bb2ec83181e18af1c8878d9c2b2f8abdd1254f79cf4a2a5ab5e87b2"
+    },
+    {
+      "path": "src/stage1/losses.py",
+      "bytes": 13313,
+      "sha256": "35413d1b8dbf3910ea13eb74da1adf1acac49eea7ed8021b6f65e2d822d61eac"
+    },
+    {
+      "path": "src/stage1/model.py",
+      "bytes": 18772,
+      "sha256": "d481fc3acf510b992679113035adb8aaa9de2803019f62e73ce7b2ebd861df72"
+    },
+    {
+      "path": "src/stage1/phase_predictor.py",
+      "bytes": 9555,
+      "sha256": "9c50ffcb5b6d96b337eeb56f189e56e37c67f226533c83e232ed8aa271488c0f"
+    },
+    {
+      "path": "src/stage1/poe.py",
+      "bytes": 7924,
+      "sha256": "de4b1489660f2667a3d8021ee6b9c40369042549cb44c8c775ea9a3a9f861acd"
+    },
+    {
+      "path": "src/stage1/real_data_loader.py",
+      "bytes": 34402,
+      "sha256": "db40cf7573f2346f3abde8cf9ed706ef3a961f7f2ce0457b45fcf9ba244622b3"
+    },
+    {
+      "path": "src/stage1/seed_selection.py",
+      "bytes": 8777,
+      "sha256": "9a57b808147b6ca588828e6636d53ae40b17fd99599d34824786974f19c58d9b"
+    },
+    {
+      "path": "src/stage1/__init__.py",
+      "bytes": 17,
+      "sha256": "180b6eb9d9c9ed88c71be5cadf9c4512e5a0a3b9894f0fea168f3a73f8174661"
+    },
+    {
+      "path": "src/stage1/resources/mouse_liver_rhythmic_genes.source.json",
+      "bytes": 509,
+      "sha256": "586373c4a86c8eb771116aac5de2e47f7acd0a4c184ad9096766c9be8fc7ce1c"
+    },
+    {
+      "path": "src/stage1/resources/mouse_liver_rhythmic_genes.tsv",
+      "bytes": 26606,
+      "sha256": "d9d2b00ad8fd4ffda41d0321f757877647d2482ddbf6c86115c377b24f086ee7"
+    }
+  ]
+}

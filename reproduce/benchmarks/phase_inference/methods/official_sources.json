@@ -1,0 +1,38 @@
+{
+  "schema_version": "stage1-official-sources-1.0",
+  "sources": {
+    "tempo_liver_prior": {
+      "sha256": "be0add6986c3e7b2c5fff3fcab5152d91942ab3adc691af5cefddf8d1782da95",
+      "upstream": "https://github.com/bauerbach95/tempo",
+      "source_file": "clock_liver_acrophase_prior.csv"
+    },
+    "tempo_checkpoint_selector": {
+      "sha256": "b3c61b988064fe6491fda279b7f1f7fc8680299ca8f1570e4cc393707ba465a5",
+      "source_file": "clock_posterior_opt.py"
+    },
+    "tempo_gene_fit": {
+      "sha256": "f1269b66c78f7ae8deb8fa88c7e7221cfc17d7bc63725b2a9a26b22dfc7ffd8a",
+      "source_file": "gene_fit.py"
+    },
+    "cyclum_tuning": {
+      "sha256": "c3001cf070055015476ddd1902181317fdeab9a7a6d2cd0e34e81077323bd8c4",
+      "upstream": "https://github.com/KChen-lab/Cyclum",
+      "source_file": "tuning.py"
+    },
+    "cyclops_liver_seeds": {
+      "sha256": "0e9c39bc2b99bb5f51a2aa6965f13c71b0d871dce0642764f81063027ab77838",
+      "upstream": "https://github.com/ranafi/CYCLOPS",
+      "source_file": "BHTC_cyclers.csv"
+    },
+    "cyclops_autoencoder": {
+      "sha256": "856b1f6eff7b023de8b7b6ce6c25c1393197df8592fb8f3012cf0b144087a630",
+      "source_file": "CYCLOPS_v6_2a_AutoEncoderModule.jl"
+    },
+    "cyclops_alignment_prior": {
+      "sha256": "8bb94d56f92131c5471da0008827d630d9044f94a990ea53baaa647cf87c9ee4",
+      "upstream": "https://github.com/ranafi/CYCLOPS-2.0/blob/main/CYCLOPS.jl#L10-L12",
+      "note": "Exact 17-gene constants; project-specific weights are excluded.",
+      "source_file": "cyclops_mouse_clock_acrophases.csv"
+    }
+  }
+}

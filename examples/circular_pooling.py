@@ -3,7 +3,7 @@
 import numpy as np
 from scipy.sparse import csr_matrix
 
-from chronoregnet_stage1.pool import (
+from chronoregnet.pooling import (
     build_pooler,
     build_within_group_circular_knn,
     circular_pool_phase,

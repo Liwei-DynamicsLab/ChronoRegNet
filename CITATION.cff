@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use ChronoRegNet, please cite this software. Publication metadata will be added when available."
+type: software
+title: ChronoRegNet
+authors:
+  - family-names: Xiao
+    given-names: Lishan
+  - family-names: Zhang
+    given-names: Qian
+  - family-names: Gong
+    given-names: Kun
+  - family-names: Li
+    given-names: Junfang
+  - family-names: Zhao
+    given-names: Liang
+  - family-names: Zong
+    given-names: Tingyu
+  - family-names: Wang
+    given-names: Zhibin
+  - family-names: Zhang
+    given-names: Liwei
+  - family-names: Sun
+    given-names: Pin
+repository-code: "https://github.com/Liwei-DynamicsLab/ChronoRegNet"
+license: MIT
+abstract: "ChronoRegNet links cellular circadian phase to continuous regulatory dynamics in single-cell multiomics through ClockVAE phase refinement and CircaGRN network inference."
+keywords:
+  - circadian phase
+  - single-cell multiomics
+  - gene regulatory networks
+  - variational autoencoder

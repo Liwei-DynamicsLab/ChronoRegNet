@@ -1,0 +1,69 @@
+{
+  "files": {
+    "circadian_model/__init__.py": {
+      "bytes": 688,
+      "sha256": "8d178ed670ef7c48bdf8cd5d9529b47603c66a0142a55c2188c53634108dfe6d"
+    },
+    "circadian_model/__main__.py": {
+      "bytes": 3319,
+      "sha256": "108f0c834ddd66d84a51e0820b49d3f6ceb94461175bc363bbbcaf1f76c0c959"
+    },
+    "circadian_model/api.py": {
+      "bytes": 4566,
+      "sha256": "85e8d9f687eca90d93505a9f5a02def7471331a3cf2e7dcc72c6a2b455c19958"
+    },
+    "circadian_model/commands.py": {
+      "bytes": 9456,
+      "sha256": "434d2036a54582090b2581f3a2914bb3d89c16b7a3d57b2e8999990e2d3193b5"
+    },
+    "circadian_model/inventory.py": {
+      "bytes": 7507,
+      "sha256": "d47e2a8ec4460aac481cd608cce44ce964cb901b45fd6cc627d46e2f6ddd9488"
+    },
+    "circadian_model/manifest.py": {
+      "bytes": 5866,
+      "sha256": "6f88435255e8cfcb07d9e0537c7a8a02f95a2991ba9f63b09aa3c0503bc85fd3"
+    },
+    "circadian_model/parameters.py": {
+      "bytes": 6413,
+      "sha256": "1397df9ae7a5fb424a10b33ba12e58a9892b3e89a943f8eb480e64809da18899"
+    },
+    "circadian_model/progress.py": {
+      "bytes": 10095,
+      "sha256": "3942aca6c74292066b8da4f5cb2517267ac27eb3b687363d7cb3d504fa0e824a"
+    },
+    "circadian_model/test_package_contract.py": {
+      "bytes": 6552,
+      "sha256": "3bcc14d97b8998592fe1446f91750cbe2e90f3fff0e3c478fc0a5da6728be0b7"
+    },
+    "circadian_model/test_progress.py": {
+      "bytes": 1833,
+      "sha256": "e175472d87ce0a49ffd685d09d20596209f6183d7c31136bbc8a92727a215b08"
+    },
+    "stage2/check_inputs.py": {
+      "bytes": 14780,
+      "sha256": "2f8fb06877d0f4e9d4a18b4ab25dfa0c1bef61b7df73d7658f16f0b74ee72778"
+    },
+    "stage2/export_edges.py": {
+      "bytes": 7168,
+      "sha256": "a72f7d6e53243d2d3aa17b93c3963111b1d1e6c3a345b3e2d8f1ce5cf3eefc81"
+    },
+    "stage2/module_a.py": {
+      "bytes": 8575,
+      "sha256": "4922852f0bdcabef52f54d5779621e4772b0bbba2c4c2a9b4400baa0257943d4"
+    },
+    "stage2/module_b.py": {
+      "bytes": 23564,
+      "sha256": "165498f5cbf890261be079c54db0a55e2b04c4b8cca69897176ec80d26a6fc34"
+    },
+    "stage2/run_stage2.py": {
+      "bytes": 15525,
+      "sha256": "804ecb1f9fbcb316679c4fa25ef6461608a48853e97f3fb44ebba3bdbd770222"
+    },
+    "stage2/sde_model.py": {
+      "bytes": 23081,
+      "sha256": "22c08efd57d13c0d1313eda535838ec6995d68ff3d18c17861a5a2c808640508"
+    }
+  },
+  "availability": "Frozen source asset pending portable release review; not included in the installed package."
+}

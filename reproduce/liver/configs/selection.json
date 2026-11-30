@@ -1,0 +1,25 @@
+{
+  "seed_gene_count": 99,
+  "background_gene_count": 1901,
+  "random_seed": 42,
+  "lambda_reg": 0.1,
+  "selected_epoch": 133,
+  "phase_path": "theta_hat",
+  "neighbours": 30,
+  "self_inclusive_pool_size": 31,
+  "stage2_epoch": 500,
+  "cell_types": [
+    "Endothelial",
+    "Fibroblasts",
+    "Hep.CV",
+    "Hep.PV",
+    "Kupffer"
+  ],
+  "implementation_status": "frozen_runtime_adapter_included_new_environment_verification_pending",
+  "frozen_runtime": {
+    "filename": "liver_training_runtime.zip",
+    "bytes": 106733,
+    "sha256": "b0535c5a6b10a1adbf3510d7126f1decd68d28394dc5fcbdf72c8f162b2d0228",
+    "url": null
+  }
+}

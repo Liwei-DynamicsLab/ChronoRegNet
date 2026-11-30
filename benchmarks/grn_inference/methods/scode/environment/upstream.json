@@ -1,8 +1,0 @@
-{
-  "repository": "https://github.com/hmatsu1226/SCODE",
-  "commit": "d481cd807b9b44e8148d540cdac15cbcae159478",
-  "source_sha256": "f7e6c9b54877bde602223c386f6f292b818a6884673bf06e8cf96da28c127896",
-  "license_declaration": "MIT in upstream README; Copyright (c) 2016 Hirotaka Matsumoto",
-  "local_source_unmodified": true,
-  "dependency_installation_verified": false
-}

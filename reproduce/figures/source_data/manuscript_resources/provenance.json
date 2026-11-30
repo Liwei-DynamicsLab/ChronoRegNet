@@ -1,0 +1,232 @@
+{
+  "scope": "Selected manuscript resource plot source values, not independently repeated resource measurements.",
+  "selected_panels": [
+    "Figure S4c",
+    "Figure S8c",
+    "Figure S8d",
+    "Figure S9c",
+    "Figure S9d"
+  ],
+  "rows": 84,
+  "normalization": "Local source paths replaced by stable source IDs; all other CSV fields retained without numerical changes.",
+  "original_merged_source": {
+    "original_filename": "source_data.csv",
+    "bytes": 81436,
+    "sha256": "872644080937d6a9ee18175e5e95e7ed76044bc9e24e8b35b098df0cef3d05ca"
+  },
+  "composite_source": {
+    "original_filename": "source_data.csv",
+    "bytes": 81524,
+    "sha256": "56d5cb1428d4ad8e73300f829c1fb3dc8f8be9dfdcd6ad46ae5ca2c8709f2fbd",
+    "all_84_parsed_rows_equal_original_merged_source": true
+  },
+  "author_gpu_supplement": {
+    "records": 6,
+    "source_status": "AUTHOR_SUPPLIED_MEASURED",
+    "raw_logs_independently_replayed": false,
+    "basis": "Author-declared GPU-memory increment relative to prelaunch baseline, measured separately from original timing and RAM traces.",
+    "hardware_model_recorded": false
+  },
+  "author_zt_supplement": {
+    "records": 12,
+    "source_status": "AUTHOR_SUPPLIED_REMEASURED",
+    "raw_logs_independently_replayed": false,
+    "basis": "Author-declared independent ZT-scoped elapsed time and peak process-tree RAM using the manuscript method."
+  },
+  "original_native_gpu_missingness_preserved": true,
+  "hypothetical_preview_used": false,
+  "final_artwork": [
+    {
+      "figure": "Figure S8",
+      "selected_document": "Supporting_Figures.docx",
+      "document_member": "word/media/image10.png",
+      "bytes": 611260,
+      "sha256": "b50a437a75edb65c014170e2481bb71ab20316bca78387523410d3d2debecc98",
+      "embedded_artwork_byte_identity": true
+    },
+    {
+      "figure": "Figure S9",
+      "selected_document": "Supporting_Figures.docx",
+      "document_member": "word/media/image11.png",
+      "bytes": 608131,
+      "sha256": "4892de234fbef9df022c027ddc9ba04f28e6906b24b470c40da5d71c4e512f41",
+      "embedded_artwork_byte_identity": true
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "resource_source_01",
+      "original_filename": "source_data.csv",
+      "bytes": 3255,
+      "sha256": "f35abcaa5b0e667134f92137655843fba1dbac153a249de892e47d2ae9c17a48",
+      "description": "Original recorded resource summary; source-location identifiers are not distributed."
+    },
+    {
+      "source_id": "resource_source_02",
+      "original_filename": "author_supplied_ZT_remeasurements.csv",
+      "bytes": 1870,
+      "sha256": "18deb28b042bbf9b468e81f34a7b3b9042ec6da95680306a83c48c6f74ef2288",
+      "normalized_file": "author_zt_remeasurements.csv"
+    },
+    {
+      "source_id": "resource_source_03",
+      "original_filename": "author_supplied_gpu_measurements.csv",
+      "bytes": 951,
+      "sha256": "5d51c94574b1be982c0a5913db9b86ca39efdd1a0b9f3ab55fef984d1772adef",
+      "normalized_file": "author_gpu_measurements.csv"
+    },
+    {
+      "source_id": "resource_source_04",
+      "original_filename": "source_data.csv",
+      "bytes": 24597,
+      "sha256": "6b5ce20e4a79cb417eb1de3dd6b3c32dfc7b2330cc2f6e387cda2c7d868d3303",
+      "description": "Original recorded resource summary; source-location identifiers are not distributed."
+    },
+    {
+      "source_id": "resource_source_05",
+      "original_filename": "source_data.csv",
+      "bytes": 11749,
+      "sha256": "391ec87752e5bd5a38fcea1d3ca7b13cb5b6046cec5dd5e3fde080740d2101f0",
+      "description": "Original recorded resource summary; source-location identifiers are not distributed."
+    }
+  ],
+  "normalized_files": {
+    "author_gpu_measurements.csv": {
+      "bytes": 951,
+      "sha256": "5d51c94574b1be982c0a5913db9b86ca39efdd1a0b9f3ab55fef984d1772adef"
+    },
+    "author_zt_remeasurements.csv": {
+      "bytes": 1870,
+      "sha256": "18deb28b042bbf9b468e81f34a7b3b9042ec6da95680306a83c48c6f74ef2288"
+    },
+    "resource_summary.csv": {
+      "bytes": 67108,
+      "sha256": "41c1e8fd27a1c93b5b289ee4769c59aafece8ae49525be96c230df05fc90fad7"
+    }
+  },
+  "limitations": [
+    "Author-supplied supplements have source tables and retained author declarations, but raw measurement traces and hardware identifiers have not been independently verified.",
+    "Missing GPU attribution is distinct from a CPU-only workflow; CPU-only classification requires execution evidence in addition to these source rows.",
+    "These tables reproduce plotted values; they do not rerun method fitting or resource sampling."
+  ],
+  "execution_route_evidence": [
+    {
+      "simulations": [
+        2,
+        3
+      ],
+      "scopes": [
+        "global",
+        "zt_resolved"
+      ],
+      "gpu_missing_is_not_zero": true,
+      "method": "CellOracle",
+      "status": "CPU_EXECUTION_ROUTE_CONFIRMED_AT_REGISTERED_WRAPPER",
+      "route": "CellOracle PCA, KNN imputation and bagging ridge using sklearn and n_jobs; actual resource commands are tied to the pinned retained wrapper.",
+      "evidence": [
+        {
+          "original_filename": "run_celloracle.py",
+          "bytes": 19688,
+          "sha256": "1a1c7da9d8dca9572cff744bc04be308027b5010c5fefcbb4c22011cac17eda7",
+          "lines": [
+            202,
+            233,
+            350,
+            366
+          ]
+        }
+      ],
+      "limit": "The full installed third-party call stack and whole-system GPU occupancy were not independently audited."
+    },
+    {
+      "simulations": [
+        2,
+        3
+      ],
+      "scopes": [
+        "global",
+        "zt_resolved"
+      ],
+      "gpu_missing_is_not_zero": true,
+      "method": "GENIE3",
+      "status": "CPU_EXECUTION_ROUTE_CONFIRMED_AT_REGISTERED_RUNNER",
+      "route": "R GENIE3 with explicit CPU core count; native acceptance records register Global and six ZT tasks per cell type.",
+      "evidence": [
+        {
+          "original_filename": "run_genie3.R",
+          "bytes": 4591,
+          "sha256": "bc133df5ab63690082c0f8ce3454f1743128b0e2eaf0f840852b771ea562c498",
+          "lines": [
+            42,
+            44,
+            67,
+            72
+          ]
+        }
+      ],
+      "limit": "Registered R execution evidence is not a measured zero-GPU value."
+    },
+    {
+      "simulations": [
+        2,
+        3
+      ],
+      "scopes": [
+        "global",
+        "zt_resolved"
+      ],
+      "gpu_missing_is_not_zero": true,
+      "method": "SCODE",
+      "status": "CPU_EXECUTION_ROUTE_CONFIRMED_AT_REGISTERED_RUNNER",
+      "route": "R SCODE using MASS, lm and ginv. Four full-cycle cell-type ensembles are reused for Global and ZT queries.",
+      "evidence": [
+        {
+          "original_filename": "run_scode.R",
+          "bytes": 7023,
+          "sha256": "0fb738a141caf1ebc49e98b1491c3f72df8408cdca3c5e7e4e0e9c0c29b6abf4",
+          "lines": [
+            133,
+            136
+          ]
+        },
+        {
+          "original_filename": "SCODE.R",
+          "bytes": 2047,
+          "sha256": "f7e6c9b54877bde602223c386f6f292b818a6884673bf06e8cf96da28c127896",
+          "lines": [
+            1,
+            63,
+            92
+          ]
+        }
+      ],
+      "limit": "Global and ZT share fitted static networks; they are not 28 independent native fits."
+    },
+    {
+      "simulations": [
+        2,
+        3
+      ],
+      "scopes": [
+        "global",
+        "zt_resolved"
+      ],
+      "gpu_missing_is_not_zero": true,
+      "method": "LINGER",
+      "status": "CPU_CONFIGURATION_RECORDED_NATIVE_TRAINING_STACK_NOT_INDEPENDENTLY_VERIFIED",
+      "route": "The campaign and registered wrapper declare CPU execution; the wrapper calls the upstream LINGER_tr.training scNN branch.",
+      "evidence": [
+        {
+          "original_filename": "run_linger_scnn_task.py",
+          "bytes": 28085,
+          "sha256": "69cdaafd471ab32b1a3e74e9ceb54c2005fb5f09c6598abf455db8fefa7dd630",
+          "lines": [
+            538,
+            566
+          ]
+        }
+      ],
+      "limit": "The upstream training source body was not available for this local audit. CUDA_initialized=false from preflight does not establish the training-device state."
+    }
+  ]
+}

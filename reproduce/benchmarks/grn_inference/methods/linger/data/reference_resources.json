@@ -1,0 +1,29 @@
+{
+  "source": {
+    "documentation": "https://github.com/Durenlab/LINGER/blob/main/docs/scNN.md",
+    "google_drive_file_id": "1Dog5JTS_SNIoa5aohgZmOWXrTUuAKHXV",
+    "acquisition_mode": "supplied_official_archive",
+    "supplied_archive_path": "linger-official-file:1Dog5JTS_SNIoa5aohgZmOWXrTUuAKHXV"
+  },
+  "archive": {
+    "name": "provide_data.tar.gz",
+    "bytes": 11219825,
+    "sha256": "28ec2691ba50f0e77859a4f2bbe0260a6812268c6bcf68c16c20d8854912a6b5"
+  },
+  "required_files": {
+    "genome_map_homer.txt": {
+      "bytes": 766,
+      "sha256": "79ea1bca0f2c35455cba1f7706a55e3302bda953cb6c301094a8f913b37e4d36"
+    },
+    "TSS_mm10.txt": {
+      "bytes": 1356257,
+      "sha256": "8ab0d8880827a886fb71a315f49831d3ba5c62dc3de06f2318753c0ebba3fa38"
+    },
+    "Match_TF_motif_Mus_musculus.txt": {
+      "bytes": 266233,
+      "sha256": "3d7bccff6c58890cb2b386ee3f2ded36d8c69628c92fe2a22022dedc8f0f8f95"
+    }
+  },
+  "local_archive": "benchmark/stage2/methods/linger/data/resources/",
+  "redistribution": "UNRESOLVED_DO_NOT_UPLOAD"
+}

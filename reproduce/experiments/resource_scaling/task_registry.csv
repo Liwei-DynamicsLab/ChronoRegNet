@@ -1,0 +1,9 @@
+run_id,sweep,cells_total,genes,seed,status
+circagrn_ALL_CT_n500_g2000_s2026,cell_count,500,2000,2026,PLANNED
+circagrn_ALL_CT_n1000_g2000_s2026,cell_count,1000,2000,2026,PLANNED
+circagrn_ALL_CT_n5000_g2000_s2026,cell_count,5000,2000,2026,PLANNED
+circagrn_ALL_CT_n10000_g2000_s2026,cell_count,10000,2000,2026,PLANNED
+circagrn_ALL_CT_n2000_g500_s2026,gene_count,2000,500,2026,PLANNED
+circagrn_ALL_CT_n2000_g1000_s2026,gene_count,2000,1000,2026,PLANNED
+circagrn_ALL_CT_n2000_g5000_s2026,gene_count,2000,5000,2026,PLANNED
+circagrn_ALL_CT_n2000_g10000_s2026,gene_count,2000,10000,2026,PLANNED

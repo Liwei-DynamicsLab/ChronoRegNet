@@ -1,0 +1,117 @@
+[
+  {
+    "path": "stage1/02_train.py",
+    "bytes": 48498,
+    "sha256": "082bd87e6ce4021479fc42a61690229061a74f3208fb25e36206c73e5ff3b109"
+  },
+  {
+    "path": "stage1/config.py",
+    "bytes": 22976,
+    "sha256": "6c1ec68cac72f946b085aeeb8f07458659ca73304459e5b830ed650e94793d90"
+  },
+  {
+    "path": "stage1/data_loader.py",
+    "bytes": 19353,
+    "sha256": "9644333bc632dbcfa156d57704f2befeaf6f4e6f0017a30178aeb5eae4554de0"
+  },
+  {
+    "path": "stage1/decoders.py",
+    "bytes": 8594,
+    "sha256": "9d1f945ea504c86d91d8458842b272b6980194936e88652ec272534b43805ce3"
+  },
+  {
+    "path": "stage1/encoders.py",
+    "bytes": 8869,
+    "sha256": "2aa93a2b3bb2ec83181e18af1c8878d9c2b2f8abdd1254f79cf4a2a5ab5e87b2"
+  },
+  {
+    "path": "stage1/finalize_knn_pooling.py",
+    "bytes": 39005,
+    "sha256": "e6d8212a02ce84c392a8d32bf90839df80052423cd4755d5d5dad2da50550f62"
+  },
+  {
+    "path": "stage1/inference.py",
+    "bytes": 11271,
+    "sha256": "9cf1856ef69416175d7156fa546e5ce19224e79005248c101e3e85f226c07a98"
+  },
+  {
+    "path": "stage1/inference_init.py",
+    "bytes": 768,
+    "sha256": "29ffb9fbf5105ddc5717446b21480a0dc150b93de978c0d6b0b7c9d618e5c2a9"
+  },
+  {
+    "path": "stage1/knn_pool_sum.py",
+    "bytes": 19849,
+    "sha256": "bbc66c5ee697e5fcc2d513dba9dcaee250069ae46a7eae309c0a5be4f8bd2aa1"
+  },
+  {
+    "path": "stage1/losses.py",
+    "bytes": 13313,
+    "sha256": "35413d1b8dbf3910ea13eb74da1adf1acac49eea7ed8021b6f65e2d822d61eac"
+  },
+  {
+    "path": "stage1/model.py",
+    "bytes": 17987,
+    "sha256": "d60ed02a8a5e985150a65a8abf1e4c4e65f546f116afb09928e84c9e6bbc65ce"
+  },
+  {
+    "path": "stage1/phase_encoder.py",
+    "bytes": 8455,
+    "sha256": "b16625dbcd73af55867fc4642c87ed89a56f9cd24e5b962443ad61a3a7590947"
+  },
+  {
+    "path": "stage1/phase_predictor.py",
+    "bytes": 9555,
+    "sha256": "9c50ffcb5b6d96b337eeb56f189e56e37c67f226533c83e232ed8aa271488c0f"
+  },
+  {
+    "path": "stage1/poe.py",
+    "bytes": 7924,
+    "sha256": "de4b1489660f2667a3d8021ee6b9c40369042549cb44c8c775ea9a3a9f861acd"
+  },
+  {
+    "path": "stage1/preflight_real_liver_knn.py",
+    "bytes": 12746,
+    "sha256": "724f497890789b695006d65fae2ddd989f563dc5359987137b953331e2b76de4"
+  },
+  {
+    "path": "stage1/prepare_liver_hdf5_input.py",
+    "bytes": 30610,
+    "sha256": "34fbfc72b6c433f99ae39b5ffa17dc818f6fc61fc93797e28028413c3a3555f7"
+  },
+  {
+    "path": "stage1/real_data_loader.py",
+    "bytes": 34402,
+    "sha256": "db40cf7573f2346f3abde8cf9ed706ef3a961f7f2ce0457b45fcf9ba244622b3"
+  },
+  {
+    "path": "stage1/run_inference.py",
+    "bytes": 6678,
+    "sha256": "7a8eb4e44e9feaf6863a2e9c07830d6bba825ea362079730ca89f75a2885d410"
+  },
+  {
+    "path": "stage1/run_real_liver_inference.py",
+    "bytes": 8938,
+    "sha256": "90a19e9c2226c91b03fb3386ff5c26d5ecf303cc92aa916a8d37f2785daeb99a"
+  },
+  {
+    "path": "stage1/seed_selection.py",
+    "bytes": 8777,
+    "sha256": "9a57b808147b6ca588828e6636d53ae40b17fd99599d34824786974f19c58d9b"
+  },
+  {
+    "path": "stage1/test_knn_pool_sum.py",
+    "bytes": 10002,
+    "sha256": "ddfde30e44fb66c3c170db3a36118bc98eef0bf9aed8d8815fe2277c9c5b99d2"
+  },
+  {
+    "path": "stage1/test_real_data_loader_contract.py",
+    "bytes": 2160,
+    "sha256": "b9460c211d0ae027d2e1446a9f6d6692ceaee901d69520b1122fd4bb7ea0665c"
+  },
+  {
+    "path": "stage1/__init__.py",
+    "bytes": 17,
+    "sha256": "180b6eb9d9c9ed88c71be5cadf9c4512e5a0a3b9894f0fea168f3a73f8174661"
+  }
+]

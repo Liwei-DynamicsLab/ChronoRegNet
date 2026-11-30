@@ -1,0 +1,8 @@
+{
+  "filename": "modality_training_runtime.zip",
+  "bytes": 59350,
+  "sha256": "6b23109d69a6066b536eb813a87191c0b94061af5bd045f6434e8ff0291a76cd",
+  "url": null,
+  "access_status": "release_location_pending",
+  "purpose": "Exact first-party modality-ablation runtime; separate from maintained core package"
+}

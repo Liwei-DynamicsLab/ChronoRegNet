@@ -1,0 +1,27 @@
+{
+  "method": "scode",
+  "results_location": "Submission archive: benchmark/stage2/methods/scode/results/",
+  "publication_ready": false,
+  "scientific_parameters_changed": false,
+  "code_review": "FOURTEEN_TESTS_PASS",
+  "cell_types": [
+    "CT1",
+    "CT2",
+    "CT3",
+    "CT4"
+  ],
+  "scopes": [
+    "global",
+    "zt_resolved"
+  ],
+  "source_manifest": "results/campaign_manifest.json",
+  "time_resolved_definition": "One static signed network repeated across the six ZT columns; not six independent fits",
+  "recovered_native_runner": true,
+  "frozen_output_contract_cell_types": 4,
+  "resume_axis_binding": "CANDIDATE_FIXED_AND_TESTED",
+  "resource_profiler": "HISTORICAL_SOURCE_REVIEWED_MEASUREMENT_GATES_OPEN",
+  "formal_training_started": false,
+  "full_clean_install": false,
+  "current_review": "docs/release_review/benchmark_methods/review_zh.md",
+  "resume_completed_output_hashes": "CANDIDATE_FIXED_AND_TESTED"
+}

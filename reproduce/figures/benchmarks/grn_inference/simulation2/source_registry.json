@@ -1,0 +1,73 @@
+{
+  "Global_methods": [
+    "CircaGRN",
+    "CellOracle",
+    "GENIE3",
+    "LINGER",
+    "SCODE"
+  ],
+  "ZT_methods": [
+    "CircaGRN",
+    "CellOracle",
+    "Dictys",
+    "GENIE3",
+    "LINGER",
+    "SCODE"
+  ],
+  "Global_Dictys_available": false,
+  "native_accepted": 116,
+  "registered_native": 120,
+  "resource_scope": "Recorded native executions that produced accepted outputs; shared fits reused across scopes but never summed across them; unknown attempt costs excluded and retained UNKNOWN",
+  "resource_GPU_measurements_missing": true,
+  "source_registration_sha256": "c948bfdd66ab411352aa0b05d55d0c579c4366dc831a2c50d17ef57293dca976",
+  "status": "RECORDED_AVAILABLE_SCOPE; manuscript_panel_mapping_pending",
+  "files": [
+    {
+      "path": "global/global_circle.png",
+      "bytes": 553699,
+      "sha256": "b6ec5fb840e72d0709423d7d5f70f1a0e6cb21a0b92e0c59eb38ed6d49077d5a"
+    },
+    {
+      "path": "global/global_circle.svg",
+      "bytes": 118004,
+      "sha256": "400d098a47b992e8a448dccbdd6c23b6b8ed2da425322462a5c5dee53bf851cd"
+    },
+    {
+      "path": "global/global_circle.pdf",
+      "bytes": 78216,
+      "sha256": "e4ac6fad439ecfc4e910b023d7ba4525e01aba7b5a26da194b15cf41665522c3"
+    },
+    {
+      "path": "zt_resolved/ZT_circle.png",
+      "bytes": 714941,
+      "sha256": "263f78ea801f3b680b99c6feb478e8d2c98963edb13cf3dc1a4d6b5dc6829b6b"
+    },
+    {
+      "path": "zt_resolved/ZT_circle.svg",
+      "bytes": 138957,
+      "sha256": "b4dae35c31c89e86a93b0009f0c01c16b9d8f5b97c0d69e4239109e4cdd3e712"
+    },
+    {
+      "path": "zt_resolved/ZT_circle.pdf",
+      "bytes": 83899,
+      "sha256": "8414376b0bd9a7d24f5599a24ce16c8840d399abf17828f2cc3f2896bed01deb"
+    },
+    {
+      "path": "profiling/recorded_compute_resources.svg",
+      "bytes": 47669,
+      "sha256": "87826acb9ff06e4987483d4e05564d48ea5c564b92dfbe6421ee2af19143b234"
+    },
+    {
+      "path": "profiling/recorded_compute_resources.pdf",
+      "bytes": 57408,
+      "sha256": "c1a447f95a11c450feb68812500a0e1664f459207e8d5fbe0ca62c8ffb21b232"
+    },
+    {
+      "path": "profiling/recorded_compute_resources.png",
+      "bytes": 374894,
+      "sha256": "9e7be1b9ffebd2abe96d10f7542161f88abed77380e16978041bd59c0b3cc60e"
+    }
+  ],
+  "publication_resource_source": "../../../source_data/manuscript_resources/",
+  "profiling_collection_role": "historical_native_measurements; final manuscript uses separately attributed remeasurements"
+}

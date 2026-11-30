@@ -1,0 +1,26 @@
+{
+  "method": "celloracle",
+  "results_location": "Submission archive: benchmark/stage2/methods/celloracle/results/",
+  "publication_ready": false,
+  "scientific_parameters_changed": false,
+  "code_review": "THREE_ENTRYPOINTS_READ_TEN_TESTS_PASS",
+  "cell_types": [
+    "CT1",
+    "CT2",
+    "CT3",
+    "CT4"
+  ],
+  "scopes": [
+    "global",
+    "zt_resolved"
+  ],
+  "source_manifest": "results/campaign_manifest.json",
+  "global_definition": "A separately fitted pooled network within each CT; not a network merged across CTs",
+  "formal_training_started": false,
+  "full_clean_install": false,
+  "current_review": "docs/release_review/benchmark_methods/review_zh.md",
+  "native_source_restored": true,
+  "native_source_historical_identity": "OPEN",
+  "frozen_tables_checked": 8,
+  "archived_task_records_checked": 28
+}

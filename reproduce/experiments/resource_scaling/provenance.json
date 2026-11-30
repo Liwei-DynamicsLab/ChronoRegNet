@@ -1,0 +1,36 @@
+{
+  "dataset": "Simulation 1 resource scaling",
+  "source_table_sha256": "9650329444597219ca2f8844aa88067c94339b434eb5cb8cebba1384625aca24",
+  "measured_rows": 8,
+  "seed": 2026,
+  "migration": [
+    {
+      "source_sha256": "01f4129a84f745992ea3c2db5ab80e7fd46af54afa6f64ad1f12a6bbd2b94ced",
+      "target": "prepare_inputs.py",
+      "target_sha256": "214d9fe44f0e5cac36ee76c1b2308fd202339be3c26b431c5d569992bd4c1814"
+    },
+    {
+      "source_sha256": "c3a9b2a271791af517d722cd9b92e8a382c748d1f134948ad9c0d18b6484e58f",
+      "target": "run_campaign.py",
+      "target_sha256": "d111e24bc07752838d4c2d7955418db4f149d103e6a0ec9c0c8891544904fb89"
+    },
+    {
+      "source_sha256": "58a8fc459c00624b3a51dc7189df8b5f3111c50213600fa4bf795e3b1dc834bf",
+      "target": "profile_resources.py",
+      "target_sha256": "afb003a5dee5417170c7591c7012930a48e879518ecfa170329eaefea217d057"
+    },
+    {
+      "source_sha256": "47f3b73b5a4297b5f55b64231389cfb6b531a8b3aa88c297af4a63ea2055abde",
+      "target": "summarize.py",
+      "target_sha256": "6aea9bae2adadeccc379e98c05aa57c656dd0bcd191ad7b35023c6918d0e7c79"
+    }
+  ],
+  "numerical_rerun": false,
+  "post_migration_review": [
+    "Python 3.11 syntax compatibility",
+    "Frozen task/runtime/input identity guards",
+    "Reject partial-attempt end-to-end timing",
+    "Explicit GPU exclusivity and unavailable-memory handling",
+    "Require per-task visual review before summary"
+  ]
+}

@@ -1,12 +1,20 @@
-# Circular pooling example
+# Examples
+
+We provide two examples that need no private data:
+
+- [Tiny paired-input pipeline](tiny_multiome/README.md): actual CPU training,
+  phase inference, pooling, GRN fitting and edge exports on 96 invented cells.
+- `circular_pooling.py`: an eight-cell demonstration of circular neighbors.
+
+## Circular pooling
 
 We use eight invented cells to demonstrate the ClockVAE pooling functions. We
 select one circular nearest neighbor within each cell type and condition, then
 sum the two cells' raw RNA counts. Cells at 23.5 h and 0.5 h are neighbors
 across the 24-hour boundary.
 
-Install the ClockVAE component as shown in the
-[installation guide](../docs/INSTALLATION.md). From the repository root, in
+Install ChronoRegNet as shown in the
+[installation guide](../INSTALL.md). From the repository root, in
 that environment, run:
 
 ```sh

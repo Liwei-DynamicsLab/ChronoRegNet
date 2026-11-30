@@ -1,0 +1,106 @@
+figure,setting,density,display_group,metric_family,metric,public_method,registered_scope,raw_value,higher_is_better,endpoint_rank,display_normalized_performance,display_shape
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,prediction_precision,CircaGRN,global,0.004457262716308337,True,2,0.49999999999999833,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,prediction_precision,CellOracle,global,0.004326166754063975,True,3,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,prediction_precision,GENIE3,global,0.004588358678552701,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,prediction_precision,LINGER,global,0.004457262716308337,True,2,0.49999999999999833,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,prediction_precision,SCODE,global,0.004457262716308337,True,2,0.49999999999999833,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,gt_recall,CircaGRN,global,0.004578206801259503,True,2,0.5323185472610918,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,gt_recall,CellOracle,global,0.004438421580021662,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,gt_recall,GENIE3,global,0.004701018519311246,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,gt_recall,LINGER,global,0.004577592998546116,True,3,0.52998111440659,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,gt_recall,SCODE,global,0.0045751265941639295,True,4,0.5205887567162885,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,f0_1,CircaGRN,global,0.004458426932845349,True,2,0.5003038801960497,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,f0_1,CellOracle,global,0.004327248578186851,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,f0_1,GENIE3,global,0.004589445934335867,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,f0_1,LINGER,global,0.0044584214818442465,True,3,0.5002830905085303,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,topology,f0_1,SCODE,global,0.004458398327934816,True,4,0.5001947833273656,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_mae,CircaGRN,global,0.2075698684294665,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_mae,CellOracle,global,0.5991374169557498,False,3,0.27171827093470846,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_mae,GENIE3,global,0.35153112292371363,False,2,0.7322445342161922,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_mae,LINGER,global,0.7452293110586783,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_mae,SCODE,global,0.6371114229193126,False,4,0.20108990853142616,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_medae,CircaGRN,global,0.21513332846610528,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_medae,CellOracle,global,0.5993914122183431,False,3,0.27511602356817877,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_medae,GENIE3,global,0.35153112292371363,False,2,0.742692269066973,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_medae,LINGER,global,0.7452293110586783,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_medae,SCODE,global,0.6371114229193126,False,4,0.20395907852496253,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_rmse,CircaGRN,global,0.21688571018350986,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_rmse,CellOracle,global,0.5992563695729947,False,3,0.27628410989342655,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_rmse,GENIE3,global,0.35153112292371363,False,2,0.7451555909503362,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_rmse,LINGER,global,0.7452293110586784,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,0p5pct,0.5%,fidelity,mean_edge_rmse,SCODE,global,0.6371114229193126,False,4,0.20463555905716513,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,prediction_precision,CircaGRN,global,0.005047194546407971,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,prediction_precision,CellOracle,global,0.004326166754063975,True,2,0.3529411764705883,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,prediction_precision,GENIE3,global,0.004260618772941793,True,3,0.2941176470588234,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,prediction_precision,LINGER,global,0.004326166754063975,True,2,0.3529411764705883,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,prediction_precision,SCODE,global,0.003932878867330886,True,4,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,gt_recall,CircaGRN,global,0.010366014431360631,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,gt_recall,CellOracle,global,0.008880012596989971,True,2,0.35285621635785963,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,gt_recall,GENIE3,global,0.008734150691468868,True,4,0.2893343395708394,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,gt_recall,LINGER,global,0.008872220099428372,True,3,0.3494626361889825,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,gt_recall,SCODE,global,0.008069767643656967,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,f0_1,CircaGRN,global,0.0050729651622603185,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,f0_1,CellOracle,global,0.004348243770567646,True,2,0.3529408150908456,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,f0_1,GENIE3,global,0.004282334441290497,True,4,0.2940944261628555,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,f0_1,LINGER,global,0.00434822520557104,True,3,0.35292423954649244,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,topology,f0_1,SCODE,global,0.003952941818809253,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_mae,CircaGRN,global,0.19835649911985673,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_mae,CellOracle,global,0.5843516296876028,False,3,0.23857389927116934,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_mae,GENIE3,global,0.27752715883653156,False,2,0.8438254735713133,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_mae,LINGER,global,0.6962804647287528,False,4,0.017779568785320277,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_mae,SCODE,global,0.7052935875625497,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_medae,CircaGRN,global,0.20457036991691246,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_medae,CellOracle,global,0.5843186095739819,False,3,0.24146361349386392,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_medae,GENIE3,global,0.2768510108204116,False,2,0.8556214606424518,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_medae,LINGER,global,0.6962804647287528,False,4,0.01782296907029368,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_medae,SCODE,global,0.70520322868617,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_rmse,CircaGRN,global,0.2122545034745704,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_rmse,CellOracle,global,0.5845558845526506,False,3,0.24542013338250335,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_rmse,GENIE3,global,0.27766508471365836,False,2,0.8674259345376629,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_rmse,LINGER,global,0.6962804647287528,False,4,0.01897692609958901,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,1pct,1%,fidelity,mean_edge_rmse,SCODE,global,0.7056434706981064,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,prediction_precision,CircaGRN,global,0.004358940744625066,True,4,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,prediction_precision,CellOracle,global,0.004981646565285789,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,prediction_precision,GENIE3,global,0.0048833245936025175,True,2,0.8421052631578958,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,prediction_precision,LINGER,global,0.004653906659674882,True,3,0.47368421052631526,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,prediction_precision,SCODE,global,0.004653906659674882,True,3,0.47368421052631526,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,gt_recall,CircaGRN,global,0.017896748822424677,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,gt_recall,CellOracle,global,0.020452565400804933,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,gt_recall,GENIE3,global,0.02005061838964649,True,2,0.8427324501458648,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,gt_recall,LINGER,global,0.01908279833522836,True,4,0.46405893241186336,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,gt_recall,SCODE,global,0.019104228302807835,True,3,0.4724437154830554,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,f0_1,CircaGRN,global,0.004391832862601959,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,f0_1,CellOracle,global,0.005019237100599823,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,f0_1,GENIE3,global,0.004920174241756829,True,2,0.8421068063564293,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,f0_1,LINGER,global,0.0046890096928389755,True,4,0.4736608588831822,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,topology,f0_1,SCODE,global,0.004689022475411109,True,3,0.47368123262527606,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_mae,CircaGRN,global,0.3235042736868783,False,2,0.8883102208930055,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_mae,CellOracle,global,0.6394078818361898,False,3,0.10511991923201769,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_mae,GENIE3,global,0.2784536593745322,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_mae,LINGER,global,0.6818085112915491,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_mae,SCODE,global,0.6630196542408398,False,4,0.04658145789349477,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_medae,CircaGRN,global,0.3254469885935898,False,2,0.8818492927065986,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_medae,CellOracle,global,0.6388462655087888,False,3,0.1060267823033777,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_medae,GENIE3,global,0.27771913107947044,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_medae,LINGER,global,0.6816765732943333,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_medae,SCODE,global,0.6627265372835576,False,4,0.04691097138073341,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_rmse,CircaGRN,global,0.34208801030346875,False,2,0.8430942061663381,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_rmse,CellOracle,global,0.6397167900486707,False,3,0.10476647674011974,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_rmse,GENIE3,global,0.2788373993722539,False,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_rmse,LINGER,global,0.6819494157345544,False,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,2pct,2%,fidelity,mean_edge_rmse,SCODE,global,0.663561796683432,False,4,0.045614167538474915,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,average_precision_selection_score,CircaGRN,global,0.004864016460247774,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,average_precision_selection_score,CellOracle,global,0.005105716298097368,True,2,0.32036905056465403,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,average_precision_selection_score,GENIE3,global,0.00561845836848952,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,average_precision_selection_score,LINGER,global,0.0050296530912638405,True,4,0.21954855530505848,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,average_precision_selection_score,SCODE,global,0.005087140244277585,True,3,0.29574680514475793,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,partial_aupr_recall_0_0p3_normalized,CircaGRN,global,0.004822698946874237,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,partial_aupr_recall_0_0p3_normalized,CellOracle,global,0.005285038335634302,True,2,0.4489756261821621,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,partial_aupr_recall_0_0p3_normalized,GENIE3,global,0.005852463953699977,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,partial_aupr_recall_0_0p3_normalized,LINGER,global,0.00499329824411126,True,4,0.16566818264964808,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,partial_aupr_recall_0_0p3_normalized,SCODE,global,0.005046387537087474,True,3,0.21722294769246298,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,max_f0_1,CircaGRN,global,0.014817205675399,True,2,0.8430554976757445,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,max_f0_1,CellOracle,global,0.0067636748030899954,True,5,0.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,max_f0_1,GENIE3,global,0.008946285412818271,True,4,0.22847889987528816,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,max_f0_1,LINGER,global,0.016316463314062436,True,1,1.0,circle
+periodic_spline_global_all_densities_circle_matrix,all_sparsities_vertical,threshold_free,Ranking & PR,threshold_free,max_f0_1,SCODE,global,0.013775359768919169,True,3,0.7339935305565984,circle

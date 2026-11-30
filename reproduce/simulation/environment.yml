@@ -1,0 +1,8 @@
+name: chronoregnet-simulation
+channels:
+  - conda-forge
+dependencies:
+  - r-base
+  - r-matrix
+  - r-jsonlite
+  - r-digest

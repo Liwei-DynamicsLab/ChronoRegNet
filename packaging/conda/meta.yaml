@@ -1,0 +1,48 @@
+{% set version = "0.1.0rc2" %}
+
+package:
+  name: chronoregnet
+  version: {{ version }}
+
+source:
+  path: ../..
+
+build:
+  number: 0
+  noarch: python
+  script: "{{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv"
+  entry_points:
+    - chronoregnet = chronoregnet.cli:main
+
+requirements:
+  host:
+    - python >=3.10
+    - pip
+    - setuptools >=77
+    - wheel
+  run:
+    - python >=3.10
+    - pytorch >=2.2
+    - numpy >=1.24
+    - pandas >=2.0
+    - scipy >=1.10
+    - scikit-learn >=1.3
+    - anndata >=0.10
+    - h5py >=3.9
+    - matplotlib-base >=3.7
+
+test:
+  imports:
+    - chronoregnet
+    - chronoregnet.clockvae.model
+    - chronoregnet.circagrn.sde_model
+    - chronoregnet.skeleton
+  commands:
+    - chronoregnet --help
+    - chronoregnet --version
+
+about:
+  home: https://github.com/Liwei-DynamicsLab/ChronoRegNet
+  license: MIT
+  license_file: LICENSE
+  summary: Circadian phase and continuous gene-regulatory network inference

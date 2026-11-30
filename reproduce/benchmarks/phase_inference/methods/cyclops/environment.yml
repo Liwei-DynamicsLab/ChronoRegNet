@@ -1,0 +1,7 @@
+name: stage1_cyclops_bridge
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26
+  - psutil=5.9

@@ -1,0 +1,25 @@
+{
+  "method": "circagrn",
+  "results_location": "Submission archive: benchmark/stage2/methods/circagrn/results/",
+  "publication_ready": false,
+  "scientific_parameters_changed": false,
+  "code_review": "SELECTED_SOURCES_READ_GUARD_TESTS_PASS",
+  "cell_types": [
+    "CT1",
+    "CT2",
+    "CT3",
+    "CT4"
+  ],
+  "scopes": [
+    "global",
+    "zt_resolved"
+  ],
+  "source_manifest": "results/campaign_manifest.json",
+  "selection": "CT1 from registered v4; CT2-CT4 from registered v5 continuation",
+  "global_definition": "Fourier coefficient RMS; see unchanged source manifest",
+  "time_resolved_definition": "Evaluate the continuous model at the six registered ZT values",
+  "guard_tests": 4,
+  "formal_training_started": false,
+  "full_clean_install": false,
+  "frozen_launcher_portability": "OPEN"
+}

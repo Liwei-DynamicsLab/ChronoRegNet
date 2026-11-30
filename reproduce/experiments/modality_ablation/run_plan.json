@@ -1,0 +1,182 @@
+[
+  {
+    "dropout": 0.0,
+    "arm": "rna_only",
+    "seed": 42,
+    "use_rna": 1,
+    "use_atac": 0,
+    "use_poe": 0,
+    "run": "dropout_0/rna_only/seed_0042",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.0,
+    "arm": "rna_only",
+    "seed": 2026,
+    "use_rna": 1,
+    "use_atac": 0,
+    "use_poe": 0,
+    "run": "dropout_0/rna_only/seed_2026",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.0,
+    "arm": "rna_only",
+    "seed": 3407,
+    "use_rna": 1,
+    "use_atac": 0,
+    "use_poe": 0,
+    "run": "dropout_0/rna_only/seed_3407",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.0,
+    "arm": "rna_atac_concat",
+    "seed": 42,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 0,
+    "run": "dropout_0/rna_atac_concat/seed_0042",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.0,
+    "arm": "rna_atac_concat",
+    "seed": 2026,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 0,
+    "run": "dropout_0/rna_atac_concat/seed_2026",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.0,
+    "arm": "rna_atac_concat",
+    "seed": 3407,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 0,
+    "run": "dropout_0/rna_atac_concat/seed_3407",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.0,
+    "arm": "rna_atac_poe",
+    "seed": 42,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 1,
+    "run": "dropout_0/rna_atac_poe/seed_0042",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.0,
+    "arm": "rna_atac_poe",
+    "seed": 2026,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 1,
+    "run": "dropout_0/rna_atac_poe/seed_2026",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.0,
+    "arm": "rna_atac_poe",
+    "seed": 3407,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 1,
+    "run": "dropout_0/rna_atac_poe/seed_3407",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_only",
+    "seed": 42,
+    "use_rna": 1,
+    "use_atac": 0,
+    "use_poe": 0,
+    "run": "dropout_0.1/rna_only/seed_0042",
+    "reuse_from": "dropout_0/rna_only/seed_0042"
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_only",
+    "seed": 2026,
+    "use_rna": 1,
+    "use_atac": 0,
+    "use_poe": 0,
+    "run": "dropout_0.1/rna_only/seed_2026",
+    "reuse_from": "dropout_0/rna_only/seed_2026"
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_only",
+    "seed": 3407,
+    "use_rna": 1,
+    "use_atac": 0,
+    "use_poe": 0,
+    "run": "dropout_0.1/rna_only/seed_3407",
+    "reuse_from": "dropout_0/rna_only/seed_3407"
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_atac_concat",
+    "seed": 42,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 0,
+    "run": "dropout_0.1/rna_atac_concat/seed_0042",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_atac_concat",
+    "seed": 2026,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 0,
+    "run": "dropout_0.1/rna_atac_concat/seed_2026",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_atac_concat",
+    "seed": 3407,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 0,
+    "run": "dropout_0.1/rna_atac_concat/seed_3407",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_atac_poe",
+    "seed": 42,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 1,
+    "run": "dropout_0.1/rna_atac_poe/seed_0042",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_atac_poe",
+    "seed": 2026,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 1,
+    "run": "dropout_0.1/rna_atac_poe/seed_2026",
+    "reuse_from": null
+  },
+  {
+    "dropout": 0.1,
+    "arm": "rna_atac_poe",
+    "seed": 3407,
+    "use_rna": 1,
+    "use_atac": 1,
+    "use_poe": 1,
+    "run": "dropout_0.1/rna_atac_poe/seed_3407",
+    "reuse_from": null
+  }
+]

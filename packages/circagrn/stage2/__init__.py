@@ -1,1 +1,0 @@
-"""Continuous periodic GRN inference."""

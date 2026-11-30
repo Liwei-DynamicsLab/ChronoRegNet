@@ -1,0 +1,213 @@
+{
+  "kappas": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    1.8,
+    2.0
+  ],
+  "cells": 20000,
+  "features": 2000,
+  "model_architecture_changed": false,
+  "initialization_seed": 42,
+  "generation_seed": 42,
+  "phase_seed": 43,
+  "phase_distribution": "von_Mises_centered_on_fixed_collection_ZT",
+  "sample_labels_reassigned_from_true_phase": false,
+  "shared_uniform_quantiles_across_kappa": true,
+  "feature_selection": "Reuse accepted reference-training gene axes without refitting HVG or seed selection",
+  "truth_exposed_to_trainer": false,
+  "truth_used_for_checkpoint_selection": false,
+  "posthoc_phase_alignment": false,
+  "primary_scope": "fixed held-out 10000 cells",
+  "generation_reference": "current modular v4; controlled v3.1 RNA/ATAC observation strengths",
+  "not_an_exact_v31_source_replay": true,
+  "generator_overrides": {
+    "rna_phase_rescue": true,
+    "rna_log_fold": 0.8,
+    "background_rhythmic_fraction": 0.0,
+    "atac_log_fold": 0.6,
+    "latent_phase_stabilization": false
+  },
+  "generator_local_changes": [
+    "independent CT RNG keeps GT invariant across kappa",
+    "periodic interpolation of the continuous phase state"
+  ],
+  "stage2_absolute_coefficient_acceptance_claimed": false,
+  "loss_contract": {
+    "lambda_rna": 1.0,
+    "lambda_atac": 0.4,
+    "lambda_kl": 0.1,
+    "lambda_reg": 0.3,
+    "lambda_anch": 0.1,
+    "kappa_zt": 0.0,
+    "lambda_cons": 0.15,
+    "lambda_unif": 0.0001,
+    "lambda_clock": 0.0,
+    "max_epochs": 150,
+    "kl_warmup_epochs": 30,
+    "batch_size": 128,
+    "patience": 12,
+    "modality_dropout": 0.1,
+    "lr": 0.0001
+  },
+  "feature_indices_reference_axis_only": true,
+  "generator_selection_uses_gene_symbol_mapping": true,
+  "preflight": {
+    "generation_fixture": "PASS",
+    "default_model_forward_loss": "PASS",
+    "gt_invariance_to_phase": "PASS",
+    "maximum_von_mises_cdf_error": 9.403679279706978e-09,
+    "manual_visual": "PASS"
+  },
+  "intermediate_stage_visual_policy": "Explicit documented exception: numeric and complete artifact gates before transition; attended production-plot review after all six independent runs",
+  "all_generated_figures_have_pdf_svg_png": true,
+  "conditions": [
+    {
+      "key": "kappa_02",
+      "kappa_bio": 0.2
+    },
+    {
+      "key": "kappa_04",
+      "kappa_bio": 0.4
+    },
+    {
+      "key": "kappa_06",
+      "kappa_bio": 0.6
+    },
+    {
+      "key": "kappa_08",
+      "kappa_bio": 0.8
+    },
+    {
+      "key": "kappa_10",
+      "kappa_bio": 1.0
+    },
+    {
+      "key": "kappa_12",
+      "kappa_bio": 1.2
+    },
+    {
+      "key": "kappa_14",
+      "kappa_bio": 1.4
+    },
+    {
+      "key": "kappa_16",
+      "kappa_bio": 1.6
+    },
+    {
+      "key": "kappa_18",
+      "kappa_bio": 1.8
+    },
+    {
+      "key": "kappa_20",
+      "kappa_bio": 2.0
+    }
+  ],
+  "arm_contracts": {
+    "zt_only": {
+      "seed_count": 0,
+      "background_count": 2000,
+      "source_axis": {
+        "path": "gene_names.txt",
+        "bytes": 17904,
+        "md5": "b5223512040e962e0c4fd96d5a86d301",
+        "sha256": "0cfd5e479a9bdd2a3a2dc1413c128a63764d8b6d3c2edec28d2c3b0d7ebe68ef"
+      },
+      "excluded_genes": [
+        "Arntl",
+        "Clock",
+        "Per1",
+        "Per2",
+        "Per3",
+        "Cry1",
+        "Cry2",
+        "Nr1d1",
+        "Nr1d2",
+        "Npas2",
+        "Dbp",
+        "Tef",
+        "Hlf",
+        "Nfil3",
+        "Rora",
+        "Rorb",
+        "Rorc",
+        "Wee1",
+        "Cdkn1a",
+        "Usp2",
+        "Fbxl3",
+        "Csnk1d",
+        "Csnk1e",
+        "Ciart",
+        "Bhlhe40",
+        "Bhlhe41",
+        "Fbxw11"
+      ],
+      "candidate_104_excluded": false
+    },
+    "original_27": {
+      "seed_count": 27,
+      "background_count": 1973,
+      "source_axis": {
+        "path": "gene_names.txt",
+        "bytes": 17867,
+        "md5": "45d071e21605e3705fb5c952e2a92f7d",
+        "sha256": "433e236c04d43d14c9c84b39a71ac1a1e925fe087c9e8cdb6c163b6eb3502bda"
+      }
+    },
+    "selected_78": {
+      "seed_count": 78,
+      "background_count": 1922,
+      "source_axis": {
+        "path": "gene_names.txt",
+        "bytes": 17771,
+        "md5": "bc99aa71ecb44431aea6b22f5c55b5f4",
+        "sha256": "315014777e9539e4ab931dd32ed0842a8ba301ab0139ba391badaf9df91ee7a9"
+      }
+    }
+  },
+  "fits": 30,
+  "direct_sample_ZT_requires_fit": false,
+  "union_feature_count": 2080,
+  "seed_selection_repeated": false,
+  "selected_seed_panel": "Fixed 78-gene panel selected previously at 1% training detection",
+  "within_ZT_permutation_test_included": false,
+  "authoritative_results_replaced": false,
+  "x_axes": [
+    "biological concentration kappa",
+    "held-out phase-offset circular SD in hours"
+  ],
+  "delta_reference": "ClockVAE zt_only (no forced original-27 seed block)",
+  "right_panel_series": [
+    "original_27",
+    "selected_78",
+    "direct_sample_zt"
+  ],
+  "intermediate_visual_policy": "Generation must receive actual visual acceptance before fitting. Independent fits export complete bundles; final visual acceptance is deferred until attended review of all fits.",
+  "scientific_parameter_changes": [
+    "Biological phase concentration grid only; feature-panel definitions remain fixed"
+  ],
+  "inactive_peak_buffers": {
+    "original_27": "historical default, lambda_clock=0",
+    "selected_78": "empty",
+    "zt_only": "empty"
+  },
+  "seed_count_by_arm": {
+    "zt_only": 0,
+    "original_27": 27,
+    "selected_78": 78
+  },
+  "preflight_contract": {
+    "generation": "fixture numeric output checks and actual review of copied hashed QC source tables",
+    "training": "Full production matrices on the complete cohort, all 30 forward-loss checks and actual generation image review before optimization"
+  },
+  "status": "RECORDED_EXPERIMENT_MIGRATED_NOT_RERUN",
+  "source_files": [],
+  "common_files": [],
+  "reference_files": []
+}

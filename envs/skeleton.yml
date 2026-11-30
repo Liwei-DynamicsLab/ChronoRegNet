@@ -1,0 +1,9 @@
+name: chronoregnet-skeleton
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pip
+  - bedtools=2.31
+  - meme=5.5

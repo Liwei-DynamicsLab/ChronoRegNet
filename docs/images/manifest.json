@@ -1,0 +1,46 @@
+{
+  "images": [
+    {
+      "file": "chronoregnet-logo.png",
+      "bytes": 432942,
+      "sha256": "7931d71c4c4a5f1fc528b50f2f1d5342428256a62f1d24ce76e5225ac1396a58",
+      "operation": "unchanged byte copy",
+      "source": "previously registered project asset"
+    },
+    {
+      "file": "figure_1_workflow.png",
+      "bytes": 4390396,
+      "sha256": "cc62d8f000986dec3da62a5dcc8cfbecb0f9cc7a508ac216df3b6997f36fcefa",
+      "operation": "unchanged byte copy",
+      "source": "author-selected manuscript embedded image",
+      "source_document": "Manuscript.docx",
+      "source_document_sha256": "03e5eab5acbb12ce6a97d974535f5ba5cae707ee5adefe2f6ff8aa019d7f3d1e",
+      "source_member": "word/media/image2.png",
+      "figure": "Figure 1"
+    },
+    {
+      "file": "liver_dynamics.png",
+      "bytes": 1405704,
+      "sha256": "44c6af8ae090ddf2a47b9a40fa02707177e962c1ef4a42c774283df5d17619e3",
+      "operation": "unchanged byte copy",
+      "source": "author-selected manuscript embedded image",
+      "source_document": "Manuscript.docx",
+      "source_document_sha256": "03e5eab5acbb12ce6a97d974535f5ba5cae707ee5adefe2f6ff8aa019d7f3d1e",
+      "source_member": "word/media/image5.png",
+      "figure": "Figure 4"
+    },
+    {
+      "file": "encoder_states.png",
+      "bytes": 2075607,
+      "sha256": "a94bfaeacc45809f0657a7cb8a2fc18011de063de92ba7edbf72c49753854cca",
+      "operation": "unchanged byte copy",
+      "source": "previously registered project asset",
+      "reproduction_record": "../../reproduce/figures/embedding_story/figure_provenance.json",
+      "scientific_scope": "Registered synthetic encoder-state example; not the final manuscript Figure 2 composition"
+    }
+  ],
+  "figure_1_visual_review": "PASS: inspected all four workflow panels",
+  "liver_visual_review": "PASS: inspected current Figure 4 and TF labels",
+  "scope": "display assets; see reproduction records for quantitative sources",
+  "logo_visual_review": "PASS: inspected the previously selected circadian regulatory-network mark"
+}

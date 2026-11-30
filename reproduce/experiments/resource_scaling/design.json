@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "artifact": "circagrn_crossct_resource_scaling_design",
+  "stage1_retraining": false,
+  "analysis_unit": "one ALL_CT model per scale, with cells sampled across original CT x 24 phase-hour strata",
+  "seed": 2026,
+  "primary_sweeps": {
+    "cell_count": {
+      "cells_total": [
+        500,
+        1000,
+        5000,
+        10000
+      ],
+      "genes": 2000
+    },
+    "gene_count": {
+      "genes": [
+        500,
+        1000,
+        5000,
+        10000
+      ],
+      "cells_total": 2000
+    }
+  },
+  "sampling": {
+    "cells": "nested GT-blind sampling across original cell type x 24 one-hour phase strata",
+    "genes": "nested GT-blind variance ranking within TF and non-TF strata; TF fraction follows the frozen 1292/20000 skeleton ratio",
+    "important_limitation": "gene-count scaling changes retained TF count and candidate-edge count; both are recorded and gene-count results are computational scaling, not a pure biological fidelity effect"
+  },
+  "stage2_parameters": {
+    "candidate_prior": "A_kg_raw",
+    "candidate_top_k": 20,
+    "ridge_lambda": 0.0,
+    "group_lambda": 10.0,
+    "n_forward": 3,
+    "min_phase_gap_radians": 0.2617993877991494,
+    "max_phase_gap_radians": 0.5235987755982988,
+    "phase_kernel": 10.0,
+    "pca_components": 16,
+    "pca_max_features": 512,
+    "ot_anchors": 24,
+    "ot_epsilon": 0.1,
+    "ot_tolerance": 1e-06,
+    "ot_max_iter": 5000,
+    "ot_empty_source_policy": "skip_record",
+    "variance_floor": 1e-06,
+    "epochs": 500,
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "gene_chunk_size": 16,
+    "device": "cuda",
+    "checkpoint": "epoch_500_endpoint"
+  },
+  "primary_metrics": [
+    "running_time_hours",
+    "peak_process_tree_ram_gib",
+    "peak_gpu_memory_mib",
+    "technical_failure_rate"
+  ],
+  "complexity_covariates": [
+    "actual_cells",
+    "actual_genes",
+    "retained_tfs",
+    "candidate_edges_before_top_k",
+    "candidate_edges_after_top_k"
+  ],
+  "primary_unique_tasks": 8,
+  "gt_used": false
+}
