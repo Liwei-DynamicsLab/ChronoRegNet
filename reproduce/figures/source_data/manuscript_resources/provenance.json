@@ -1,5 +1,5 @@
 {
-  "scope": "Selected manuscript resource plot source values, not independently repeated resource measurements.",
+  "scope": "Selected manuscript resource measurements and their source identities; raw-trace reconstruction is recorded separately from summary-table verification.",
   "selected_panels": [
     "Figure S4c",
     "Figure S8c",
@@ -8,7 +8,7 @@
     "Figure S9d"
   ],
   "rows": 84,
-  "normalization": "Local source paths replaced by stable source IDs; all other CSV fields retained without numerical changes.",
+  "normalization": "Local source paths replaced by stable source IDs. Numerical fields are unchanged. The GPU supplement acquisition description was corrected after author clarification; original source hashes are retained.",
   "original_merged_source": {
     "original_filename": "source_data.csv",
     "bytes": 81436,
@@ -24,14 +24,15 @@
     "records": 6,
     "source_status": "AUTHOR_SUPPLIED_MEASURED",
     "raw_logs_independently_replayed": false,
-    "basis": "Author-declared GPU-memory increment relative to prelaunch baseline, measured separately from original timing and RAM traces.",
-    "hardware_model_recorded": false
+    "basis": "Manually measured with the manuscript method on the same benchmark host: GPU-memory increment relative to the prelaunch baseline. Not a PID-attributed peak reconstructed from earlier profiles.",
+    "hardware_model_recorded": true,
+    "hardware_evidence_scope": "Same benchmark host confirmed by the authors; historical host records identify NVIDIA RTX A5000. A measurement-specific timestamp and baseline trace have not been located."
   },
   "author_zt_supplement": {
     "records": 12,
     "source_status": "AUTHOR_SUPPLIED_REMEASURED",
     "raw_logs_independently_replayed": false,
-    "basis": "Author-declared independent ZT-scoped elapsed time and peak process-tree RAM using the manuscript method."
+    "basis": "Manually remeasured ZT-scoped elapsed time and peak process-tree resident memory on the same benchmark host using the manuscript method."
   },
   "original_native_gpu_missingness_preserved": true,
   "hypothetical_preview_used": false,
@@ -92,8 +93,8 @@
   ],
   "normalized_files": {
     "author_gpu_measurements.csv": {
-      "bytes": 951,
-      "sha256": "5d51c94574b1be982c0a5913db9b86ca39efdd1a0b9f3ab55fef984d1772adef"
+      "bytes": 1029,
+      "sha256": "0c5bd1d7e006c49d63abf74dd9191ef67d90dcee09fd2cfae7cc5420f6c25b01"
     },
     "author_zt_remeasurements.csv": {
       "bytes": 1870,
@@ -102,10 +103,14 @@
     "resource_summary.csv": {
       "bytes": 67108,
       "sha256": "41c1e8fd27a1c93b5b289ee4769c59aafece8ae49525be96c230df05fc90fad7"
+    },
+    "measurement_record_map.csv": {
+      "bytes": 6556,
+      "sha256": "004cedfa85cb467d2af4dd42536b2168d432b2958e30cab7757cce72d2d2853d"
     }
   },
   "limitations": [
-    "Author-supplied supplements have source tables and retained author declarations, but raw measurement traces and hardware identifiers have not been independently verified.",
+    "The supplements are actual measurements on the same benchmark host using the same method, as confirmed by the authors. Their measurement summaries and receipt identities are retained. Separate raw sampling logs and per-measurement baseline/timestamp records have not been located for independent recalculation.",
     "Missing GPU attribution is distinct from a CPU-only workflow; CPU-only classification requires execution evidence in addition to these source rows.",
     "These tables reproduce plotted values; they do not rerun method fitting or resource sampling."
   ],
@@ -228,5 +233,43 @@
       ],
       "limit": "The upstream training source body was not available for this local audit. CUDA_initialized=false from preflight does not establish the training-device state."
     }
-  ]
+  ],
+  "acquisition_clarification": {
+    "date": "2026-12-01",
+    "same_benchmark_host": true,
+    "same_method": true,
+    "manual_execution": true,
+    "declaration_source": "Author clarification during repository preparation",
+    "supersedes": "Earlier wording that described a different measurement computer.",
+    "source_status_meaning": "AUTHOR_SUPPLIED_MEASURED and AUTHOR_SUPPLIED_REMEASURED retain the receipt identity. They describe how measurement summaries entered the archive, not a lower measurement-validity category.",
+    "raw_trace_recalculation": "NOT_COMPLETED: supplemental raw sampling logs were not located in the reviewed archives and registered run directories."
+  },
+  "benchmark_host_hardware": {
+    "gpu_model": "NVIDIA RTX A5000",
+    "basis": "Retained historical benchmark-host records, corroborated by a current read-only hardware query; authors confirm that the supplements used the same host.",
+    "historical_records": [
+      {
+        "bytes": 4515,
+        "sha256": "9375954d5932bb5cf123a5426343f70cb6c8cdff10fb157993a9fd3e1eed4d50",
+        "field": "actual.GPU0_name",
+        "value": "NVIDIA RTX A5000",
+        "original_filename": "resource_gate.json"
+      },
+      {
+        "bytes": 5747,
+        "sha256": "be6f93d0b2df21625abae68a847a1348d36019d5eec87e3f97343129d4bbece0",
+        "field": "CUDA_device",
+        "value": "NVIDIA RTX A5000",
+        "original_filename": "CURRENT_NATIVE_RUNTIME.json"
+      }
+    ],
+    "limit": "This establishes the host GPU model, not each supplemental measurement timestamp, driver version, prelaunch memory baseline, or sampling trace."
+  },
+  "supplement_record_map": {
+    "file": "measurement_record_map.csv",
+    "records": 18,
+    "selected_value_matches": 18,
+    "scope": "Four Figure S4c records and fourteen Figure S8/S9 records.",
+    "raw_trace_recalculation_complete": false
+  }
 }

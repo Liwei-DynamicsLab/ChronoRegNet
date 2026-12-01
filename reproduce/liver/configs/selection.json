@@ -15,11 +15,23 @@
     "Hep.PV",
     "Kupffer"
   ],
-  "implementation_status": "frozen_runtime_adapter_included_new_environment_verification_pending",
+  "implementation_status": "reviewed_portable_source_adapter_registered_bounded_validation_passed",
   "frozen_runtime": {
-    "filename": "liver_training_runtime.zip",
-    "bytes": 106733,
-    "sha256": "b0535c5a6b10a1adbf3510d7126f1decd68d28394dc5fcbdf72c8f162b2d0228",
-    "url": null
+    "asset_id": "liver-training-source",
+    "filename": "liver-training-source.zip",
+    "bytes": 86021,
+    "sha256": "f412b0d2c2a94bd79951f333b2859e34950196693d40fa68791c8194580c289e",
+    "unpacked_bytes": 285980,
+    "member_count": 30,
+    "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/liver-training-source.zip",
+    "access_status": "private_repository_authorization_required",
+    "historical_archive": {
+      "bytes": 106733,
+      "sha256": "b0535c5a6b10a1adbf3510d7126f1decd68d28394dc5fcbdf72c8f162b2d0228",
+      "filename": "liver_training_runtime.zip"
+    },
+    "source_derivation": "runtime_derivation.json",
+    "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/816283742",
+    "download_roundtrip": "PASS_SIZE_AND_SHA256"
   }
 }

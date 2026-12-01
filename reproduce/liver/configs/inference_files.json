@@ -1,0 +1,17 @@
+[
+  {
+    "path": "stage1_phases.npy",
+    "bytes": 83140,
+    "sha256": "75947819fbefccbd478c84be4f62f18917190a25dc3ffcbde299dd56e4deefc5"
+  },
+  {
+    "path": "stage1_kappa.npy",
+    "bytes": 83140,
+    "sha256": "632fdd17c37b6e64a87d840b47b62af4aad231db2c123597faa9378618134b04"
+  },
+  {
+    "path": "cell_ids.npy",
+    "bytes": 1494344,
+    "sha256": "db6f334ea5048aafb928c6bb4491d7a69406c86375cfc01f574ee6945f7e9608"
+  }
+]

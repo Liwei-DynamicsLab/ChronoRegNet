@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "asset": "scaling-training-source.zip",
+  "historical_archive": {
+    "bytes": 47655,
+    "sha256": "b942acd6b80f465520d6ff03d9b58c354732141bc51cba0bcaf3afa817613c5b",
+    "filename": "resource_scaling_runtime.zip"
+  },
+  "validated_portable_candidate": {
+    "bytes": 46660,
+    "sha256": "2ccf03852d2b326405370ea30935678e8ef6df0e794211f7e57df0868db453c8"
+  },
+  "derivation_scope": "Source portability changes are limited to comments, documentation, help, diagnostics/progress messages and descriptive metadata. Scientific calculations and selected numerical defaults are preserved.",
+  "distribution_scope": "The final archive adds only LICENSE, SOURCE_DERIVATION.json and README_SOURCE.md; all candidate source files are preserved byte-for-byte.",
+  "validation_scope": "The source owner completed source-identity, restricted AST and bounded numerical/entry checks before packaging. This record does not certify a complete scientific rerun.",
+  "files": [
+    {
+      "path": "circadian_model/__init__.py",
+      "historical": {
+        "bytes": 688,
+        "sha256": "8d178ed670ef7c48bdf8cd5d9529b47603c66a0142a55c2188c53634108dfe6d"
+      },
+      "portable": {
+        "bytes": 688,
+        "sha256": "8d178ed670ef7c48bdf8cd5d9529b47603c66a0142a55c2188c53634108dfe6d"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/__init__.py",
+      "byte_identical_to_historical": true
+    },
+    {
+      "path": "circadian_model/__main__.py",
+      "historical": {
+        "bytes": 3319,
+        "sha256": "108f0c834ddd66d84a51e0820b49d3f6ceb94461175bc363bbbcaf1f76c0c959"
+      },
+      "portable": {
+        "bytes": 3319,
+        "sha256": "108f0c834ddd66d84a51e0820b49d3f6ceb94461175bc363bbbcaf1f76c0c959"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/__main__.py",
+      "byte_identical_to_historical": true
+    },
+    {
+      "path": "circadian_model/api.py",
+      "historical": {
+        "bytes": 4566,
+        "sha256": "85e8d9f687eca90d93505a9f5a02def7471331a3cf2e7dcc72c6a2b455c19958"
+      },
+      "portable": {
+        "bytes": 4516,
+        "sha256": "9dc390b212abc3644f3e35c9f9b4d8962ce726257ac7f685008dcc667cc83a44"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/api.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "circadian_model/commands.py",
+      "historical": {
+        "bytes": 9456,
+        "sha256": "434d2036a54582090b2581f3a2914bb3d89c16b7a3d57b2e8999990e2d3193b5"
+      },
+      "portable": {
+        "bytes": 9359,
+        "sha256": "a82796fe656eb89c81fef777edd013b8db8861222e1147ba3fd10c9ac95ca0d6"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/commands.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "circadian_model/inventory.py",
+      "historical": {
+        "bytes": 7507,
+        "sha256": "d47e2a8ec4460aac481cd608cce44ce964cb901b45fd6cc627d46e2f6ddd9488"
+      },
+      "portable": {
+        "bytes": 7507,
+        "sha256": "d47e2a8ec4460aac481cd608cce44ce964cb901b45fd6cc627d46e2f6ddd9488"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/inventory.py",
+      "byte_identical_to_historical": true
+    },
+    {
+      "path": "circadian_model/manifest.py",
+      "historical": {
+        "bytes": 5866,
+        "sha256": "6f88435255e8cfcb07d9e0537c7a8a02f95a2991ba9f63b09aa3c0503bc85fd3"
+      },
+      "portable": {
+        "bytes": 5866,
+        "sha256": "6f88435255e8cfcb07d9e0537c7a8a02f95a2991ba9f63b09aa3c0503bc85fd3"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/manifest.py",
+      "byte_identical_to_historical": true
+    },
+    {
+      "path": "circadian_model/parameters.py",
+      "historical": {
+        "bytes": 6413,
+        "sha256": "1397df9ae7a5fb424a10b33ba12e58a9892b3e89a943f8eb480e64809da18899"
+      },
+      "portable": {
+        "bytes": 6413,
+        "sha256": "1397df9ae7a5fb424a10b33ba12e58a9892b3e89a943f8eb480e64809da18899"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/parameters.py",
+      "byte_identical_to_historical": true
+    },
+    {
+      "path": "circadian_model/progress.py",
+      "historical": {
+        "bytes": 10095,
+        "sha256": "3942aca6c74292066b8da4f5cb2517267ac27eb3b687363d7cb3d504fa0e824a"
+      },
+      "portable": {
+        "bytes": 10094,
+        "sha256": "ae32a17d52289a1fc9d63cde65748718918ddb189850965bed95ee2280cf2586"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/progress.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "circadian_model/test_package_contract.py",
+      "historical": {
+        "bytes": 6552,
+        "sha256": "3bcc14d97b8998592fe1446f91750cbe2e90f3fff0e3c478fc0a5da6728be0b7"
+      },
+      "portable": {
+        "bytes": 6552,
+        "sha256": "3bcc14d97b8998592fe1446f91750cbe2e90f3fff0e3c478fc0a5da6728be0b7"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/test_package_contract.py",
+      "byte_identical_to_historical": true
+    },
+    {
+      "path": "circadian_model/test_progress.py",
+      "historical": {
+        "bytes": 1833,
+        "sha256": "e175472d87ce0a49ffd685d09d20596209f6183d7c31136bbc8a92727a215b08"
+      },
+      "portable": {
+        "bytes": 1845,
+        "sha256": "2e2559987ae8d3b7ffa5893c01f50ebd4b7588dee858c431148e8e91d89293df"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "circadian_model/test_progress.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage2/check_inputs.py",
+      "historical": {
+        "bytes": 14780,
+        "sha256": "2f8fb06877d0f4e9d4a18b4ab25dfa0c1bef61b7df73d7658f16f0b74ee72778"
+      },
+      "portable": {
+        "bytes": 13594,
+        "sha256": "f59dbe3afdc62d369e2f97aa9d3cc579a79732aecbf6f9c339800f72e05eb265"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "stage2/check_inputs.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage2/export_edges.py",
+      "historical": {
+        "bytes": 7168,
+        "sha256": "a72f7d6e53243d2d3aa17b93c3963111b1d1e6c3a345b3e2d8f1ce5cf3eefc81"
+      },
+      "portable": {
+        "bytes": 6649,
+        "sha256": "54b28d138c61cd642b95a9f82b76caab54460381b9abffef351b9791772752b9"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "stage2/export_edges.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage2/module_a.py",
+      "historical": {
+        "bytes": 8575,
+        "sha256": "4922852f0bdcabef52f54d5779621e4772b0bbba2c4c2a9b4400baa0257943d4"
+      },
+      "portable": {
+        "bytes": 7983,
+        "sha256": "f962b4b9ac7ecdc8612d376b4a961922c16ce6d9e05dcfad41b0295928f68b91"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "stage2/module_a.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage2/module_b.py",
+      "historical": {
+        "bytes": 23564,
+        "sha256": "165498f5cbf890261be079c54db0a55e2b04c4b8cca69897176ec80d26a6fc34"
+      },
+      "portable": {
+        "bytes": 23564,
+        "sha256": "165498f5cbf890261be079c54db0a55e2b04c4b8cca69897176ec80d26a6fc34"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "stage2/module_b.py",
+      "byte_identical_to_historical": true
+    },
+    {
+      "path": "stage2/run_stage2.py",
+      "historical": {
+        "bytes": 15525,
+        "sha256": "804ecb1f9fbcb316679c4fa25ef6461608a48853e97f3fb44ebba3bdbd770222"
+      },
+      "portable": {
+        "bytes": 14240,
+        "sha256": "e19e4cc49499ac7fb2348a4a52792a1dcdf269e40bf9c8d6355299d0c7bc24e4"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "stage2/run_stage2.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage2/sde_model.py",
+      "historical": {
+        "bytes": 23081,
+        "sha256": "22c08efd57d13c0d1313eda535838ec6995d68ff3d18c17861a5a2c808640508"
+      },
+      "portable": {
+        "bytes": 23081,
+        "sha256": "22c08efd57d13c0d1313eda535838ec6995d68ff3d18c17861a5a2c808640508"
+      },
+      "historical_archive": "resource_scaling_runtime.zip",
+      "historical_member": "stage2/sde_model.py",
+      "byte_identical_to_historical": true
+    }
+  ],
+  "license": "MIT; external dependencies and datasets retain their own terms"
+}

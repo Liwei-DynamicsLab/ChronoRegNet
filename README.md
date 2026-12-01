@@ -69,7 +69,7 @@ We compare TF expression, inferred regulatory activity and signed edge-weight pr
 | [tests](tests) | Software tests and integration fixtures |
 | [.github](.github) | Contribution templates and automated checks |
 
-We record dataset access separately from the software installation. See [data availability](docs/data_availability.md), [third-party notices](docs/third_party_notices.md) and the [reproduction manifest](reproduce/manifest.json) before selecting a paper workflow. The repository remains private during submission preparation.
+We record dataset access separately from the software installation. The phase-benchmark input bundle passed an actual authenticated download and size/SHA-256 checks; other research assets have their own availability records. See [data availability](docs/data_availability.md), [third-party notices](docs/third_party_notices.md) and the [reproduction manifest](reproduce/manifest.json) before selecting a paper workflow. The repository remains private during submission preparation.
 
 ## Citation and license
 

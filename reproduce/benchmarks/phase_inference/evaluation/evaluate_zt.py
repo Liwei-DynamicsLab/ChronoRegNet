@@ -298,14 +298,14 @@ def validate_prior_evaluation(root, cohorts, predictions, evidence):
 
 
 def render_report(output, summaries, baseline):
-    template = Path(__file__).with_name("ZT_REPORT_ZH_TEMPLATE.md")
+    template = Path(__file__).with_name("report_template.md")
     lines = []
     for row in summaries:
         lines.append("| " + " | ".join((row["method_label"], str(row["cells"]), str(row["val_n_cells"]),
             f"{row['val_mae_h']:.4f}", f"[{row['val_mae_h_ci_low']:.4f}, {row['val_mae_h_ci_high']:.4f}]")) + " |")
     base_lines = [f"| {row['cells']} | {row['val_mae_h']:.4f} |" for row in baseline]
     report = template.read_text(encoding="utf-8").replace("{{RESULT_TABLE}}", "\n".join(lines)).replace("{{BASELINE_TABLE}}", "\n".join(base_lines))
-    (output / "RESULTS_ZH.md").write_text(report, encoding="utf-8")
+    (output / "report.md").write_text(report, encoding="utf-8")
 
 
 def run(root, output):
@@ -319,7 +319,7 @@ def run(root, output):
     output.mkdir(parents=True, exist_ok=False)
     code = output / "code"
     code.mkdir()
-    for filename in ("evaluate_zt.py", "evaluate_native.py", "ZT_REPORT_ZH_TEMPLATE.md"):
+    for filename in ("evaluate_zt.py", "evaluate_native.py", "report_template.md"):
         source = Path(__file__).with_name(filename)
         evidence.record(source)
         shutil.copy2(source, code / filename)

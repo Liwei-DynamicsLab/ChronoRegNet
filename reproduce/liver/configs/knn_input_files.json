@@ -1,0 +1,37 @@
+[
+  {
+    "path": "cell_ids.txt",
+    "bytes": 415060,
+    "sha256": "253906acb5d139034719121018f979869421d64188d740d8523b57b1da61cb1c"
+  },
+  {
+    "path": "cell_metadata.csv",
+    "bytes": 3413119,
+    "sha256": "8c6cee196aac7df9d65ef48d8577b921e4ac981e07f261b5e851edabb955069e"
+  },
+  {
+    "path": "knn_neighbor_idx_sum.npy",
+    "bytes": 4980848,
+    "sha256": "d62af7a9b41fd01394707bbe341c291494cc8aaa4c5f2474b09d1603aecc8c76"
+  },
+  {
+    "path": "knn_neighbor_dist_sum.npy",
+    "bytes": 2490488,
+    "sha256": "087ab5df362d54276e6b808ef77de7e0c4995944a6f6a064bfd9b5f54bab9183"
+  },
+  {
+    "path": "stage1_phases_pooled.npy",
+    "bytes": 83140,
+    "sha256": "8366983b5e62bc4a73faa66a8f4e44d3e9d8ca8cc7171b0cc1f5636dad2d89dc"
+  },
+  {
+    "path": "stage1_kappa_pooled.npy",
+    "bytes": 83140,
+    "sha256": "848c00868ceb7cb92f32412be199614cd16e04c1b95a9161632649fb0febb60e"
+  },
+  {
+    "path": "KNN_ACCEPTANCE.json",
+    "bytes": 2440,
+    "sha256": "db2a43631dcf163d64d17ae8ba3289676dd906a363f47c08771721b8652b6b47"
+  }
+]

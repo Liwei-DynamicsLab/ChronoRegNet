@@ -1,8 +1,18 @@
 {
-  "filename": "modality_training_runtime.zip",
-  "bytes": 59350,
-  "sha256": "6b23109d69a6066b536eb813a87191c0b94061af5bd045f6434e8ff0291a76cd",
-  "url": null,
-  "access_status": "release_location_pending",
-  "purpose": "Exact first-party modality-ablation runtime; separate from maintained core package"
+  "asset_id": "modality-training-source",
+  "filename": "modality-training-source.zip",
+  "bytes": 45398,
+  "sha256": "986467a6d807a4727cca2badec3d0bf3d016af3429005cff4a636507ea984fe7",
+  "unpacked_bytes": 160681,
+  "member_count": 18,
+  "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/modality-training-source.zip",
+  "access_status": "private_repository_authorization_required",
+  "historical_archive": {
+    "bytes": 59350,
+    "sha256": "6b23109d69a6066b536eb813a87191c0b94061af5bd045f6434e8ff0291a76cd",
+    "filename": "modality_training_runtime.zip"
+  },
+  "source_derivation": "runtime_derivation.json",
+  "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/816285114",
+  "download_roundtrip": "PASS_SIZE_AND_SHA256"
 }

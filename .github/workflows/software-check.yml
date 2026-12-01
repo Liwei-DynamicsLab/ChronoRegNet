@@ -43,6 +43,6 @@ jobs:
           python -m build
           python -c "import pathlib, subprocess, sys; wheel = next(pathlib.Path('dist').glob('*.whl')); subprocess.run([sys.executable, '-m', 'pip', 'install', '--force-reinstall', '--no-deps', str(wheel)], check=True)"
       - name: Unit tests
-        run: python -m pytest
+        run: python -m pytest tests reproduce/liver/tests
       - name: Small synthetic pipeline
         run: python examples/tiny_multiome/run.py --output "${{ runner.temp }}/chronoregnet-smoke"

@@ -23,3 +23,6 @@ chronoregnet --help
 The CPU wheel command targets Windows and Linux. It does not configure a CUDA environment. For GPU installation, choose a compatible build using the [PyTorch installer](https://pytorch.org/get-started/locally/) and do not apply the CPU-specific constraints file.
 
 The constraints file pins the validation environment; it is not an assertion that every listed version is required by the algorithm. The supported dependency ranges are in `pyproject.toml`. Comparator and R simulation environments are documented under `reproduce/`; they are not installed into this core environment.
+
+See [validation scope](VALIDATION.md) for the additional CUDA, external motif and
+bootstrap engineering checks and their limits.

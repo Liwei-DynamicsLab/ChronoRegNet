@@ -1,11 +1,13 @@
 args <- commandArgs(TRUE)
 if (length(args) != 1L) stop("Usage: test_full_generation_contract.R RUN_ROOT")
 root <- normalizePath(args[[1L]], winslash = "/", mustWork = TRUE)
+script <- normalizePath(sub("^--file=", "", commandArgs(FALSE)[grepl("^--file=", commandArgs(FALSE))]))
+code <- dirname(dirname(dirname(script)))
 library(Matrix)
 library(jsonlite)
 for (name in c("periodic_edge_dynamics.R", "technical_count_observation.R",
                "export_ground_truth.R")) {
-  source(file.path(root, "code/generator/R", name))
+  source(if (name == "periodic_edge_dynamics.R") file.path(code, "R", name) else file.path(code, "waveforms/generator/R", name))
 }
 
 out <- file.path(root, "preflight/unit_contracts")
@@ -94,15 +96,15 @@ check("null_edges_have_exact_zero_ground_truth",
 check("universe_contract_accepts_the_complete_union",
   !inherits(tryCatch(validate_evaluation_universe(universe), error = identity), "error"))
 
-driver <- file.path(root, "code/mainline_generation.R")
+driver <- file.path(code, "mainline_generation.R")
 if (!file.exists(driver)) stop("The source-safe generation driver is missing")
 source(driver)
-source_generation_modules(file.path(root, "code"))
+source_generation_modules(code)
 
 source_record <- list(path = "unit_contract_source", bytes = 1,
   sha256 = paste(rep("0", 64L), collapse = ""),
   md5 = paste(rep("0", 32L), collapse = ""))
-config <- list(schema_version = "full_pipeline_generation_v1", device = "B",
+config <- list(schema_version = "full_pipeline_generation_v1",
   seed = 42L, initial_log_sd = 0.05, trajectory_count = 2L,
   production_frozen = TRUE, phase_signal_stabilization = FALSE, rna_phase_rescue = FALSE,
   expected = list(n_cells = 24L, n_genes = 4L, n_peaks = 2L, n_cell_types = 2L,

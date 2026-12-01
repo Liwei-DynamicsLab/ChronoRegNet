@@ -1,0 +1,27 @@
+[
+  {
+    "path": "Endothelial/skeleton_integrated.npz",
+    "bytes": 76514591,
+    "sha256": "1b0fc60ea4929eb7a223bd1e54d58cf3a5b8b3e1415ae417c1bd19b58a193e63"
+  },
+  {
+    "path": "Fibroblasts/skeleton_integrated.npz",
+    "bytes": 76498223,
+    "sha256": "1ac1a0536df144ccab4227a0d1183d9c5ebdf210537200e06e39f1d31878b35c"
+  },
+  {
+    "path": "Hep_CV/skeleton_integrated.npz",
+    "bytes": 76402237,
+    "sha256": "f54bfffc0f105125faba63efbcf54c6cff940925d11ab22672105184669e02c4"
+  },
+  {
+    "path": "Hep_PV/skeleton_integrated.npz",
+    "bytes": 76419075,
+    "sha256": "6ac2a8d60ef847e52a7b220d170b435fdf1e0b3c6e25e7e6c1311b8df530c570"
+  },
+  {
+    "path": "Kupffer_cells/skeleton_integrated.npz",
+    "bytes": 76481086,
+    "sha256": "8f32847a03de19d4b7f9ede9d4a8756aa1e1f3d0195a4e7fab75cddbe41ccda0"
+  }
+]

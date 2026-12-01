@@ -19,14 +19,29 @@ so the table provides no between-seed uncertainty estimate.
 | `run_campaign.py` | Execute the registered training commands and record resource samples |
 | `profile_resources.py` | Process-tree CPU/RAM and NVIDIA memory measurement, independently of predictive scoring |
 | `summarize.py` | Aggregate a completed campaign and generate its resource figure |
-| `runtime_identity.json` | Exact historical model-source identities required for the scientific replay |
+| `runtime_identity.json` | Reviewed portable model-source identities required for the scientific replay |
+| `runtime_derivation.json` | Historical-to-portable source identities and scope of distribution changes |
 | `provenance.json` | Source-table and migration hashes |
 
-The campaign requires the registered Simulation 1 matrices and its historical
-model runtime. The runtime is distinct from the current packaged CLI. Its
-portable distribution asset is still under review; a fully downloadable replay
-is not yet available. We do not substitute the current implementation and claim
-that it reproduces these timings.
+The campaign requires the registered Simulation 1 matrices and the separately
+distributed `scaling-training-source.zip` (asset ID `scaling-training-source`).
+Its size, hash and member identities are registered in `runtime_identity.json`.
+The source is distinct from the current packaged CLI. `runtime_derivation.json`
+retains the historical source identities; portability changes affect comments,
+documentation and diagnostic messages, not scientific calculations or selected
+defaults. We do not substitute the current implementation or claim that new
+hardware reproduces historical timings. The source archive does not contain
+the Simulation 1 input matrices.
+
+```sh
+python reproduce/data/fetch.py scaling-training-source --output downloads/scaling-training-source.zip --extract-to sources/scaling
+```
+
+The [data asset index](../../data/README.md) states archive availability and
+authentication. Use `sources/scaling/stage2/run_stage2.py` as `--stage2-runner`
+and `sources/scaling` as `--project-root`. Every registered source member is
+verified before training; an old source tree is not accepted by silently
+relabeling it.
 
 Once these inputs are available, prepare them with:
 

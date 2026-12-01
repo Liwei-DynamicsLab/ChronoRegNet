@@ -5,7 +5,9 @@
   "grn_benchmark": "selected_six_method_frozen_results",
   "biology": "seed_genes_99_random_seed_42_lambda_reg_0.1",
   "final_manuscript_additions": [],
-  "scientific_results_recomputed": false,
+  "formal_scientific_fits_rerun": false,
+  "selected_scientific_results_replaced": false,
+  "registered_results_independently_recalculated": true,
   "implemented_additions": [
     "simulation2",
     "simulation3",
@@ -14,32 +16,94 @@
     "modality_ablation"
   ],
   "complete_research_rerun_certified": false,
-  "data_access": "External URLs and frozen-runtime distribution remain pending",
+  "data_access": "The phase-input archive and all three portable training-source archives passed actual authenticated download roundtrips and registered identity checks. Both simulation and resource-scaling prerequisite transfers passed archive/member/extracted-file identity checks. Download entries for those inputs and remaining research-data publication are incomplete. Transfer acceptance does not certify complete scientific input consumption or a new research run.",
+  "completed_checks": [
+    {
+      "id": "phase_evaluation_migration",
+      "status": "PASS",
+      "scope": "The actual migrated evaluation entry passed 1,219 checks and reproduced all eight registered CSVs byte-for-byte from frozen predictions. Native fitting functions are unchanged; the Julia CYCLOPS entry is byte-identical. No new fit or figure was generated."
+    },
+    {
+      "id": "low_kappa_migration",
+      "status": "PASS",
+      "scope": "Model/default source comparisons, three fixed-input forward cases, restoration of a historical checkpoint on eight real validation cells, and recomputation of 40 registered prediction summaries passed. These checks do not repeat full training trajectories."
+    },
+    {
+      "id": "modality_ablation_migration",
+      "status": "PASS",
+      "scope": "All 14 registered instrumented-source identities and recalculation of 18 design rows representing 15 unique fits passed. Historical prediction metrics agree within the declared CSV-roundtrip tolerance; no fit was repeated or selected result changed."
+    },
+    {
+      "id": "liver_orchestration_migration",
+      "status": "PASS_WITH_DOCUMENTED_REPLAY_LIMITS",
+      "scope": "Portable preparation, inference, pooling, Stage2 and ORA entries are present. Ten contract/entry-point tests, 15 numerical-kernel comparisons and real-input identity/check-only validation passed. CPU inference covered 20,753 cells; replay using accepted inputs exactly reproduced the registered KNN and pooled-latent arrays. Target reconstruction matched 152,428 memberships; independent ORA recalculation covered 439,620 rows and 240 within-query BH groups. Diagnostic CPU predictions changed one neighbour in 44 cells and were not adopted. The migration evidence figure was visually reviewed."
+    },
+    {
+      "id": "bounded_environment_execution",
+      "status": "PASS_ENGINEERING_SCOPE",
+      "scope": "An isolated non-editable CPU wheel installation completed the small paired-input workflow. Additional CUDA inference/four-unit GRN, external motif-adapter and two-refit bootstrap smoke runs passed. These small fixtures do not validate biological accuracy, full-genome motif processing or complete paper reproduction."
+    },
+    {
+      "id": "phase_input_archive_local_validation",
+      "status": "PASS_LOCAL_EXTRACTION_AND_INPUT_CONTRACTS",
+      "scope": "The prepared phase-inputs.zip passed extraction of 95 members, 85 registered input checks and four cohort-manifest checks. Packaged and extracted bytes match. Actual phase-adapter configuration and native loaders also passed all four cohort input contracts and fixed splits without starting training. The separate remote download check verifies delivery of the same archive."
+    },
+    {
+      "id": "portable_training_sources",
+      "status": "PASS_DERIVATION_REGISTRATION_AND_BOUNDED_EXECUTION",
+      "scope": "Three first-party source distributions retain scientific computations and defaults while replacing comments/help/logging and descriptive host labels. Original-to-derived file identities, MIT license and instructions are included. Fifty-two Python files passed source checks; real liver checkpoint and modality/scaling numerical checks passed. Public source/input entry checks passed without training. All three uploaded server identities and actual authenticated download size/SHA-256 checks passed."
+    },
+    {
+      "id": "independent_conda_installation",
+      "status": "PASS_ENGINEERING_SCOPE",
+      "scope": "A constructed noarch archive was installed unchanged in a new 148-package CPU environment. All 53 installed Python source files match the repository. Imports, CLI, numerical tests and the full 96-cell example passed; all six images were opened and reviewed. Python 3.11.14 and PyTorch 2.15.0 were used. The original host conda-build wrapper exited 1; its generated test commands and the independent installation passed separately. This does not claim an unmodified Windows build invocation or scientific accuracy."
+    },
+    {
+      "id": "phase_input_download",
+      "status": "PASS_REMOTE_SIZE_SHA256_AND_LOCAL_ARCHIVE_EQUALITY",
+      "scope": "The public downloader completed an actual authenticated network download of phase-inputs.zip from the private release. The 242,793,555-byte file matches both the registered SHA-256 and the locally validated archive. Repository authorization is still required; this input-delivery check does not certify model training."
+    },
+    {
+      "id": "simulation_prerequisite_transfer",
+      "status": "PASS_RECEIPT_AND_PUBLIC_INPUT_IDENTITIES",
+      "scope": "The simulation prerequisite archive was received and its whole-archive identity and all ten member sizes/SHA-256 hashes passed. The extracted files also passed identity checks. A public download and complete R-object consumption/scientific generation are not certified by this transfer check. The three actual public R --check-identities entries separately verified all ten inputs by SHA-256 and MD5. Entry-point regression, 51 small harmonic contracts, 14 waveform contracts and source-equivalence checks passed. No RDS object was deserialized and no scientific generation was started."
+    },
+    {
+      "id": "resource_scaling_prerequisite_transfer",
+      "status": "PASS_COMPLETE_REGISTERED_BASE_INPUT_STRUCTURAL_CHECK_ONLY",
+      "scope": "The resource-scaling prerequisite archive and its five extracted arrays passed size/SHA-256 checks and a full expression finite-value scan. Four locally retained companion files were assembled; all nine registered base-input identities and read-only structural checks passed. The 20,000-by-20,000 expression matrix, ordered gene/skeleton axes, four equally sized cell types, 96 cell-type/hour strata and 1,292 TFs were checked. This does not certify new scale-specific input generation, OT, formal training or resource measurement."
+    }
+  ],
   "open_gates": [
     {
       "id": "external_assets",
       "status": "PENDING",
-      "scope": "Stable download locations for registered large matrices, native outputs, trained weights, external references and frozen first-party snapshots"
+      "scope": "The phase-input archive and all three portable source download roundtrips passed. Both prerequisite input transfers passed archive/member/extracted-file identity checks but have no published download entries. Remaining selected matrices, native outputs, weights and upstream references still need stable access and appropriate distribution routes."
     },
     {
-      "id": "liver_orchestration",
-      "status": "PARTIAL",
-      "scope": "Portable selected training and TF export are present; complete preprocessing, inference, pooling, Stage2, target-set and ORA orchestration still requires migration"
+      "id": "full_liver_execution",
+      "status": "NOT_RUN_BEYOND_DOCUMENTED_REPLAY",
+      "scope": "Complete raw-matrix reconstruction, full pooled-expression replay, five new epoch-500 GRN fits and the complete database-to-ORA execution have not been rerun through the migrated entries. The execution paths and bounded checks above are implemented; unexecuted long fits are not classified as a directory-migration defect."
     },
     {
-      "id": "native_refit_equivalence",
-      "status": "NOT_RUN",
-      "scope": "Native phase methods, low-kappa comparison and modality ablation were not refitted in the new layout; utility tests and CLI checks are not full scientific equivalence"
-    },
-    {
-      "id": "r_conda_validation",
-      "status": "PARTIAL",
-      "scope": "R source parsing and 14 waveform contracts passed with an existing R library; a fresh conda construction and full generator run were not performed"
+      "id": "complete_from_scratch_reproduction",
+      "status": "NOT_CERTIFIED",
+      "scope": "Source, fixed-input and stored-result checks close the stated phase, low-kappa and ablation migration-equivalence checks. No identified scientific behavior change requires refitting those selected results for directory migration. Full native-environment installation and new formal fits would be needed for a separate claim of complete from-scratch research reproduction."
     },
     {
       "id": "resource_remeasurement_provenance",
-      "status": "DOCUMENTED_LIMITATION",
-      "scope": "Final manuscript resource inputs include author-reported remeasurements without independent replay of all raw logs"
+      "status": "MEASURED_SUMMARIES_VERIFIED_RAW_TRACES_NOT_LOCATED",
+      "scope": "All 18 manual supplements used the same benchmark host and methods. Their retained measured-summary values match the selected plotting inputs, and host records identify an NVIDIA RTX A5000. Separate raw sampling logs and per-measurement baseline/timestamp records were not located in the reviewed archives and registered run directories; independent reconstruction from raw traces remains incomplete. Manual launch does not imply a lower measurement-quality category."
+    },
+    {
+      "id": "r_generator_clean_environment",
+      "status": "NOT_RUN",
+      "scope": "Sixteen R sources parsed; 51 small harmonic contracts, 14 waveform contracts and all three actual public --check-identities entries passed with the existing R library. A new R generator environment, full RDS-object loading/contract check and complete scientific generation were not executed."
+    },
+    {
+      "id": "windows_conda_build_wrapper",
+      "status": "DOCUMENTED_HOST_LIMITATION",
+      "scope": "The package artifact, generated test commands and independent installation passed. The original Windows host activation/sandbox wrapper retained exit 1; an unadapted end-to-end build invocation is not certified."
     }
   ]
 }

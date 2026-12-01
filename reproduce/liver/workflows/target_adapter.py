@@ -1,4 +1,4 @@
-"""Run the real-liver Stage1 target-alignment sensitivity experiment.
+"""Apply the selected real-liver nonnegative reconstruction-target contract.
 
 The frozen 2026-09-02 training implementation remains unchanged. This runner
 reuses standardized RNA and ATAC as encoder inputs while replacing only the
@@ -8,10 +8,8 @@ matrices. All other training behavior is delegated to the frozen source.
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import importlib.util
-import json
 import math
 import sys
 import types
@@ -23,7 +21,7 @@ from torch.utils.data import Dataset
 
 
 EXPECTED_TRAIN_SHA256 = (
-    "082bd87e6ce4021479fc42a61690229061a74f3208fb25e36206c73e5ff3b109"
+    "2f02696c799743b30241b28a6f1a2096922d73e8acb494ca530f58d22183ca76"
 )
 TARGET_CONTRACT = "log1p_library_normalized_nonnegative"
 
@@ -294,66 +292,11 @@ def aligned_validate(
     return metrics
 
 
-def parse_wrapper_args() -> tuple[argparse.Namespace, list[str]]:
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--snapshot-root", type=Path, required=True)
-    parser.add_argument("--contract", type=Path, required=True)
-    known, remaining = parser.parse_known_args()
-    return known, remaining
-
-
 def main() -> None:
-    wrapper_args, remaining = parse_wrapper_args()
-    contract = json.loads(wrapper_args.contract.read_text(encoding="utf-8"))
-    training = load_frozen_training(wrapper_args.snapshot_root.resolve())
-    original_loader = training.load_real_data
-    scaler_path = Path(contract["frozen_inputs"]["scalers"]["path"])
-    with np.load(scaler_path) as scaler_file:
-        scalers = {name: scaler_file[name].copy() for name in scaler_file.files}
-
-    def load_aligned(*args, **kwargs):
-        return TargetAlignedDataset(original_loader(*args, **kwargs), scalers)
-
-    training.load_real_data = load_aligned
-    training.train_epoch = lambda *args, **kwargs: aligned_train_epoch(
-        training, *args, **kwargs
-    )
-    training.validate = lambda *args, **kwargs: aligned_validate(
-        training, *args, **kwargs
-    )
-
-    original_argv = sys.argv
-    try:
-        sys.argv = [str(wrapper_args.snapshot_root / "stage1" / "02_train.py"), *remaining]
-        train_args = training.parse_args()
-    finally:
-        sys.argv = original_argv
-
-    if train_args.data_mode != "real" or train_args.resume or train_args.seed != 42:
-        raise ValueError("the sensitivity contract requires real data, seed 42, and no resume")
-    train_args.reconstruction_target_contract = TARGET_CONTRACT
-    train_args.frozen_training_sha256 = EXPECTED_TRAIN_SHA256
-    training.train(train_args)
-
-    run_dir = Path(train_args.run_dir).resolve()
-    target_manifest = {
-        "schema_version": "1.0",
-        "status": "TRAINING_COMPLETE_PENDING_INFERENCE_AND_COMPARISON",
-        "intervention": "reconstruction targets only",
-        "encoder_inputs": ["X_rna_scaled", "X_atac_scaled"],
-        "reconstruction_targets": {
-            "RNA": "inverse-standardized frozen log1p library-normalized RNA",
-            "ATAC": "inverse-standardized frozen log1p library-normalized gene activity",
-        },
-        "decoder_output": "Softplus",
-        "frozen_training_source": {
-            "path": str((wrapper_args.snapshot_root / "stage1" / "02_train.py").resolve()),
-            "sha256": EXPECTED_TRAIN_SHA256,
-        },
-        "experiment_contract": contract,
-    }
-    (run_dir / "reconstruction_target_contract.json").write_text(
-        json.dumps(target_manifest, indent=2) + "\n", encoding="utf-8"
+    raise SystemExit(
+        "This module is an internal reconstruction-target adapter. "
+        "Use reproduce/liver/workflows/train.py for verified inputs and settings; "
+        "training requires its explicit --run option."
     )
 
 

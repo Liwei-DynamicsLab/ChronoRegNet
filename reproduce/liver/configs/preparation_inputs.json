@@ -1,0 +1,18 @@
+{
+  "raw_h5": {
+    "bytes": 426444218,
+    "sha256": "5ecab29617d911fe434bae17ac0eaa5cb86ef3f68a6c62bf28101c12104f7c88"
+  },
+  "tss_bed": {
+    "bytes": 1119797,
+    "sha256": "06a3f3956857b807cf32180765e2337b3d4a6d122cbd8728251975a6be2bba13"
+  },
+  "cohort": {
+    "bytes": 3413804,
+    "sha256": "9883f0a0ac09b6869b0b4396be4f7aa75325520a893230c9e65fb3323d907e90"
+  },
+  "candidates": {
+    "bytes": 26606,
+    "sha256": "d9d2b00ad8fd4ffda41d0321f757877647d2482ddbf6c86115c377b24f086ee7"
+  }
+}

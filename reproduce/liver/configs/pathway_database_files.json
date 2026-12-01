@@ -1,0 +1,42 @@
+[
+  {
+    "path": "go-basic.obo",
+    "bytes": 32227785,
+    "sha256": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc"
+  },
+  {
+    "path": "mgi.gaf.gz",
+    "bytes": 14020707,
+    "sha256": "9b7613f786f9f805531a8f6768f310220d28c82095f938e1212c86f39596ce30"
+  },
+  {
+    "path": "kegg_mmu_genes.tsv",
+    "bytes": 2848898,
+    "sha256": "5faab57edd581f4585a5c06e31f64bebbff52391e9c5cf080f4dfabb3af07ee3"
+  },
+  {
+    "path": "kegg_mmu_pathways.tsv",
+    "bytes": 24062,
+    "sha256": "016cb5a5361600aba63a4e9a0538c0d458d4f8d21fed848922bbf0ace19a8f80"
+  },
+  {
+    "path": "kegg_mmu_gene_pathway.tsv",
+    "bytes": 1023188,
+    "sha256": "a23fc63bda36641a0a65f1a3f30bd04e5a2a0de95f85345e730f79776e84524c"
+  },
+  {
+    "path": "NCBI2Reactome_All_Levels.txt",
+    "bytes": 98024930,
+    "sha256": "53bbe42b357655e341630898547af8d23badab592e6050c34d4317fbffc04ce4"
+  },
+  {
+    "path": "Mus_musculus.gene_info.gz",
+    "bytes": 3920053,
+    "sha256": "380c125cef89d2232374fa5ddb8d67282623acec22459fdf415fadef4ae8d79a"
+  },
+  {
+    "path": "wikipathways-20260810-gmt-Mus_musculus.gmt",
+    "bytes": 93819,
+    "sha256": "512a7a7940caa25b3b65a0924da0a167651450d764ec8750101e759ddac18061"
+  }
+]

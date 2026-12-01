@@ -1,11 +1,11 @@
 source_generation_modules <- function(code_dir) {
-  for (name in c("baseline_scmultisim.R", "grn_definition.R",
-                 "periodic_edge_dynamics.R", "technical_count_observation.R",
-                 "atac_observation.R", "validation.R", "observation_qc.R",
-                 "io_utils.R", "export_ground_truth.R", "export_stage2.R")) {
-    source(file.path(code_dir, "generator", "R", name), local = FALSE)
-  }
-  source(file.path(code_dir, "waveform_candidate.R"), local = FALSE)
+  names <- c("baseline_scmultisim.R", "grn_definition.R", "periodic_edge_dynamics.R",
+    "technical_count_observation.R", "atac_observation.R", "validation.R",
+    "observation_qc.R", "io_utils.R", "export_ground_truth.R", "export_stage2.R")
+  files <- c(file.path(code_dir, "generator", "R", names), file.path(code_dir, "waveform_candidate.R"))
+  if (any(!file.exists(files))) stop("A required waveform source module is missing")
+  for (file in files) source(file, local = FALSE)
+  invisible(files)
 }
 
 validate_generation_config <- function(config, require_ready = FALSE) {

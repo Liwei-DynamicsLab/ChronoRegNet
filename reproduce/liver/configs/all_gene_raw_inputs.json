@@ -1,0 +1,26 @@
+{
+  "raw_h5": {
+    "bytes": 426444218,
+    "sha256": "5ecab29617d911fe434bae17ac0eaa5cb86ef3f68a6c62bf28101c12104f7c88"
+  },
+  "metadata_csv": {
+    "bytes": 3365484,
+    "sha256": "9de78c74829fcb1ab860d204919ed2b485b4cb1f912a73f070a803121f56a595"
+  },
+  "canonical_peaks_csv": {
+    "bytes": 9660167,
+    "sha256": "dbbe82cc0d6bc12ca682f20a624eb0ab90ecdd547a13442a24d178b4562dc5f5"
+  },
+  "tss_bed": {
+    "bytes": 1119797,
+    "sha256": "06a3f3956857b807cf32180765e2337b3d4a6d122cbd8728251975a6be2bba13"
+  },
+  "tf_catalog": {
+    "bytes": 11726,
+    "sha256": "17a95e142147fb7dc063d7b9e84262746b0b64f622793b3cc5df0eddf2f1194c"
+  },
+  "palette": {
+    "bytes": 1579,
+    "sha256": "8e01e73aba58b54db232d4e145a0b6474166a52814b28d37be24f5a3bd6437f5"
+  }
+}

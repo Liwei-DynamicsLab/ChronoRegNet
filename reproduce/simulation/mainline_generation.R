@@ -1,10 +1,12 @@
 source_generation_modules <- function(code_dir) {
-  for (name in c("baseline_scmultisim.R", "grn_definition.R",
-                 "periodic_edge_dynamics.R", "technical_count_observation.R",
-                 "atac_observation.R", "validation.R", "observation_qc.R",
-                 "io_utils.R", "export_ground_truth.R", "export_stage2.R")) {
-    source(file.path(code_dir, "R", name), local = FALSE)
-  }
+  names <- c("baseline_scmultisim.R", "grn_definition.R", "periodic_edge_dynamics.R",
+    "technical_count_observation.R", "atac_observation.R", "validation.R",
+    "observation_qc.R", "io_utils.R", "export_ground_truth.R", "export_stage2.R")
+  files <- file.path(code_dir, "waveforms", "generator", "R", names)
+  files[names == "periodic_edge_dynamics.R"] <- file.path(code_dir, "R", "periodic_edge_dynamics.R")
+  if (any(!file.exists(files))) stop("A required Simulation1 source module is missing")
+  for (file in files) source(file, local = FALSE)
+  invisible(files)
 }
 
 validate_generation_config <- function(config, require_ready = FALSE) {

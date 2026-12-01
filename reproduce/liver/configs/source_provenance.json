@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_file": "prepare_inputs_final.py",
+      "bytes": 15955,
+      "sha256": "2af610ec9d1add615b4737fb6c7d6b35847c2c020d9856608a5f923dbba11bc9",
+      "functions": null,
+      "source_role": "selected_liver_first_party_orchestration"
+    },
+    {
+      "source_file": "prepare_real_liver_stage2_all_gene.py",
+      "bytes": 31295,
+      "sha256": "5d0f6071dfb9516c565fbd4ca9f8ff76192df373c12b4cf8d62070aa7aa478cd",
+      "functions": null,
+      "source_role": "selected_liver_first_party_orchestration"
+    },
+    {
+      "source_file": "prepare_real_liver_stage2_input_all_gene.py",
+      "bytes": 19402,
+      "sha256": "f6d04974df687b4209615bdd1bf2e5fa611027550d23fb5006eae51eae609638",
+      "functions": null,
+      "source_role": "selected_liver_first_party_orchestration"
+    },
+    {
+      "source_file": "run_real_liver_pathway_enrichment_v2.py",
+      "bytes": 33151,
+      "sha256": "28062da7d41c14fbf9c2a570875cdbc20dc896ffb0120a8af77b9c8a878ea015",
+      "functions": [
+        "bh",
+        "parse_gene_info",
+        "parse_go",
+        "parse_kegg",
+        "parse_reactome",
+        "parse_wikipathways",
+        "load_databases",
+        "odds_ratio"
+      ],
+      "source_role": "selected_liver_first_party_orchestration"
+    },
+    {
+      "source_file": "run_peakmode_endpoint_ora_v14.py",
+      "bytes": 26865,
+      "sha256": "4186fcf0587215b63ba6d4acb1ac4c00a52dbfc292d18020f19ce5ccf6d35b47",
+      "functions": [
+        "load_backgrounds",
+        "prepare_edges",
+        "run_ora",
+        "gene_set",
+        "select_display_terms"
+      ],
+      "source_role": "selected_liver_first_party_orchestration"
+    }
+  ],
+  "migration": "Explicit path arguments and unified package imports; target/database numerical functions retained. Original machine placement and path records remain in the internal audit.",
+  "scope": "No retraining or authoritative result replacement"
+}

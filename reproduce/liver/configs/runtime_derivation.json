@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "asset": "liver-training-source.zip",
+  "historical_archive": {
+    "bytes": 106733,
+    "sha256": "b0535c5a6b10a1adbf3510d7126f1decd68d28394dc5fcbdf72c8f162b2d0228",
+    "filename": "liver_training_runtime.zip"
+  },
+  "validated_portable_candidate": {
+    "bytes": 80197,
+    "sha256": "ae20533e9b262d2dbbfba953ab802436b363c323c69fc093ae7e25cd66f42e21"
+  },
+  "derivation_scope": "Source portability changes are limited to comments, documentation, help, diagnostics/progress messages and descriptive metadata. Scientific calculations and selected numerical defaults are preserved.",
+  "distribution_scope": "The final archive adds only LICENSE, SOURCE_DERIVATION.json and README_SOURCE.md; all candidate source files are preserved byte-for-byte.",
+  "validation_scope": "The source owner completed source-identity, restricted AST and bounded numerical/entry checks before packaging. This record does not certify a complete scientific rerun.",
+  "files": [
+    {
+      "path": "stage1/02_train.py",
+      "historical": {
+        "bytes": 48498,
+        "sha256": "082bd87e6ce4021479fc42a61690229061a74f3208fb25e36206c73e5ff3b109"
+      },
+      "portable": {
+        "bytes": 30613,
+        "sha256": "2f02696c799743b30241b28a6f1a2096922d73e8acb494ca530f58d22183ca76"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/02_train.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/config.py",
+      "historical": {
+        "bytes": 22976,
+        "sha256": "6c1ec68cac72f946b085aeeb8f07458659ca73304459e5b830ed650e94793d90"
+      },
+      "portable": {
+        "bytes": 13806,
+        "sha256": "38fb7c9c034081d2bb36f21248351a8b560d6140ba8be82d0031015972340882"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/config.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/data_loader.py",
+      "historical": {
+        "bytes": 19353,
+        "sha256": "9644333bc632dbcfa156d57704f2befeaf6f4e6f0017a30178aeb5eae4554de0"
+      },
+      "portable": {
+        "bytes": 11146,
+        "sha256": "837b3ebfb91c0c850b0eb48d3cb97c68ee9d7c8b2d50480e72219c7de069e64f"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/data_loader.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/decoders.py",
+      "historical": {
+        "bytes": 8594,
+        "sha256": "9d1f945ea504c86d91d8458842b272b6980194936e88652ec272534b43805ce3"
+      },
+      "portable": {
+        "bytes": 4166,
+        "sha256": "9a976e6e34edef0747f6e5815c92b71ed448d79adf9253e19d2d7da7db61ba7a"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/decoders.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/encoders.py",
+      "historical": {
+        "bytes": 8869,
+        "sha256": "2aa93a2b3bb2ec83181e18af1c8878d9c2b2f8abdd1254f79cf4a2a5ab5e87b2"
+      },
+      "portable": {
+        "bytes": 4296,
+        "sha256": "47fbe5b8f656598d43d0d18e254ca55493faef47db742bf9f9b1424efaf8cf9a"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/encoders.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/finalize_knn_pooling.py",
+      "historical": {
+        "bytes": 39005,
+        "sha256": "e6d8212a02ce84c392a8d32bf90839df80052423cd4755d5d5dad2da50550f62"
+      },
+      "portable": {
+        "bytes": 32128,
+        "sha256": "48312f7d0d0cfa4725a528c0299ca3af66a441a0e0eef2ed246181941367c270"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/finalize_knn_pooling.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/inference.py",
+      "historical": {
+        "bytes": 11271,
+        "sha256": "9cf1856ef69416175d7156fa546e5ce19224e79005248c101e3e85f226c07a98"
+      },
+      "portable": {
+        "bytes": 5351,
+        "sha256": "a83bd3c58003a127fc1ce108f99693d8f4eca05b07d7ff7365a7cc1bb2beda25"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/inference.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/inference_init.py",
+      "historical": {
+        "bytes": 768,
+        "sha256": "29ffb9fbf5105ddc5717446b21480a0dc150b93de978c0d6b0b7c9d618e5c2a9"
+      },
+      "portable": {
+        "bytes": 569,
+        "sha256": "0b02ff2f5061eb0c7adfadd6918754e2897f10e62692faacd7533c0a3343a947"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/inference_init.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/knn_pool_sum.py",
+      "historical": {
+        "bytes": 19849,
+        "sha256": "bbc66c5ee697e5fcc2d513dba9dcaee250069ae46a7eae309c0a5be4f8bd2aa1"
+      },
+      "portable": {
+        "bytes": 17615,
+        "sha256": "4e9ab34a54f659435f71b2b77ea9c94e99e01a7c0a7b43ece92c2d5bd9571d05"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/knn_pool_sum.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/losses.py",
+      "historical": {
+        "bytes": 13313,
+        "sha256": "35413d1b8dbf3910ea13eb74da1adf1acac49eea7ed8021b6f65e2d822d61eac"
+      },
+      "portable": {
+        "bytes": 7890,
+        "sha256": "a49af27e0222df1b8e91f6df4dce5b3962942e5698ef0f8a8761a5a50392f90d"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/losses.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/model.py",
+      "historical": {
+        "bytes": 17987,
+        "sha256": "d60ed02a8a5e985150a65a8abf1e4c4e65f546f116afb09928e84c9e6bbc65ce"
+      },
+      "portable": {
+        "bytes": 9441,
+        "sha256": "72782c30a58f5da9baa9ee9201132b55c9bd07379a9f90bf8b5faf11ac155385"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/model.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/OUTPUT_LAYOUT.md",
+      "historical": {
+        "bytes": 9576,
+        "sha256": "c1b1961311b99791ca431b9c0ab9c49b51b67004908bf2051da86df703103206"
+      },
+      "portable": {
+        "bytes": 706,
+        "sha256": "f7e78b5bfad4b4f64300687c59d9d9507b4f414817ac105dd8cbfe9ed6c2c666"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/OUTPUT_LAYOUT.md",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/phase_encoder.py",
+      "historical": {
+        "bytes": 8455,
+        "sha256": "b16625dbcd73af55867fc4642c87ed89a56f9cd24e5b962443ad61a3a7590947"
+      },
+      "portable": {
+        "bytes": 3603,
+        "sha256": "4d45bb6ec3ce400d0c663db69690abe560e0fa25021bf66457342265bd09ce39"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/phase_encoder.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/phase_predictor.py",
+      "historical": {
+        "bytes": 9555,
+        "sha256": "9c50ffcb5b6d96b337eeb56f189e56e37c67f226533c83e232ed8aa271488c0f"
+      },
+      "portable": {
+        "bytes": 4345,
+        "sha256": "b2e177f6f99512f01b799630050d256caf80f23463ecd6b1077db81dc41205f7"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/phase_predictor.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/poe.py",
+      "historical": {
+        "bytes": 7924,
+        "sha256": "de4b1489660f2667a3d8021ee6b9c40369042549cb44c8c775ea9a3a9f861acd"
+      },
+      "portable": {
+        "bytes": 3221,
+        "sha256": "0618b4109391a4652a0671bcf5a323359f85ed7bf36b0a544a75d1122479092f"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/poe.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/preflight_real_liver_knn.py",
+      "historical": {
+        "bytes": 12746,
+        "sha256": "724f497890789b695006d65fae2ddd989f563dc5359987137b953331e2b76de4"
+      },
+      "portable": {
+        "bytes": 10871,
+        "sha256": "0be8d9f0890bda0259595523fb92157884f71291aa37991815b9f7d30cfc8c6b"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/preflight_real_liver_knn.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/prepare_liver_hdf5_input.py",
+      "historical": {
+        "bytes": 30610,
+        "sha256": "34fbfc72b6c433f99ae39b5ffa17dc818f6fc61fc93797e28028413c3a3555f7"
+      },
+      "portable": {
+        "bytes": 28466,
+        "sha256": "bb70d69537b497579ab79fdd51bd695d56855357c0380e91cc95f0bb63432bff"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/prepare_liver_hdf5_input.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/README.md",
+      "historical": {
+        "bytes": 11014,
+        "sha256": "129ab288d5a8777aaba28cbe53342f51cd0e77edbe9e9bdff4710d5ba664deeb"
+      },
+      "portable": {
+        "bytes": 1222,
+        "sha256": "a42b4278c53f07fdd364fe0d4d411821c23c0cb9389195a1f10c18732c6a468e"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/README.md",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/real_data_loader.py",
+      "historical": {
+        "bytes": 34402,
+        "sha256": "db40cf7573f2346f3abde8cf9ed706ef3a961f7f2ce0457b45fcf9ba244622b3"
+      },
+      "portable": {
+        "bytes": 19571,
+        "sha256": "5c5cc636f0e3f47d8b1101bcca5d0d26aa60ba0f2eda6dfe30b6ce30e4551059"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/real_data_loader.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/run_inference.py",
+      "historical": {
+        "bytes": 6678,
+        "sha256": "7a8eb4e44e9feaf6863a2e9c07830d6bba825ea362079730ca89f75a2885d410"
+      },
+      "portable": {
+        "bytes": 5310,
+        "sha256": "7260a18aef0239d921b5f7494a9f7991700d724b8d8ed5458a9ae9344b3e5405"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/run_inference.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/run_real_liver_inference.py",
+      "historical": {
+        "bytes": 8938,
+        "sha256": "90a19e9c2226c91b03fb3386ff5c26d5ecf303cc92aa916a8d37f2785daeb99a"
+      },
+      "portable": {
+        "bytes": 8216,
+        "sha256": "18a37dd179cec6e8a54776b0cda4caf3f4473118fe9b312cc59f8c11acd5ad37"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/run_real_liver_inference.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/seed_selection.py",
+      "historical": {
+        "bytes": 8777,
+        "sha256": "9a57b808147b6ca588828e6636d53ae40b17fd99599d34824786974f19c58d9b"
+      },
+      "portable": {
+        "bytes": 8349,
+        "sha256": "0c436e156f8b891dc17bfdd5e14c2c74ab64ca4d237f7ca41ad2dc98625a7a30"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/seed_selection.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/test_knn_pool_sum.py",
+      "historical": {
+        "bytes": 10002,
+        "sha256": "ddfde30e44fb66c3c170db3a36118bc98eef0bf9aed8d8815fe2277c9c5b99d2"
+      },
+      "portable": {
+        "bytes": 8026,
+        "sha256": "ce6caf0c181c93f45f4d646fc4912f6c616440b92d3afaf56fecdce799f87f07"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/test_knn_pool_sum.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/test_real_data_loader_contract.py",
+      "historical": {
+        "bytes": 2160,
+        "sha256": "b9460c211d0ae027d2e1446a9f6d6692ceaee901d69520b1122fd4bb7ea0665c"
+      },
+      "portable": {
+        "bytes": 1911,
+        "sha256": "36743b21bbd968ec39468a9ec9126cc51d8ac3096bc2a6cea382a98cdcf7bd94"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/test_real_data_loader_contract.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/__init__.py",
+      "historical": {
+        "bytes": 17,
+        "sha256": "180b6eb9d9c9ed88c71be5cadf9c4512e5a0a3b9894f0fea168f3a73f8174661"
+      },
+      "portable": {
+        "bytes": 1,
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/__init__.py",
+      "byte_identical_to_historical": false
+    },
+    {
+      "path": "stage1/resources/mouse_liver_rhythmic_genes.source.json",
+      "historical": {
+        "bytes": 509,
+        "sha256": "586373c4a86c8eb771116aac5de2e47f7acd0a4c184ad9096766c9be8fc7ce1c"
+      },
+      "portable": {
+        "bytes": 509,
+        "sha256": "586373c4a86c8eb771116aac5de2e47f7acd0a4c184ad9096766c9be8fc7ce1c"
+      },
+      "historical_archive": "liver_training_runtime.zip",
+      "historical_member": "stage1/resources/mouse_liver_rhythmic_genes.source.json",
+      "byte_identical_to_historical": true
+    },
+    {
+      "path": "stage1/resources/mouse_liver_rhythmic_genes.tsv",
+      "historical": {
+        "bytes": 26606,
+        "sha256": "d9d2b00ad8fd4ffda41d0321f757877647d2482ddbf6c86115c377b24f086ee7"
+      },
+      "portable": {
+        "bytes": 26606,
+        "sha256": "d9d2b00ad8fd4ffda41d0321f757877647d2482ddbf6c86115c377b24f086ee7"
+      },
+      "historical_archive": "modality_training_runtime.zip",
+      "historical_member": "src/stage1/resources/mouse_liver_rhythmic_genes.tsv",
+      "byte_identical_to_historical": true
+    }
+  ],
+  "license": "MIT; external dependencies and datasets retain their own terms",
+  "supplemental_historical_archive": {
+    "bytes": 59350,
+    "sha256": "6b23109d69a6066b536eb813a87191c0b94061af5bd045f6434e8ff0291a76cd",
+    "filename": "modality_training_runtime.zip"
+  },
+  "resource_completion": "The registered candidate-gene table omitted from the historical liver ZIP is included byte-identically from the historical modality archive. Its individual historical archive/member identity is recorded below; no gene values were regenerated."
+}

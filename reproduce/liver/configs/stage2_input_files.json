@@ -1,0 +1,57 @@
+[
+  {
+    "path": "batch.npy",
+    "bytes": 249164,
+    "sha256": "8d78f4d5647c0db5dd88e4ef367d7fe21aa4cfecf4504a7888fa3ebc1f176fab"
+  },
+  {
+    "path": "cell_ids.npy",
+    "bytes": 1494344,
+    "sha256": "db6f334ea5048aafb928c6bb4491d7a69406c86375cfc01f574ee6945f7e9608"
+  },
+  {
+    "path": "cell_type.npy",
+    "bytes": 1162296,
+    "sha256": "79f00fd0762b0d630bf89973b4cdc34c1f1edaa6d00833c3c67875d5cdb6884c"
+  },
+  {
+    "path": "condition.npy",
+    "bytes": 166152,
+    "sha256": "4791081ef2f4f9fb3df8365c1ba0c68b2df1db94483ca69eabc61ce8d8a1b850"
+  },
+  {
+    "path": "gene_names.npy",
+    "bytes": 920600,
+    "sha256": "2d31fceef2ab0199e397e1488eb2575f361ae3a1c8dee0fd83632455f6453856"
+  },
+  {
+    "path": "phase_kappa.npy",
+    "bytes": 83140,
+    "sha256": "848c00868ceb7cb92f32412be199614cd16e04c1b95a9161632649fb0febb60e"
+  },
+  {
+    "path": "phase_radians.npy",
+    "bytes": 83140,
+    "sha256": "8366983b5e62bc4a73faa66a8f4e44d3e9d8ca8cc7171b0cc1f5636dad2d89dc"
+  },
+  {
+    "path": "sample_zt_hours.npy",
+    "bytes": 83140,
+    "sha256": "b0449f83cb6a5b08c5faa851e18d46b006e9b85817e6e458ee3ef209631517d8"
+  },
+  {
+    "path": "observation/expr_final.npy",
+    "bytes": 1364468372,
+    "sha256": "e088baa3366b06ac52b719d6930f7cd520077579eabcf7bcb68c589f4518f772"
+  },
+  {
+    "path": "observation/keep_mask.npy",
+    "bytes": 20881,
+    "sha256": "7d523dc7524349dbaa284782a5253acdd6ddf607722c67b1c12c300d8d680db4"
+  },
+  {
+    "path": "observation/log_library_size.npy",
+    "bytes": 83140,
+    "sha256": "5190403739f14f34b16fc338c216757746b8bc88c67b4dfde4fdbd332242a953"
+  }
+]

@@ -16,7 +16,7 @@ build:
 
 requirements:
   host:
-    - python >=3.10
+    - python {{ python }}
     - pip
     - setuptools >=77
     - wheel
@@ -32,6 +32,9 @@ requirements:
     - matplotlib-base >=3.7
 
 test:
+  requires:
+    - python {{ python }}
+    - pytorch * cpu*
   imports:
     - chronoregnet
     - chronoregnet.clockvae.model

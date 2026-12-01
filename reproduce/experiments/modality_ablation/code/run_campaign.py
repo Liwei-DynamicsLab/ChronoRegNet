@@ -22,6 +22,10 @@ def rec(p):
     return dict(path=str(p),bytes=p.stat().st_size,sha256=h.hexdigest())
 def verify():
     protocol=read(R/'protocol.json')
+    if protocol!=read(CODE.parent/'protocol.json'):
+        raise ValueError('Campaign protocol differs from this source release; create a new campaign using the matching repository protocol')
+    if read(R/'run_plan.json')!=read(CODE.parent/'run_plan.json'):
+        raise ValueError('Campaign run plan differs from the registered design')
     for root,items in ((R,protocol['input_files']),(SNAPSHOT,protocol['runtime_files'])):
         for item in items:
             path=(root/item['path']).resolve()
@@ -179,7 +183,8 @@ def run():
         write(R/'control/status.json',dict(status='FAILED_RETAINED',updated_at=now(),error=str(exc),completed=completed,authoritative_replacement_authorized=False));raise
     finally:(R/'control/campaign.lock').unlink(missing_ok=True)
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['preflight','run','fit']);parser.add_argument('--run-key');parser.add_argument('--root',type=Path,required=True);parser.add_argument('--snapshot-root',type=Path,required=True);args=parser.parse_args();R=args.root.resolve(strict=True);SNAPSHOT=args.snapshot_root.resolve(strict=True)
-    if args.mode=='preflight':preflight()
+    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['check','preflight','run','fit']);parser.add_argument('--run-key');parser.add_argument('--root',type=Path,required=True);parser.add_argument('--snapshot-root',type=Path,required=True);args=parser.parse_args();R=args.root.resolve(strict=True);SNAPSHOT=args.snapshot_root.resolve(strict=True)
+    if args.mode=='check':verify();print('REGISTERED_CAMPAIGN_SOURCE_AND_INPUT_PASS: fitting has not started')
+    elif args.mode=='preflight':preflight()
     elif args.mode=='run':run()
     else:fit(next(r for r in read(R/'run_plan.json') if r['run']==args.run_key))

@@ -50,7 +50,7 @@ def run(output: Path, seed: int = 42) -> None:
     command("infer", ["phase", "infer", "--ckpt", "phase/checkpoints/best_model.pt",
                       "--data_dir", "data", "--cell_metadata", "data/cell_metadata.csv",
                       "--out", "inference", "--device", "cpu"])
-    phase = np.load(output / "inference/stage1_phases.npy")
+    phase = np.mod(np.load(output / "inference/stage1_phases.npy").astype(np.float64), 2 * np.pi)
     truth = np.load(output / "data/theta_true.npy")
     pd.DataFrame({"cell_id": np.load(output / "data/cell_ids.npy"),
                   "predicted_phase_h": phase * 24 / (2 * np.pi),
@@ -77,7 +77,7 @@ def run(output: Path, seed: int = 42) -> None:
                                                       "files": records}, indent=2), encoding="utf-8")
     grn = [argument for name, path in paths.items() for argument in (f"--{name}", path)]
     grn += ["--transfer_manifest", "handoff/manifest.json", "--device", "cpu", "--candidate_top_k", "2",
-            "--ot_anchors", "4", "--ot_empty_source_policy", "skip_record", "--ot_epsilon", "0.5",
+            "--ot_anchors", "4", "--ot_empty_source_policy", "skip_record", "--ot_epsilon", "0.5", "--ot_max_iter", "10000",
             "--min_phase_gap", "0.000001", "--max_phase_gap", "6.28318"]
     command("grn_check", ["grn", "check", *grn, "--report", "grn_preflight.json"])
     command("grn_fit", ["grn", "fit", *grn, "--output_root", "grn", "--epochs", "2",
@@ -104,7 +104,7 @@ def run(output: Path, seed: int = 42) -> None:
              "phase_source": "ClockVAE fitted posterior, then within-cell-type and condition moment pooling",
              "toy_overrides": {"epochs": 2, "hidden_dims": [16, 8], "kl_warmup_epochs": 0,
                                "pool_k": 2, "grn_genes": 16, "candidate_top_k": 2,
-                               "library_percentiles": [0, 100], "ot_anchors": 4,
+                               "library_percentiles": [0, 100], "ot_anchors": 4, "ot_max_iter": 10000,
                                "phase_gap_rad": [0.000001, 6.28318], "ot_empty_source_policy": "skip_record"},
              "code": {path.relative_to(package).as_posix(): file_record(path) for path in sorted(package.rglob("*.py"))},
              "runner": file_record(Path(__file__)),

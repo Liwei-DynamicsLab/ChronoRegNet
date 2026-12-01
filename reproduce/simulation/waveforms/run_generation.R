@@ -1,6 +1,6 @@
 run_generation_main <- function(args = commandArgs(TRUE)) {
-  if (length(args) != 2L || !args[2L] %in% c("--check-only", "--run")) {
-    stop("Usage: run_generation.R RUN_ROOT --check-only|--run")
+  if (length(args) != 2L || !args[2L] %in% c("--check-identities", "--check-only", "--run")) {
+    stop("Usage: run_generation.R RUN_ROOT --check-identities|--check-only|--run")
   }
   root <- normalizePath(args[1L], winslash = "/", mustWork = TRUE)
   code <- dirname(normalizePath(sub("^--file=", "", commandArgs(FALSE)[grepl("^--file=", commandArgs(FALSE))])))
@@ -8,12 +8,33 @@ run_generation_main <- function(args = commandArgs(TRUE)) {
     if (!requireNamespace(package, quietly = TRUE)) stop("Missing required package: ", package)
   }
   source(file.path(code, "mainline_generation.R"), local = FALSE)
-  source_generation_modules(code)
+  source_files <- source_generation_modules(code)
   config <- jsonlite::read_json(file.path(root, "generation_config.json"), simplifyVector = TRUE)
-  for (key in names(config$sources)) config$sources[[key]]$path <- file.path(root, config$sources[[key]]$path)
+  for (key in names(config$sources)) {
+    source_path <- config$sources[[key]]$path
+    if (!grepl("^(/|[A-Za-z]:)", source_path)) source_path <- file.path(root, source_path)
+    config$sources[[key]]$path <- normalizePath(source_path, winslash = "/", mustWork = TRUE)
+  }
   readiness <- validate_generation_config(config)
   actual <- as.numeric(unlist(config$expected[c("n_cells", "n_genes", "n_peaks", "n_cell_types")]))
   if (!identical(actual, c(20000, 20000, 60000, 4))) stop("Production CLI requires the registered full-scale axes")
+  if (identical(args[2L], "--check-identities")) {
+    output <- file.path(root, "preflight", "source_identity")
+    if (file.exists(output)) stop("Refusing to overwrite a prior source-identity check")
+    records <- inspect_registered_sources(config)
+    report <- list(status = "SOURCE_IDENTITY_CHECK_PASS", scope = "Source, configuration and file identities only",
+      configuration_ready = readiness$ready, blockers = readiness$blockers,
+      input_records = records, source_records = lapply(c(file.path(code, "mainline_generation.R"),
+        file.path(code, "run_generation.R"), source_files), generation_file_record),
+      config_sha256 = generation_file_record(file.path(root, "generation_config.json"))$sha256,
+      R_objects_deserialized = FALSE, full_scale_input_contract_checked = FALSE,
+      full_generation_started = FALSE, model_training_started = FALSE,
+      next_step = "Complete the separate full-object --check-only and visual acceptance before generation")
+    dir.create(output, recursive = TRUE)
+    write_json_utf8(report, file.path(output, "numeric_report.json"))
+    cat(report$status, "\n")
+    return(invisible(report))
+  }
   is_run <- identical(args[2L], "--run")
   if (is_run) {
     previous_path <- file.path(root, "preflight", "check_only", "numeric_report.json")
