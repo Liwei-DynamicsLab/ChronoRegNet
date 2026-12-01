@@ -1,0 +1,7 @@
+name: chronoregnet-baseline
+channels:
+  - conda-forge
+dependencies:
+  - r-base
+  - r-matrix
+  - r-ape

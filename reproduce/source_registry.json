@@ -3184,8 +3184,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 12683,
-      "sha256": "b4bd75fc6c2ab06cf2fafdd3206bf448c33cac9c42d127b42e769f24d9939ebc",
+      "bytes": 13519,
+      "sha256": "ce6dbf6a7599d6e621fa3d348358926019a28174a75ca152ecbe004e982a6ea2",
       "origins": []
     },
     {
@@ -3193,6 +3193,125 @@
       "bytes": 5403,
       "sha256": "7210c37e32513d02a9172081795d65a94091bbbedcd53d71f06422316ef9b701",
       "origins": []
+    },
+    {
+      "path": "simulation/baseline/environment.yml",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 102,
+      "sha256": "cf714bd76790c1a624dea5867a5639281235ca462f7f248a1543875731caa026"
+    },
+    {
+      "path": "simulation/baseline/R/baseline_scmultisim.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 5553,
+      "sha256": "60dfb58a55f7af97b5137e835f0e23986de3171f2b535e3f0c27767e81dc09d3"
+    },
+    {
+      "path": "simulation/baseline/R/cli_utils.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 1177,
+      "sha256": "8b5ddc9ae8a008ed3b2efb4e32ee661d72f74a1cc13abea71d72edd4575d1b89"
+    },
+    {
+      "path": "simulation/baseline/R/grn_definition.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 6099,
+      "sha256": "53bacbddc9d9365a6b09acdb8a0761ba52b4b74a37216064723f2c1a39995fb4"
+    },
+    {
+      "path": "simulation/baseline/R/json_utils.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 1462,
+      "sha256": "b4e0ddf31ecdfecf3aa5749968a36463e97ba329df843487e7c2b324b74fa990"
+    },
+    {
+      "path": "simulation/baseline/R/resume_utils.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 3134,
+      "sha256": "b052f7db42e2c3b99bc7b6e065dd9a59e56e8df466e4fd801bec05ecb71db12c"
+    },
+    {
+      "path": "simulation/baseline/R/scmultisim_baseline_generation.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 9244,
+      "sha256": "2a3ad19d4eaf830297a987eb5d92910939c52eee4665eecafee5e4a182e87dae"
+    },
+    {
+      "path": "simulation/baseline/README.md",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 6418,
+      "sha256": "b93cb06abc7b7fa770b60d833e343a13dfb5bed4d647876e303bd67414bd827e"
+    },
+    {
+      "path": "simulation/baseline/reference_inputs.json",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 1903,
+      "sha256": "efa17d23adf71feda7dce7d9e4770904cd298f573796d5c150c498aec7328207"
+    },
+    {
+      "path": "simulation/baseline/source_derivation.json",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 6664,
+      "sha256": "d279b8c5b115a6cfbbd264f07f3770c967d069692d0e7d2177aa2883c361a408"
+    },
+    {
+      "path": "simulation/baseline/stages/00_preflight.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 3045,
+      "sha256": "50a8054f1483094f8a33b75ae52e125b06781f732d233e36f1c9b17b00cf4350"
+    },
+    {
+      "path": "simulation/baseline/stages/01_generate_baseline.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 4583,
+      "sha256": "be8ace0deaf823d6ce522dcf2f1ec307bd2d0ea73956f42ac2e266784b5a3279"
+    },
+    {
+      "path": "simulation/baseline/tests/run_contracts.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 559,
+      "sha256": "4d53f71aaa40a8d167a36d4bd1eae4afad7999c74520f88d7c4959e9e29bcce6"
+    },
+    {
+      "path": "simulation/baseline/tests/test_grn_definition.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 1214,
+      "sha256": "617201c1bbf8e7fb54e0418afa64b669b2a0b35ddd5fc1b03be3a23b1862ed5f"
+    },
+    {
+      "path": "simulation/baseline/tests/test_resume_utils.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 1002,
+      "sha256": "f8abd15c4b4ae262b13bb5a86649afb9dd5b8550a860131aa85a271719354d83"
+    },
+    {
+      "path": "simulation/baseline/tests/test_scmultisim_gene_axis.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 1605,
+      "sha256": "bf58a59234f707073371a75eb787071151bd1754e7e533a51edc726b7149c9a2"
+    },
+    {
+      "path": "simulation/baseline/tests/test_scmultisim_progress.R",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 3099,
+      "sha256": "a570f47138895feed924f1de4dfb6151eb59a824e6d2dcc0aa1228af4acb6b97"
     },
     {
       "path": "simulation/environment.yml",
@@ -3234,8 +3353,8 @@
     },
     {
       "path": "simulation/README.md",
-      "bytes": 4858,
-      "sha256": "36ad46cb95d987edd893ad022b29951ff134a4d8469beb6adbbe932c429892b5",
+      "bytes": 5468,
+      "sha256": "fe3eea9838762d14e97a97dd57cf362ddcc8dad4e10b9fde5166d762a96b3ac3",
       "origins": []
     },
     {
@@ -3264,8 +3383,8 @@
     },
     {
       "path": "simulation/simulation2/README.md",
-      "bytes": 1650,
-      "sha256": "90e73cb5b17dbb4283e08e8a0f0adf4dc922c1c015cc5f29d492508853851366",
+      "bytes": 1920,
+      "sha256": "3c637bf46a047b42435725c20c8b84e545f9818906420391e51658618f52fb14",
       "origins": []
     },
     {
@@ -3282,8 +3401,8 @@
     },
     {
       "path": "simulation/simulation3/README.md",
-      "bytes": 1650,
-      "sha256": "0ef7b4dec0fbfcb53d5e6660582868a4a59e0357837ea222ff928385e4cecc91",
+      "bytes": 1920,
+      "sha256": "fec607006c63847104890c0ddade1d5b3506753550d9451f5b28766b3ba65be2",
       "origins": []
     },
     {

@@ -1,0 +1,173 @@
+{
+  "scope": "Current maintained baseline source; not a claim of recovered historical source identity",
+  "files": [
+    {
+      "path": "stages/00_preflight.R",
+      "original": {
+        "bytes": 3629,
+        "sha256": "1712e65b2c8b8d6580e6625ae695378c7cb431a60e93172ddc26bfb4db1671d0",
+        "md5": "356592d6660bbadd682f1e5aba38ffa7"
+      },
+      "distributed": {
+        "bytes": 3045,
+        "sha256": "50a8054f1483094f8a33b75ae52e125b06781f732d233e36f1c9b17b00cf4350",
+        "md5": "386169739244af82e904d559ce976845"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "stages/01_generate_baseline.R",
+      "original": {
+        "bytes": 5348,
+        "sha256": "72df17441299e35dd3b3e1e688bcba7b955413e3c45f1abe79e0f594cae8df1d",
+        "md5": "ca272511f05044a2b51eb819aa775469"
+      },
+      "distributed": {
+        "bytes": 4583,
+        "sha256": "be8ace0deaf823d6ce522dcf2f1ec307bd2d0ea73956f42ac2e266784b5a3279",
+        "md5": "bae9693fe099ae045106ac411a4ddd6a"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "R/cli_utils.R",
+      "original": {
+        "bytes": 1177,
+        "sha256": "8b5ddc9ae8a008ed3b2efb4e32ee661d72f74a1cc13abea71d72edd4575d1b89",
+        "md5": "55e208f6c2868f3f77b3847fc44b1fcd"
+      },
+      "distributed": {
+        "bytes": 1177,
+        "sha256": "8b5ddc9ae8a008ed3b2efb4e32ee661d72f74a1cc13abea71d72edd4575d1b89",
+        "md5": "55e208f6c2868f3f77b3847fc44b1fcd"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "R/json_utils.R",
+      "original": {
+        "bytes": 1462,
+        "sha256": "b4e0ddf31ecdfecf3aa5749968a36463e97ba329df843487e7c2b324b74fa990",
+        "md5": "aeff7197542d8da931f55b7a7cfd74f5"
+      },
+      "distributed": {
+        "bytes": 1462,
+        "sha256": "b4e0ddf31ecdfecf3aa5749968a36463e97ba329df843487e7c2b324b74fa990",
+        "md5": "aeff7197542d8da931f55b7a7cfd74f5"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "R/resume_utils.R",
+      "original": {
+        "bytes": 3134,
+        "sha256": "b052f7db42e2c3b99bc7b6e065dd9a59e56e8df466e4fd801bec05ecb71db12c",
+        "md5": "96cfa3a235ac6343bba085130b2dc00a"
+      },
+      "distributed": {
+        "bytes": 3134,
+        "sha256": "b052f7db42e2c3b99bc7b6e065dd9a59e56e8df466e4fd801bec05ecb71db12c",
+        "md5": "96cfa3a235ac6343bba085130b2dc00a"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "R/baseline_scmultisim.R",
+      "original": {
+        "bytes": 5553,
+        "sha256": "60dfb58a55f7af97b5137e835f0e23986de3171f2b535e3f0c27767e81dc09d3",
+        "md5": "471662bc562dcebba4e47ec2a8475cbf"
+      },
+      "distributed": {
+        "bytes": 5553,
+        "sha256": "60dfb58a55f7af97b5137e835f0e23986de3171f2b535e3f0c27767e81dc09d3",
+        "md5": "471662bc562dcebba4e47ec2a8475cbf"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "R/grn_definition.R",
+      "original": {
+        "bytes": 6174,
+        "sha256": "59b02761817d61b31a7c2590f5ac71d4bcdb8fec1eccd88cbc96f29919688e4c",
+        "md5": "a59910039623e6ba2bd9dc620368fbbe"
+      },
+      "distributed": {
+        "bytes": 6099,
+        "sha256": "53bacbddc9d9365a6b09acdb8a0761ba52b4b74a37216064723f2c1a39995fb4",
+        "md5": "fa32efc843d4bfc5069d21fe50d526e5"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "R/scmultisim_baseline_generation.R",
+      "original": {
+        "bytes": 9246,
+        "sha256": "6a7995f44cbd3c26aa770821e4f989cd86186becff64b7e31d93eea4158ee410",
+        "md5": "6ea37cc5e8a792ae3ce3e2ce276c60b0"
+      },
+      "distributed": {
+        "bytes": 9244,
+        "sha256": "2a3ad19d4eaf830297a987eb5d92910939c52eee4665eecafee5e4a182e87dae",
+        "md5": "9c8ef4d2063f6b9bec089f42f62be427"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "tests/test_scmultisim_gene_axis.R",
+      "original": {
+        "bytes": 1790,
+        "sha256": "60918f4ac4c0d417dab9713131773f3f52c4b3917bb180764240d4dc6ec7828b",
+        "md5": "2969289c6169750093486196c72f5120"
+      },
+      "distributed": {
+        "bytes": 1605,
+        "sha256": "bf58a59234f707073371a75eb787071151bd1754e7e533a51edc726b7149c9a2",
+        "md5": "c87627861069b9e74e4c842d0d591816"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "tests/test_scmultisim_progress.R",
+      "original": {
+        "bytes": 3286,
+        "sha256": "6f1c34a493d429d342c7c5507dee474a4a7c6f10ffd8bca0029c2aaa314f47e3",
+        "md5": "1395e6623a66d29445a8eecdde9e9375"
+      },
+      "distributed": {
+        "bytes": 3099,
+        "sha256": "a570f47138895feed924f1de4dfb6151eb59a824e6d2dcc0aa1228af4acb6b97",
+        "md5": "8b65a70f7826b6161c333d6500441764"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "tests/test_resume_utils.R",
+      "original": {
+        "bytes": 1002,
+        "sha256": "f8abd15c4b4ae262b13bb5a86649afb9dd5b8550a860131aa85a271719354d83",
+        "md5": "5e1fad04346077c566954c2769bb2401"
+      },
+      "distributed": {
+        "bytes": 1002,
+        "sha256": "f8abd15c4b4ae262b13bb5a86649afb9dd5b8550a860131aa85a271719354d83",
+        "md5": "5e1fad04346077c566954c2769bb2401"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    },
+    {
+      "path": "tests/test_grn_definition.R",
+      "original": {
+        "bytes": 1214,
+        "sha256": "617201c1bbf8e7fb54e0418afa64b669b2a0b35ddd5fc1b03be3a23b1862ed5f",
+        "md5": "b479893d7f444b8c36334723b1404ef3"
+      },
+      "distributed": {
+        "bytes": 1214,
+        "sha256": "617201c1bbf8e7fb54e0418afa64b669b2a0b35ddd5fc1b03be3a23b1862ed5f",
+        "md5": "b479893d7f444b8c36334723b1404ef3"
+      },
+      "change": "Remove leading comments and blank lines only; executable expressions unchanged"
+    }
+  ]
+}

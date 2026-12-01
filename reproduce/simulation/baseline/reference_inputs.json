@@ -1,0 +1,49 @@
+{
+  "scope": "Current local reference identities; old baseline manifest names these four roles but lacks their historical hashes",
+  "inputs": [
+    {
+      "argument": "gene_names",
+      "filename": "gene_names.txt",
+      "origin": "Ordered gene labels from the project's original simulation preparation",
+      "available_in_git": false,
+      "current_local_reference": {
+        "bytes": 177032,
+        "sha256": "cf41387def0023122e58add8830066bd29d5be430368873c5f2b6e4b674eec6b",
+        "md5": "72d5aba433186a2d4650762316543c3c"
+      }
+    },
+    {
+      "argument": "peak_names",
+      "filename": "peak_names.txt",
+      "origin": "Ordered external peak labels from the project's original simulation preparation; not a genomic mapping of scMultiSim regions",
+      "available_in_git": false,
+      "current_local_reference": {
+        "bytes": 1499604,
+        "sha256": "df8baf34d74192450b597aa27dafbda0fd6deb84d12c1b6c6ca6299a8555f113",
+        "md5": "e411aaa86585a81a4a185dad49cefabf"
+      }
+    },
+    {
+      "argument": "reference_grn",
+      "filename": "RN004_TextMining_TRRUST_Mouse_Nonspecific.tsv",
+      "origin": "SC-MO-GRN-DB mouse TRRUST reference table with Source, Target and Relationship columns",
+      "available_in_git": false,
+      "current_local_reference": {
+        "bytes": 148322,
+        "sha256": "1e0d1502c1fbe47e4aeb8f638e48fa59b914848913d549889008b7c83f128681",
+        "md5": "745bf8ac0bb6fd75f98ad614f60df66b"
+      }
+    },
+    {
+      "argument": "tf_list",
+      "filename": "allTFs_mm.txt",
+      "origin": "SCENIC+ mouse transcription-factor catalog",
+      "available_in_git": false,
+      "current_local_reference": {
+        "bytes": 11726,
+        "sha256": "17a95e142147fb7dc063d7b9e84262746b0b64f622793b3cc5df0eddf2f1194c",
+        "md5": "ee2360ec1693724a84addeef3b6b59a2"
+      }
+    }
+  ]
+}

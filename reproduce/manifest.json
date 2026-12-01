@@ -84,6 +84,11 @@
       "scope": "The repaired loader restores checkpoint-specific anchor buffers while retaining strict state validation and unchanged global species defaults. Four original/derived model pairs passed eight loads and four groups of eight real validation cells; model tensors and original/derived/historical-context outputs were bitwise identical. The new wheel was independently target-installed with existing dependencies: 54 package files matched its source snapshot. Both source-tree and installed-wheel suites passed 136 tests plus 108 subchecks with one skip; 48 core modules were confirmed from the installed target. No new dependency solve, formal fit, result replacement or updated Conda artifact is claimed."
     },
     {
+      "id": "baseline_generation_source",
+      "status": "PASS_SOURCE_MIGRATION_AND_BOUNDED_CONTRACTS",
+      "scope": "The maintained scMultiSim preflight and baseline-generation entries, six R modules and four small-fixture contracts are included. Source derivation removes leading host-specific comments only; parsed executable expressions match their sources. Bounded contracts pass without simulation or large-RDS loading. The historical manifest records scMultiSim 1.6.0, seed 42 and the generation dimensions; a historical source signature, fresh simulator environment and byte-identical baseline regeneration are not certified."
+    },
+    {
       "id": "additional_local_input_archives",
       "status": "PASS_LOCAL_PREPARATION_NOT_SCHEDULED_FOR_UPLOAD",
       "scope": "The 16-file modality input archive passed unchanged-input identity, extraction and actual campaign checks. The nine-file scaling base passed identity, extraction, full expression finite-value and structural/axis checks. The optional four phase checkpoints passed documented metadata-only derivation and current-loader inference checks. These local preparations are retained; upload is not scheduled and new formal training or resource measurements were not performed."
@@ -93,7 +98,7 @@
     {
       "id": "input_acquisition_and_generation_guidance",
       "status": "WORKFLOW_GUIDANCE_REVIEW_REQUIRED",
-      "scope": "Document upstream accessions/acquisition, prerequisite origins and project generation scripts with parameters, seeds and checksums. The current generator requires registered baseline/mapping objects and does not create them from nothing. Where a workflow still depends on unavailable exact inputs, state that boundary. Further external delivery is a separate decision; large GitHub uploads are not a mandatory code-release gate."
+      "scope": "The maintained scMultiSim baseline generation entry is included with four small reference-input roles, source provenance, parameters and official reference-provider links. baseline.rds is a generated intermediate and need not be uploaded with its code. The exact acquisition/export chain for the ordered gene and peak lists, matching downstream mappings and remaining prerequisites still requires documentation. A new baseline must receive new identities rather than silently replace frozen inputs. Further external delivery is a separate decision; large GitHub uploads are not a mandatory code-release gate."
     },
     {
       "id": "full_liver_execution",

@@ -1,6 +1,6 @@
 # ChronoRegNet
 
-<img src="docs/images/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="260">
+<img src="docs/images/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="220">
 
 We link cellular circadian phase to continuous regulatory dynamics in single-cell multiomics.
 
