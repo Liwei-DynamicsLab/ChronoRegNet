@@ -1,0 +1,194 @@
+{
+  "schema_version": "simulation_source_derivation_v1",
+  "files": [
+    {
+      "source_id": "simulation.baseline",
+      "filename": "baseline.rds",
+      "original": {
+        "bytes": 13344699058,
+        "sha256": "f3e99c4dcc48a26ac0e121ca27dbbba068aa3084838a6bc319df6b44d35c96fa",
+        "md5": "1952c671bce14d85c01b5d0906f27420"
+      },
+      "distributed": {
+        "bytes": 13344699058,
+        "sha256": "f3e99c4dcc48a26ac0e121ca27dbbba068aa3084838a6bc319df6b44d35c96fa",
+        "md5": "1952c671bce14d85c01b5d0906f27420"
+      },
+      "transformation": {
+        "meaning": "None; byte-identical original file."
+      }
+    },
+    {
+      "source_id": "simulation.canonical",
+      "filename": "canonical_dataset.rds",
+      "original": {
+        "bytes": 1210909675,
+        "sha256": "06b57f412b4eb7f0558a9e5a0cc7ccfcd8436a70ba589f1a1a72622164c42014",
+        "md5": "ced7c771eea388aaf87b33f0045ac040"
+      },
+      "distributed": {
+        "bytes": 1210909675,
+        "sha256": "06b57f412b4eb7f0558a9e5a0cc7ccfcd8436a70ba589f1a1a72622164c42014",
+        "md5": "ced7c771eea388aaf87b33f0045ac040"
+      },
+      "transformation": {
+        "meaning": "None; byte-identical original file."
+      }
+    },
+    {
+      "source_id": "simulation.historical_records",
+      "filename": "historical_records.rds",
+      "original": {
+        "bytes": 6041044,
+        "sha256": "6c4367ef29c5ac7770239d215b93a2e3895f5709699de47159e11cb709223219",
+        "md5": "fb78a0d17685b776e726c5ec0756ee84"
+      },
+      "distributed": {
+        "bytes": 6040926,
+        "sha256": "4042ee1c6ff45514ae27c75dfb253ec5d5832c9ef22976876187a669ddf9bfaf",
+        "md5": "aaf17c212d0fc052b6eb6e9048a04598"
+      },
+      "transformation": {
+        "fields": [
+          "source.path"
+        ],
+        "meaning": "Source locator changed to canonical_dataset.rds; all other R object fields, types, attributes and values are identical."
+      }
+    },
+    {
+      "source_id": "simulation.equilibrium",
+      "filename": "ct_equilibrium.rds",
+      "original": {
+        "bytes": 937194,
+        "sha256": "8a2f2ce33ba4fb7c5d9414f9db767dc383ca128fa6c0ed8ed67afb7e1466a150",
+        "md5": "9460eefea6159cf6f5502ee3af97ea3e"
+      },
+      "distributed": {
+        "bytes": 937194,
+        "sha256": "8a2f2ce33ba4fb7c5d9414f9db767dc383ca128fa6c0ed8ed67afb7e1466a150",
+        "md5": "9460eefea6159cf6f5502ee3af97ea3e"
+      },
+      "transformation": {
+        "meaning": "None; byte-identical original file."
+      }
+    },
+    {
+      "source_id": "simulation.design",
+      "filename": "grn_candidate_aligned.csv",
+      "original": {
+        "bytes": 391650,
+        "sha256": "d179c7a88c65331411a8c90aed8caeca8aec17277014ce90e96c33cad41fc0df",
+        "md5": "99b3cffdc273a9423f86927348473519"
+      },
+      "distributed": {
+        "bytes": 391650,
+        "sha256": "d179c7a88c65331411a8c90aed8caeca8aec17277014ce90e96c33cad41fc0df",
+        "md5": "99b3cffdc273a9423f86927348473519"
+      },
+      "transformation": {
+        "meaning": "None; byte-identical original file."
+      }
+    },
+    {
+      "source_id": "simulation.peak_gene",
+      "filename": "peak_gene_map.mtx",
+      "original": {
+        "bytes": 21742122,
+        "sha256": "85349ca06287aea40f956d856928a6a364c8b3e0dc044a8d17a4c20eef5eace5",
+        "md5": "ed9f92049788832b624ce0732955bb0d"
+      },
+      "distributed": {
+        "bytes": 21742122,
+        "sha256": "85349ca06287aea40f956d856928a6a364c8b3e0dc044a8d17a4c20eef5eace5",
+        "md5": "ed9f92049788832b624ce0732955bb0d"
+      },
+      "transformation": {
+        "meaning": "None; byte-identical original file."
+      }
+    },
+    {
+      "source_id": "simulation.candidate_edges",
+      "filename": "top20_candidates.csv",
+      "original": {
+        "bytes": 5398693,
+        "sha256": "eb8724a10e46236daaa7b389443b5a1cc249d99fc9bc5887038b50790135b2e0",
+        "md5": "c6010b3d48c2007c9ab2f3f04113d1ad"
+      },
+      "distributed": {
+        "bytes": 5398693,
+        "sha256": "eb8724a10e46236daaa7b389443b5a1cc249d99fc9bc5887038b50790135b2e0",
+        "md5": "c6010b3d48c2007c9ab2f3f04113d1ad"
+      },
+      "transformation": {
+        "meaning": "None; byte-identical original file."
+      }
+    },
+    {
+      "source_id": "simulation.canonical_manifest",
+      "filename": "generation_manifest.json",
+      "original": {
+        "bytes": 19790,
+        "sha256": "aeec141626c320081f2b681efed06ef488a0dab6843c79adcce2c57537f602f8",
+        "md5": "cc30a01d80736b915970eb6cd3741b06"
+      },
+      "distributed": {
+        "bytes": 19790,
+        "sha256": "aeec141626c320081f2b681efed06ef488a0dab6843c79adcce2c57537f602f8",
+        "md5": "cc30a01d80736b915970eb6cd3741b06"
+      },
+      "transformation": {
+        "meaning": "None; byte-identical original file."
+      }
+    },
+    {
+      "source_id": "simulation.baseline_manifest",
+      "filename": "baseline_manifest.json",
+      "original": {
+        "bytes": 870,
+        "sha256": "af28741e3ebd1b8da5407f3d8c12c9f724ab00064550eba6ea57ff369e56d886",
+        "md5": "320909dfd6e0b458e261c52c4ff22548"
+      },
+      "distributed": {
+        "bytes": 598,
+        "sha256": "372ccc26fd5f6e4a52a5c32e4cba51ee0fc3947b6db81e714767310a41f80e5b",
+        "md5": "37938ddb7a7ae5974aee4ada0e661144"
+      },
+      "transformation": {
+        "fields": [
+          "inputs.gene_names",
+          "inputs.peak_names",
+          "inputs.reference_grn",
+          "inputs.tf_list"
+        ],
+        "meaning": "Four absolute locators changed to artifact basenames; all other JSON fields are identical."
+      }
+    },
+    {
+      "source_id": "simulation.candidate_export_log",
+      "filename": "candidate_export.log",
+      "original": {
+        "bytes": 1684,
+        "sha256": "ac635f6c4bf4275c8ebe15e78bf83253a4a85ba03b5c7f4a07739f7401e8686b",
+        "md5": "c004612875476895e38b78585cc78a10"
+      },
+      "distributed": {
+        "bytes": 1244,
+        "sha256": "d2526cefed742a12005c37fff92e13246b9cde8bf92a5827ffff46de11d2df9d",
+        "md5": "5d272c2e83827e97bc9f76e074298112"
+      },
+      "transformation": {
+        "fields": [
+          "five unique machine paths",
+          "historical-log explanatory heading"
+        ],
+        "meaning": "Paths replaced by artifact basenames; recorded scientific flags, measurements and nonpath log content retained."
+      }
+    }
+  ],
+  "scientific_payload_changed": false,
+  "metadata_validation": "Exact JSON equality outside four locator fields; exact R identical() outside source.path; nonpath export-log content retained.",
+  "large_RDS_review": "All serialized character strings were inspected with an EOF-checked XDR walker that rejected unsupported object types; numeric vectors were skipped without loading matrices.",
+  "consumer_contract": "Use the matching distributed-input configuration identities. Original hashes remain provenance and are not aliases for derived file hashes.",
+  "full_R_object_contract_checked": false,
+  "scientific_generation_rerun": false
+}

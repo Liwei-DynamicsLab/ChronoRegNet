@@ -38,6 +38,8 @@ def download(asset, destination, token=None):
     if destination.exists():
         verify(destination, asset)
         return destination
+    if asset.get("parts"):
+        return download_parts(asset, destination, token)
     url = asset["api_url"] if token else asset["url"]
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme != "https" or parsed.username or parsed.password:
@@ -60,6 +62,39 @@ def download(asset, destination, token=None):
                     if count > asset["bytes"]:
                         raise ValueError("Download exceeds the registered asset size")
                     output.write(block)
+        verify(temporary, asset)
+        if destination.exists():
+            raise FileExistsError(destination)
+        temporary.rename(destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return destination
+
+
+def registered_parts(asset):
+    parts = asset["parts"]
+    names = [part["filename"] for part in parts]
+    if (not names or len({name.casefold() for name in names}) != len(names)
+            or any(name in {"", ".", ".."} or any(char in name for char in "/\\:") for name in names)
+            or any(part.get("parts") or part["bytes"] <= 0 for part in parts)
+            or sum(part["bytes"] for part in parts) != asset["bytes"]):
+        raise ValueError("Invalid multipart asset registration")
+    return parts
+
+
+def download_parts(asset, destination, token=None):
+    parts = registered_parts(asset)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    cache = destination.parent / ("." + destination.name + ".parts")
+    cache.mkdir(exist_ok=True)
+    verified = [download(part, cache / part["filename"], token) for part in parts]
+    descriptor, name = tempfile.mkstemp(prefix=".assemble-", dir=destination.parent)
+    temporary = Path(name)
+    try:
+        with os.fdopen(descriptor, "wb") as output:
+            for path in verified:
+                with path.open("rb") as source:
+                    shutil.copyfileobj(source, output, length=4 * 1024**2)
         verify(temporary, asset)
         if destination.exists():
             raise FileExistsError(destination)
@@ -117,9 +152,17 @@ def main():
     asset = next((item for item in assets if item["id"] == args.asset), None)
     if asset is None:
         parser.error("Unknown asset identifier")
-    if not asset.get("url") and not args.output.is_file():
+    pending = []
+    if not args.output.is_file():
+        if asset.get("parts"):
+            cache = args.output.parent / ("." + args.output.name + ".parts")
+            pending = [part for part in registered_parts(asset)
+                       if not (cache / part["filename"]).is_file()]
+        else:
+            pending = [asset]
+    if any(not item.get("url") for item in pending):
         parser.error("This asset is prepared but not yet uploaded; obtain the registered archive before using --output")
-    if asset["access_status"] == "private_repository_authorization_required" and not os.environ.get("GH_TOKEN") and not args.output.exists():
+    if pending and asset["access_status"] == "private_repository_authorization_required" and not os.environ.get("GH_TOKEN"):
         parser.error("This private asset requires GH_TOKEN from an account with repository access")
     path = download(asset, args.output, os.environ.get("GH_TOKEN"))
     if args.extract_to:

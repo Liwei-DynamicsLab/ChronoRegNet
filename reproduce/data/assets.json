@@ -65,6 +65,167 @@
       "github_asset_id": 816286350,
       "scope": "Reviewed portable first-party training source; original-to-derived identities and MIT license included",
       "upload_verification": "Uploaded asset size and GitHub server SHA-256 match the reviewed archive"
+    },
+    {
+      "id": "modality-inputs",
+      "filename": "modality-inputs.zip",
+      "bytes": 190322715,
+      "sha256": "c43d2f234a43cdcbe9bbb25b27e51907b524c4d8e8afd5ca85c7158fc7d62bab",
+      "unpacked_bytes": 480539416,
+      "member_count": 17,
+      "payload_files": 16,
+      "numerical_payload_unchanged": true,
+      "scope": "Selected synthetic modality-ablation inputs for 20,000 cells; fixed splits and numerical payload unchanged",
+      "local_validation": "PASS_HASH_EXTRACTION_AND_PUBLIC_CONSUMER",
+      "url": null,
+      "api_url": null,
+      "access_status": "local_prepared_not_scheduled_for_upload",
+      "download_roundtrip": "NOT_PERFORMED_LOCAL_DISTRIBUTION_ONLY"
+    },
+    {
+      "id": "resource-scaling-inputs",
+      "filename": "resource-scaling-inputs.zip",
+      "bytes": 1507276651,
+      "sha256": "727eeff16cc6d152f48e0b3667fe12b9d6b608ebec7b093555238bd60a64af26",
+      "unpacked_bytes": 1691554391,
+      "member_count": 11,
+      "payload_files": 9,
+      "metadata_derivations": 0,
+      "numerical_payload_unchanged": true,
+      "url": null,
+      "api_url": null,
+      "access_status": "local_prepared_not_scheduled_for_upload",
+      "scope": "Frozen base inputs for the eight prespecified ALL_CT resource-scaling tasks; no training results or resource measurements.",
+      "local_validation": "PASS_HASH_EXTRACTION_AND_FULL_INPUT_STRUCTURE",
+      "download_roundtrip": "NOT_PERFORMED_LOCAL_DISTRIBUTION_ONLY"
+    },
+    {
+      "id": "simulation-prerequisites",
+      "filename": "simulation-prerequisites.zip",
+      "bytes": 10484710669,
+      "sha256": "9b92443bacc15e5649fb52dfe973ea6b10f31a4f02968b6c410c07fa1d574a87",
+      "unpacked_bytes": 14590148852,
+      "member_count": 12,
+      "url": null,
+      "api_url": null,
+      "access_status": "local_prepared_not_scheduled_for_upload",
+      "scope": "Ten shared simulation prerequisites; scientific payload unchanged, three portable metadata derivatives documented in SOURCE_DERIVATION.json.",
+      "assembly": "Concatenate raw parts in this listed order and verify the complete ZIP size and SHA-256 before extraction.",
+      "parts": [
+        {
+          "filename": "simulation-prerequisites.zip.part01",
+          "bytes": 1073741824,
+          "sha256": "0c18c2e3fca1a2d6332423e3c0a0052544dd38a859892888e5fc6371146399ba",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part02",
+          "bytes": 1073741824,
+          "sha256": "a09dae0acf5a86fe2a36922e7f148cff934214e7a84e0a1b45daf036c8048a2e",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part03",
+          "bytes": 1073741824,
+          "sha256": "ad1cea65692fc716d0988d9fd60f5d9b2b5be33702ed3fa6acc806276f424a70",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part04",
+          "bytes": 1073741824,
+          "sha256": "6cde642f34fd40f84c5f5091d937d7787c3318b9f3a7437f66267d0311060d6b",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part05",
+          "bytes": 1073741824,
+          "sha256": "badb298320822c52cbde57b707de92f3158da4a29c00999a8b9e4dbf0865df05",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part06",
+          "bytes": 1073741824,
+          "sha256": "65e6e4a18fb1282dba115e791914c7b7f3e83ca17dfaade2423d4f17b48dfe10",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part07",
+          "bytes": 1073741824,
+          "sha256": "768db5695ac73ea207cc6b8d441320b4a2bb62989a89f5fef3926837a63e1652",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part08",
+          "bytes": 1073741824,
+          "sha256": "47faf8a28bdb4595be07f2be8586fa795790b2551552a49e880aa7ca99970d90",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part09",
+          "bytes": 1073741824,
+          "sha256": "4813f9cdb6127a96095aab687e2459682b0683d52f1eca70921ed7e8980d2e89",
+          "url": null,
+          "api_url": null
+        },
+        {
+          "filename": "simulation-prerequisites.zip.part10",
+          "bytes": 821034253,
+          "sha256": "639db3d301b86308ce6c8d3aeddcdce666accd1fb22c4eaf05f04ebd342076d8",
+          "url": null,
+          "api_url": null
+        }
+      ],
+      "download_roundtrip": "NOT_PERFORMED_LOCAL_DISTRIBUTION_ONLY"
+    },
+    {
+      "id": "phase-evaluation-records",
+      "filename": "phase-evaluation-records.zip",
+      "bytes": 3889263,
+      "sha256": "02ec603665d3e7266ab54445a8741b68f85723e74ecb00009433c2ea8af08788",
+      "unpacked_bytes": 13427362,
+      "member_count": 44,
+      "payload_files": 40,
+      "numerical_payload_unchanged": true,
+      "scope": "Selected four-method phase evaluation records; 22 numerical CSV files unchanged, 18 portable metadata records; requires phase-benchmark-inputs",
+      "local_validation": "PASS_ACTUAL_EVALUATOR_1219_CHECKS_8_CSV_IDENTICAL",
+      "required_assets": [
+        "phase-benchmark-inputs"
+      ],
+      "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/phase-evaluation-records.zip",
+      "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/817561710",
+      "access_status": "private_repository_authorization_required",
+      "download_roundtrip": "PASS_SIZE_AND_SHA256",
+      "asset_id": 817561710,
+      "release_url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/tag/submission-data-v1",
+      "upload_verification": "PASS_SERVER_SIZE_AND_SHA256"
+    },
+    {
+      "id": "phase-clockvae-checkpoints",
+      "filename": "phase-clockvae-checkpoints.zip",
+      "bytes": 211826305,
+      "sha256": "fd7b202bb8480c9093fd7b6c28382fc8b247b43b91fe4df12117ba7b5c7126c4",
+      "unpacked_bytes": 230847342,
+      "member_count": 8,
+      "payload_files": 4,
+      "tensor_payload_unchanged": true,
+      "metadata_derivations": 4,
+      "scope": "Four selected ClockVAE synthetic-cohort checkpoints; only five training-path strings per checkpoint derived, all tensor storage bytes unchanged; optional for inference, not required for scoring fixed predictions",
+      "local_validation": "PASS_CHECKPOINT_TENSOR_IDENTITY_8_LOADS_AND_BOUNDED_INFERENCE",
+      "required_assets": [
+        "phase-benchmark-inputs"
+      ],
+      "url": null,
+      "api_url": null,
+      "access_status": "local_prepared_not_scheduled_for_upload",
+      "download_roundtrip": "NOT_PERFORMED_LOCAL_DISTRIBUTION_ONLY"
     }
   ]
 }

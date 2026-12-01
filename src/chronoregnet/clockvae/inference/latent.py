@@ -13,6 +13,32 @@ from typing import Callable, Optional, Dict
 logger = logging.getLogger(__name__)
 
 
+def _restore_anchor_buffers(model, state_dict, train_cfg):
+    """Restore data-defined buffers without relaxing learned-parameter checks."""
+    for name in ("anchor_idx", "peak_phases"):
+        value = state_dict.get(name)
+        if not isinstance(value, torch.Tensor) or value.ndim != 1 or value.layout != torch.strided:
+            raise ValueError(f"Checkpoint {name} must be a one-dimensional dense tensor")
+    indices, phases = state_dict["anchor_idx"], state_dict["peak_phases"]
+    if indices.dtype != torch.long:
+        raise ValueError("Checkpoint anchor_idx must contain int64 feature indices")
+    if (torch.any(indices < 0) or torch.any(indices >= model.model_cfg.rna_dim)
+            or indices.unique().numel() != indices.numel()):
+        raise ValueError("Checkpoint anchor_idx must contain unique in-range RNA feature indices")
+    if not phases.is_floating_point() or not torch.isfinite(phases).all():
+        raise ValueError("Checkpoint peak_phases must contain finite floating-point angles")
+    if phases.numel() not in (0, indices.numel()):
+        raise ValueError("Checkpoint peak_phases must be empty or align with anchor_idx")
+    if getattr(train_cfg, "lambda_clock", 0.0) > 0 and not phases.numel():
+        raise ValueError("An active clock-gene loss requires nonempty checkpoint peak_phases")
+
+    # Historical benchmarks selected markers dynamically without serializing the
+    # process-wide species table. The saved buffers, not today's defaults, define
+    # those markers; inference never changes that global table.
+    for name in ("anchor_idx", "peak_phases"):
+        model.register_buffer(name, torch.empty_like(state_dict[name], device=model.anchor_idx.device))
+
+
 def load_model(
     ckpt_path : str,
     device    : Optional[str] = None,
@@ -78,7 +104,8 @@ def load_model(
             f"Checkpoint lacks model weights, "
             f"available keys: {list(ckpt.keys())}")
 
-    model.load_state_dict(state_dict)
+    _restore_anchor_buffers(model, state_dict, train_cfg)
+    model.load_state_dict(state_dict, strict=True)
     model.eval()
 
     logger.info(

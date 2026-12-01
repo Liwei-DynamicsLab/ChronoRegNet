@@ -60,9 +60,9 @@
     },
     "historical_records": {
       "path": "../inputs/historical_records.rds",
-      "bytes": 6041044,
-      "sha256": "6c4367ef29c5ac7770239d215b93a2e3895f5709699de47159e11cb709223219",
-      "md5": "fb78a0d17685b776e726c5ec0756ee84"
+      "bytes": 6040926,
+      "sha256": "4042ee1c6ff45514ae27c75dfb253ec5d5832c9ef22976876187a669ddf9bfaf",
+      "md5": "aaf17c212d0fc052b6eb6e9048a04598"
     },
     "equilibrium": {
       "path": "../inputs/ct_equilibrium.rds",
@@ -96,15 +96,15 @@
     },
     "baseline_manifest": {
       "path": "../inputs/baseline_manifest.json",
-      "bytes": 870,
-      "sha256": "af28741e3ebd1b8da5407f3d8c12c9f724ab00064550eba6ea57ff369e56d886",
-      "md5": "320909dfd6e0b458e261c52c4ff22548"
+      "bytes": 598,
+      "sha256": "372ccc26fd5f6e4a52a5c32e4cba51ee0fc3947b6db81e714767310a41f80e5b",
+      "md5": "37938ddb7a7ae5974aee4ada0e661144"
     },
     "candidate_export_log": {
       "path": "../inputs/candidate_export.log",
-      "bytes": 1684,
-      "sha256": "ac635f6c4bf4275c8ebe15e78bf83253a4a85ba03b5c7f4a07739f7401e8686b",
-      "md5": "c004612875476895e38b78585cc78a10"
+      "bytes": 1244,
+      "sha256": "d2526cefed742a12005c37fff92e13246b9cde8bf92a5827ffff46de11d2df9d",
+      "md5": "5d272c2e83827e97bc9f76e074298112"
     }
   },
   "waveform": {

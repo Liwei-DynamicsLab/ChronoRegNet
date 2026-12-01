@@ -1091,8 +1091,8 @@
     },
     {
       "path": "benchmarks/phase_inference/README.md",
-      "bytes": 1428,
-      "sha256": "871c54200f4082f925327ecb016ca42d44908c521f4cb23b196e8ac7892c3e4d",
+      "bytes": 3615,
+      "sha256": "c7313b70175766fe57c51dd2c0bccf8401d88f7b4820aa59d85c149a8ee027ed",
       "origins": []
     },
     {
@@ -1111,26 +1111,26 @@
       "path": "data/assets.json",
       "origins": [],
       "origin_note": "New repository file; no claimed byte-identical historical source.",
-      "bytes": 3930,
-      "sha256": "e725e1b2c23a7c94eb2f6e4672b7f43f95a3cbafa1e9f6f72a7444eed6ea3891"
+      "bytes": 10965,
+      "sha256": "5ae74c6a30b43bd1cd2d19dac02cacfcd971689b5a64c7faae37bf57290b8433"
     },
     {
       "path": "data/fetch.py",
       "origins": [],
       "origin_note": "New repository file; no claimed byte-identical historical source.",
-      "bytes": 5956,
-      "sha256": "6abb332bf328e764291342ed473f7ab0aac38bea5a77cfd7591c20bf4b1d5257"
+      "bytes": 7759,
+      "sha256": "b88a1ac7b68507c0e1be70a5060c4f378c419203b81a3a6c1b031485a5656fd2"
     },
     {
       "path": "data/manifest.tsv",
       "bytes": 1423,
-      "sha256": "80b297fcafd8e1dfcb851ff24bef196d80ebd61f8910f2550040ee26d910c437",
+      "sha256": "6e70ca28aba79036cf9803e1beee4887903d298ba7e798a9832cea46849067dc",
       "origins": []
     },
     {
       "path": "data/README.md",
-      "bytes": 2744,
-      "sha256": "ea525bcda62ebac6a6397f16fa5ff1e8ad3accf5676c72af924caa80359852c7",
+      "bytes": 6294,
+      "sha256": "27210d8b866d6b725e52a793bcc89641ab45577f527e49387e5b62fc0f48d3f1",
       "origins": []
     },
     {
@@ -1333,8 +1333,8 @@
     },
     {
       "path": "experiments/modality_ablation/README.md",
-      "bytes": 3746,
-      "sha256": "4261ec33c601f331712b56933d790c44407ddd8e2f6fcf7def8fb20c2b2ab597",
+      "bytes": 4384,
+      "sha256": "88395d483440e4a8386d5f779f5ad692ea76364f9bf540717140f43123c9d678",
       "origins": []
     },
     {
@@ -1400,8 +1400,8 @@
     },
     {
       "path": "experiments/resource_scaling/README.md",
-      "bytes": 4171,
-      "sha256": "71f84dac55d93ee039ce0b4672a5935f6a4fe31e9a4a769eb8e0af2f91cf580e",
+      "bytes": 5067,
+      "sha256": "a62a8f5c415b0c75bc036bcae2c66c9371661ee310d3da21f3a40b0eb45909f3",
       "origins": []
     },
     {
@@ -3184,14 +3184,14 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 9868,
-      "sha256": "cb49405f70a96bcccbd097b8ea1c33a787e5afe7e93e770dc125d46f0c96b163",
+      "bytes": 12683,
+      "sha256": "b4bd75fc6c2ab06cf2fafdd3206bf448c33cac9c42d127b42e769f24d9939ebc",
       "origins": []
     },
     {
       "path": "README.md",
-      "bytes": 5261,
-      "sha256": "890c2d505ef17e1abb98d64c487477508d24a05424101f7d30bc0df9a9a76322",
+      "bytes": 5403,
+      "sha256": "7210c37e32513d02a9172081795d65a94091bbbedcd53d71f06422316ef9b701",
       "origins": []
     },
     {
@@ -3203,8 +3203,15 @@
     {
       "path": "simulation/generation_config.json",
       "bytes": 3728,
-      "sha256": "7d0959bcda8cbfee45a49a34ce20e50be919c2d314d83172b736a9dd4f185133",
+      "sha256": "70597c2befc80a800ab76ff4da90bccc6d179a2375c68101589bb93e26a6e8d6",
       "origins": []
+    },
+    {
+      "path": "simulation/input_derivation.json",
+      "origins": [],
+      "origin_note": "New repository file; no claimed byte-identical historical source.",
+      "bytes": 7228,
+      "sha256": "bbea0fd8d7eb222395086ffb05797dc3b0b7dd142074853a3cd45cd6350f87fb"
     },
     {
       "path": "simulation/mainline_generation.R",
@@ -3227,8 +3234,8 @@
     },
     {
       "path": "simulation/README.md",
-      "bytes": 3236,
-      "sha256": "00ac1110190755d0806737d07f946c20950b4603a8f8b73bcafb815ccb6b808e",
+      "bytes": 4858,
+      "sha256": "36ad46cb95d987edd893ad022b29951ff134a4d8469beb6adbbe932c429892b5",
       "origins": []
     },
     {
@@ -3246,7 +3253,7 @@
     {
       "path": "simulation/simulation2/generation_config.json",
       "bytes": 4184,
-      "sha256": "1557869048d6391071503be1b4aa1c415ce68d9ad4538ee8d3c1af818be2d58d",
+      "sha256": "6dad1a6c90beaf7e4e94f2132444fb624b279d65861d9aab69d94d23c7359241",
       "origins": [
         {
           "source_identifier": "sha256:1e17712c2e156ac69f9d2d927d4157840b372c0da5716d8f184979edbdf1bf1c",
@@ -3264,7 +3271,7 @@
     {
       "path": "simulation/simulation3/generation_config.json",
       "bytes": 4184,
-      "sha256": "838c24ec6cbc1dc9f77c0303353ccb0f44e252de397d7e8d35954bc0987f6766",
+      "sha256": "0c48941f776b445c3293782ebe5d8b305e50fb781ce385073b18cbc4cdf7f62d",
       "origins": [
         {
           "source_identifier": "sha256:8d5bc7cf47f5b7109629e54343c2e6810c264d5716a17601652b7fc48989f935",

@@ -33,8 +33,18 @@ defaults. We do not substitute the current implementation or claim that new
 hardware reproduces historical timings. The source archive does not contain
 the Simulation 1 input matrices.
 
+We prepared the complete nine-file base input locally as
+`resource-scaling-inputs.zip` (asset ID `resource-scaling-inputs`). The local ZIP
+passed identity, extraction and full base-input structural checks. No upload is
+scheduled. Its [asset record](../../data/assets.json) does not supply a remote
+download. The input-fetch command below requires the exact archive to have been
+separately provided at `--output`; it then verifies that local file without a
+network request. The code release retains the generation/preparation scripts,
+parameters, seed and input identities.
+
 ```sh
 python reproduce/data/fetch.py scaling-training-source --output downloads/scaling-training-source.zip --extract-to sources/scaling
+python reproduce/data/fetch.py resource-scaling-inputs --output downloads/resource-scaling-inputs.zip --extract-to data/resource-scaling
 ```
 
 The [data asset index](../../data/README.md) states archive availability and
@@ -43,10 +53,12 @@ and `sources/scaling` as `--project-root`. Every registered source member is
 verified before training; an old source tree is not accepted by silently
 relabeling it.
 
-Once these inputs are available, prepare them with:
+The input archive places `expr_final.npy`, the aligned gene/cell/phase vectors
+and `skeleton_integrated.npz` directly in `data/resource-scaling/`; it does not
+add an `inputs/` subdirectory. Prepare the eight scale-specific inputs with:
 
 ```sh
-python reproduce/experiments/resource_scaling/prepare_inputs.py --base-input data/simulation1/grn --output results/scaling_inputs
+python reproduce/experiments/resource_scaling/prepare_inputs.py --base-input data/resource-scaling --output results/scaling_inputs
 ```
 
 Inspect the generated input figure and its source table. Record

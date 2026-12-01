@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "LOCAL_MIGRATION_VALIDATED_WITH_EXTERNAL_DATA_GAPS",
+  "status": "CODE_FOCUSED_RELEASE_WITH_DOCUMENTED_REPRODUCTION_LIMITS",
   "phase_benchmark": "native_official_zt_calibrated",
   "grn_benchmark": "selected_six_method_frozen_results",
   "biology": "seed_genes_99_random_seed_42_lambda_reg_0.1",
@@ -16,7 +16,7 @@
     "modality_ablation"
   ],
   "complete_research_rerun_certified": false,
-  "data_access": "The phase-input archive and all three portable training-source archives passed actual authenticated download roundtrips and registered identity checks. Both simulation and resource-scaling prerequisite transfers passed archive/member/extracted-file identity checks. Download entries for those inputs and remaining research-data publication are incomplete. Transfer acceptance does not certify complete scientific input consumption or a new research run.",
+  "data_access": "The existing phase-input, phase-evaluation and three training-source archives are retained; all five passed actual authenticated download checks. Larger phase-checkpoint, modality, resource-scaling and simulation archives passed local preparation and are not scheduled for upload. Code release completeness does not require mirroring every large data object; scientific workflows still document their required upstream inputs and generation routes.",
   "completed_checks": [
     {
       "id": "phase_evaluation_migration",
@@ -56,7 +56,7 @@
     {
       "id": "independent_conda_installation",
       "status": "PASS_ENGINEERING_SCOPE",
-      "scope": "A constructed noarch archive was installed unchanged in a new 148-package CPU environment. All 53 installed Python source files match the repository. Imports, CLI, numerical tests and the full 96-cell example passed; all six images were opened and reviewed. Python 3.11.14 and PyTorch 2.15.0 were used. The original host conda-build wrapper exited 1; its generated test commands and the independent installation passed separately. This does not claim an unmodified Windows build invocation or scientific accuracy."
+      "scope": "An earlier noarch archive passed independent installation in a new 148-package CPU environment. Its 53 Python files matched the earlier source snapshot; imports, CLI, numerical checks and the 96-cell example passed, and six images were reviewed. Python 3.11.14 and PyTorch 2.15.0 were used. The original Windows build wrapper retained exit 1; generated tests and independent installation passed separately. This archive predates the dynamic-anchor loader repair and does not validate the current loader or an updated Conda build."
     },
     {
       "id": "phase_input_download",
@@ -65,20 +65,35 @@
     },
     {
       "id": "simulation_prerequisite_transfer",
-      "status": "PASS_RECEIPT_AND_PUBLIC_INPUT_IDENTITIES",
-      "scope": "The simulation prerequisite archive was received and its whole-archive identity and all ten member sizes/SHA-256 hashes passed. The extracted files also passed identity checks. A public download and complete R-object consumption/scientific generation are not certified by this transfer check. The three actual public R --check-identities entries separately verified all ten inputs by SHA-256 and MD5. Entry-point regression, 51 small harmonic contracts, 14 waveform contracts and source-equivalence checks passed. No RDS object was deserialized and no scientific generation was started."
+      "status": "PASS_LOCAL_PORTABLE_METADATA_AND_PUBLIC_INPUT_IDENTITIES",
+      "scope": "The original archive and all ten extracted files passed identity checks. A locally prepared portable archive retains seven inputs unchanged and derives three metadata files without changing scientific settings or canonical source binding. Large RDS serialized strings were audited without loading the large matrices; small metadata objects were checked. All three actual public R identity entries passed on the distributed identities. Entry regression, 51 harmonic and 14 waveform contracts passed. Full large-object contracts, a new R environment and scientific generation remain unexecuted. The local archive is not scheduled for upload."
     },
     {
       "id": "resource_scaling_prerequisite_transfer",
       "status": "PASS_COMPLETE_REGISTERED_BASE_INPUT_STRUCTURAL_CHECK_ONLY",
       "scope": "The resource-scaling prerequisite archive and its five extracted arrays passed size/SHA-256 checks and a full expression finite-value scan. Four locally retained companion files were assembled; all nine registered base-input identities and read-only structural checks passed. The 20,000-by-20,000 expression matrix, ordered gene/skeleton axes, four equally sized cell types, 96 cell-type/hour strata and 1,292 TFs were checked. This does not certify new scale-specific input generation, OT, formal training or resource measurement."
+    },
+    {
+      "id": "phase_evaluation_delivery",
+      "status": "PASS_ACTUAL_EVALUATION_AND_NETWORK_DOWNLOAD",
+      "scope": "The 40-file portable evaluation bundle retains 22 numerical CSVs and derives 18 metadata records. Actual evaluation passed 1,219 checks and reproduced eight registered CSVs byte-for-byte; an actual authenticated network download matched its registered size/SHA-256. No new fit or figure was generated."
+    },
+    {
+      "id": "current_wheel_and_checkpoint_loader",
+      "status": "PASS_CURRENT_SOURCE_AND_INSTALLED_WHEEL_SCOPE",
+      "scope": "The repaired loader restores checkpoint-specific anchor buffers while retaining strict state validation and unchanged global species defaults. Four original/derived model pairs passed eight loads and four groups of eight real validation cells; model tensors and original/derived/historical-context outputs were bitwise identical. The new wheel was independently target-installed with existing dependencies: 54 package files matched its source snapshot. Both source-tree and installed-wheel suites passed 136 tests plus 108 subchecks with one skip; 48 core modules were confirmed from the installed target. No new dependency solve, formal fit, result replacement or updated Conda artifact is claimed."
+    },
+    {
+      "id": "additional_local_input_archives",
+      "status": "PASS_LOCAL_PREPARATION_NOT_SCHEDULED_FOR_UPLOAD",
+      "scope": "The 16-file modality input archive passed unchanged-input identity, extraction and actual campaign checks. The nine-file scaling base passed identity, extraction, full expression finite-value and structural/axis checks. The optional four phase checkpoints passed documented metadata-only derivation and current-loader inference checks. These local preparations are retained; upload is not scheduled and new formal training or resource measurements were not performed."
     }
   ],
   "open_gates": [
     {
-      "id": "external_assets",
-      "status": "PENDING",
-      "scope": "The phase-input archive and all three portable source download roundtrips passed. Both prerequisite input transfers passed archive/member/extracted-file identity checks but have no published download entries. Remaining selected matrices, native outputs, weights and upstream references still need stable access and appropriate distribution routes."
+      "id": "input_acquisition_and_generation_guidance",
+      "status": "WORKFLOW_GUIDANCE_REVIEW_REQUIRED",
+      "scope": "Document upstream accessions/acquisition, prerequisite origins and project generation scripts with parameters, seeds and checksums. The current generator requires registered baseline/mapping objects and does not create them from nothing. Where a workflow still depends on unavailable exact inputs, state that boundary. Further external delivery is a separate decision; large GitHub uploads are not a mandatory code-release gate."
     },
     {
       "id": "full_liver_execution",
@@ -98,12 +113,26 @@
     {
       "id": "r_generator_clean_environment",
       "status": "NOT_RUN",
-      "scope": "Sixteen R sources parsed; 51 small harmonic contracts, 14 waveform contracts and all three actual public --check-identities entries passed with the existing R library. A new R generator environment, full RDS-object loading/contract check and complete scientific generation were not executed."
+      "scope": "Sixteen R sources parsed; 51 harmonic contracts, 14 waveform contracts and all three public identity entries passed. The portable input metadata and serialized-string audit also passed. A new R environment, full large-RDS object contract check and complete scientific generation remain unexecuted."
     },
     {
       "id": "windows_conda_build_wrapper",
       "status": "DOCUMENTED_HOST_LIMITATION",
-      "scope": "The package artifact, generated test commands and independent installation passed. The original Windows host activation/sandbox wrapper retained exit 1; an unadapted end-to-end build invocation is not certified."
+      "scope": "The earlier package artifact and independent installation passed for its historical source snapshot. Its original Windows build wrapper retained exit 1. The new loader is validated by the current wheel, not that old Conda archive; an updated Conda build or unadapted build-wrapper success is not certified."
     }
-  ]
+  ],
+  "distribution_policy": {
+    "primary_contents": [
+      "code",
+      "environments",
+      "small_examples",
+      "figure_source_tables",
+      "necessary_configurations"
+    ],
+    "large_asset_upload_scheduled": false,
+    "retain_already_published_assets": true,
+    "public_raw_data": "Upstream accessions and acquisition instructions",
+    "project_generated_intermediates": "Generation scripts, parameters, random seeds and SHA-256 records",
+    "additional_external_delivery": "Decided separately if needed; local preparation is not a promised download"
+  }
 }

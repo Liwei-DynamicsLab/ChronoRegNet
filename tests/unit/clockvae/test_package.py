@@ -1,4 +1,5 @@
 import argparse
+import copy
 import importlib
 import json
 import sys
@@ -11,7 +12,7 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from chronoregnet.clockvae.config import ModelConfig, TrainConfig
+from chronoregnet.clockvae.config import ModelConfig, TrainConfig, SPECIES_CONFIG
 from chronoregnet.clockvae.inference.decoder_export import export_latent_package
 from chronoregnet.clockvae.inference.latent import infer_latent, load_model
 from chronoregnet.clockvae.infer import run as run_inference
@@ -48,6 +49,72 @@ class PackageTests(unittest.TestCase):
             result = self.assert_checkpoint_prediction(root / 'model.pt')
             export_latent_package(result, ['a', 'b', 'c'], str(root / 'output'))
             self.assertTrue((root / 'output/stage1_phases.npy').is_file())
+
+    def test_dynamic_marker_buffers_restore_without_changing_species_defaults(self):
+        defaults = copy.deepcopy(SPECIES_CONFIG)
+        self.model.anchor_idx = torch.arange(67, dtype=torch.long)
+        self.model.peak_phases = torch.empty(0, dtype=torch.float32)
+        self.training.lambda_clock = 0.0
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'dynamic.pt'
+            self.checkpoint(path)
+            restored, _, _ = load_model(str(path), 'cpu')
+            torch.testing.assert_close(restored.anchor_idx, self.model.anchor_idx, rtol=0, atol=0)
+            torch.testing.assert_close(restored.peak_phases, self.model.peak_phases, rtol=0, atol=0)
+            self.assert_checkpoint_prediction(path)
+        self.assertEqual(defaults, SPECIES_CONFIG)
+
+    def test_dynamic_nonempty_peak_buffers_restore_exactly(self):
+        self.model.anchor_idx = torch.tensor([1, 4, 7], dtype=torch.long)
+        self.model.peak_phases = torch.tensor([0.2, 1.7, 5.9], dtype=torch.float32)
+        self.training.lambda_clock = 0.5
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'dynamic.pt'
+            self.checkpoint(path)
+            restored, _, _ = load_model(str(path), 'cpu')
+            self.assertTrue(torch.equal(restored.anchor_idx, self.model.anchor_idx))
+            self.assertTrue(torch.equal(restored.peak_phases, self.model.peak_phases))
+            self.assert_checkpoint_prediction(path)
+
+    def test_invalid_dynamic_buffers_are_rejected(self):
+        cases = (
+            (torch.tensor([-1]), torch.empty(0), 0.0, 'in-range'),
+            (torch.tensor([self.config.rna_dim]), torch.empty(0), 0.0, 'in-range'),
+            (torch.tensor([0, 0]), torch.empty(0), 0.0, 'unique'),
+            (torch.tensor([0.0]), torch.empty(0), 0.0, 'int64'),
+            (torch.tensor([[0]]), torch.empty(0), 0.0, 'one-dimensional'),
+            (torch.tensor([0]), torch.tensor([float('nan')]), 0.0, 'finite'),
+            (torch.tensor([0, 1]), torch.tensor([0.2]), 0.0, 'align'),
+            (torch.tensor([0]), torch.empty(0), 0.5, 'active clock-gene'),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'invalid.pt'
+            for indices, phases, strength, message in cases:
+                with self.subTest(message=message):
+                    self.model.anchor_idx = indices
+                    self.model.peak_phases = phases
+                    self.training.lambda_clock = strength
+                    self.checkpoint(path)
+                    with self.assertRaisesRegex(ValueError, message):
+                        load_model(str(path), 'cpu')
+
+    def test_other_state_mismatches_remain_strict(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'invalid.pt'
+            for error in ('shape', 'missing', 'unexpected'):
+                with self.subTest(error=error):
+                    state = self.model.state_dict()
+                    name = next(iter(dict(self.model.named_parameters())))
+                    if error == 'shape':
+                        state[name] = state[name][:1]
+                    elif error == 'missing':
+                        del state[name]
+                    else:
+                        state['unexpected_parameter'] = torch.zeros(1)
+                    torch.save(dict(model_cfg=self.config, train_cfg=self.training,
+                                    n_conditions=1, model_state_dict=state), path)
+                    with self.assertRaises(RuntimeError):
+                        load_model(str(path), 'cpu')
 
     def test_installed_inference_exports_aligned_cell_axis(self):
         with tempfile.TemporaryDirectory() as directory:
