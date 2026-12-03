@@ -66,10 +66,12 @@ def _load_npy(
 def _validate_synthetic(x_rna, x_atac, theta_true, sample_zt):
     """Validate synthetic log1p matrices and the evaluation-only truth axis."""
     for name, matrix in (("x_rna", x_rna), ("x_atac", x_atac)):
+        if matrix is None:
+            continue
         _finite_matrix(matrix, name)
         if np.min(matrix) < -1e-5:
             raise ValueError(f"{name} contains negative synthetic log1p values")
-    if len(x_rna) != len(x_atac):
+    if x_atac is not None and len(x_rna) != len(x_atac):
         raise ValueError("RNA and ATAC cell axes differ")
     theta_true = np.asarray(theta_true)
     if (theta_true.shape != (len(x_rna),) or not np.isfinite(theta_true).all() or
@@ -85,12 +87,12 @@ def _validate_synthetic(x_rna, x_atac, theta_true, sample_zt):
 
 
 class CircadianDataset(Dataset):
-    """Paired features and cell-aligned metadata. Missing phase truth is represented by -1."""
+    """RNA with optional ATAC and cell-aligned metadata. Missing phase truth is -1."""
 
     def __init__(
             self,
             x_rna:         np.ndarray | sp.spmatrix,
-            x_atac:        np.ndarray | sp.spmatrix,
+            x_atac:        np.ndarray | sp.spmatrix | None,
             cell_type_ids: np.ndarray,
             condition_ids: np.ndarray,
             sample_ids:    np.ndarray,
@@ -101,10 +103,11 @@ class CircadianDataset(Dataset):
     ) -> None:
         super().__init__()
         _finite_matrix(x_rna, "x_rna")
-        _finite_matrix(x_atac, "x_atac")
         n_cells = x_rna.shape[0]
-        if x_atac.shape[0] != n_cells:
-            raise ValueError("RNA and ATAC cell axes differ")
+        if x_atac is not None:
+            _finite_matrix(x_atac, "x_atac")
+            if x_atac.shape[0] != n_cells:
+                raise ValueError("RNA and ATAC cell axes differ")
         cell_type_ids = _integer_vector(cell_type_ids, "cell_type_ids", n_cells)
         condition_ids = _integer_vector(condition_ids, "condition_ids", n_cells)
         sample_ids = _integer_vector(sample_ids, "sample_ids", n_cells)
@@ -116,11 +119,14 @@ class CircadianDataset(Dataset):
             if theta_true.shape != (n_cells,) or not np.isfinite(theta_true).all():
                 raise ValueError("theta_true must be finite and cell aligned")
         for raw, processed in ((x_rna_raw, x_rna), (x_atac_raw, x_atac)):
-            if raw is not None and raw.shape != processed.shape:
+            if raw is not None and (processed is None or raw.shape != processed.shape):
                 raise ValueError("Raw and processed modality axes differ")
 
         self.x_rna  = self._to_tensor(x_rna)
-        self.x_atac = self._to_tensor(x_atac)
+        self.has_atac = x_atac is not None
+        # A zero-column batch field keeps collation stable without imputing ATAC.
+        self.x_atac = (self._to_tensor(x_atac) if self.has_atac
+                       else torch.empty((n_cells, 0), dtype=torch.float32))
         n_cells     = len(self.x_rna)
 
         assert len(self.x_atac) == n_cells,\
@@ -210,6 +216,8 @@ def build_dataloader(
 
 def load_synthetic_data_full(
         data_dir: str,
+        *,
+        use_atac: bool = True,
 ) -> CircadianDataset:
     """Load all synthetic cells without splitting. Sample IDs index the sample-level ZT vector."""
     if not os.path.isdir(data_dir):
@@ -218,7 +226,7 @@ def load_synthetic_data_full(
             "Provide a registered array input directory; see the Stage1 input contract.")
 
     x_rna         = _load_npy(data_dir, "x_rna.npy")
-    x_atac        = _load_npy(data_dir, "x_atac.npy")
+    x_atac        = _load_npy(data_dir, "x_atac.npy") if use_atac else None
     theta_true    = _load_npy(data_dir, "theta_true.npy")
     ct_labels     = _load_npy(data_dir, "ct_labels.npy")
     condition_ids = _load_npy(
@@ -238,7 +246,7 @@ def load_synthetic_data_full(
         required=False)
     x_atac_raw = _load_npy(
         data_dir, "x_atac_raw.npy",
-        required=False)
+        required=False) if use_atac else None
 
     if x_rna_raw is not None:
         logger.info(
@@ -266,7 +274,7 @@ def load_synthetic_data_full(
         "n_samples=%d | sample_zt=%s",
         len(x_rna),
         x_rna.shape[1],
-        x_atac.shape[1],
+        x_atac.shape[1] if x_atac is not None else 0,
         len(sample_zt_arr),
         sample_zt_arr.tolist(),
     )

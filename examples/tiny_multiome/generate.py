@@ -1,4 +1,4 @@
-"""Generate a small invented paired-input fixture for software checks."""
+"""Generate invented paired or RNA-only inputs for software checks."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def file_record(path: Path) -> dict:
     return {"bytes": path.stat().st_size, "sha256": digest.hexdigest()}
 
 
-def generate(output: Path, seed: int = 42) -> Path:
+def generate(output: Path, seed: int = 42, *, rna_only: bool = False) -> Path:
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     rng = np.random.default_rng(seed)
@@ -37,16 +37,17 @@ def generate(output: Path, seed: int = 42) -> Path:
     offset = rng.uniform(0, 2 * np.pi, len(genes))
     rates = np.exp(1.2 + 0.6 * np.cos(theta[:, None] - offset) + cell_type[:, None] * 0.05)
     rna = rng.poisson(rates).astype(np.float32)
-    atac = rng.poisson(0.7 * rates + 0.5).astype(np.float32)
     arrays = {
-        "x_rna": np.log1p(rna), "x_atac": np.log1p(atac),
-        "x_rna_raw": rna, "x_atac_raw": atac,
+        "x_rna": np.log1p(rna), "x_rna_raw": rna,
         "theta_true": theta.astype(np.float32), "ct_labels": cell_type,
         "sample_ids": sample, "sample_zt": sample_zt,
         "condition_ids": np.zeros(96, dtype=np.int64), "cell_ids": cell_ids,
         "cell_type": np.array([f"CT{i + 1}" for i in cell_type]),
         "condition": np.repeat("toy", 96),
     }
+    if not rna_only:
+        atac = rng.poisson(0.7 * rates + 0.5).astype(np.float32)
+        arrays.update(x_atac=np.log1p(atac), x_atac_raw=atac)
     for name, values in arrays.items():
         np.save(output / f"{name}.npy", values, allow_pickle=False)
     (output / "gene_names.txt").write_text("\n".join(genes) + "\n", encoding="utf-8")
@@ -73,6 +74,7 @@ def generate(output: Path, seed: int = 42) -> Path:
     np.savez_compressed(output / "toy_skeleton.npz", **archive)
     manifest = {
         "seed": seed, "cells": 96, "phase_features": len(genes), "grn_genes": 16,
+        "modalities": ["RNA"] if rna_only else ["RNA", "ATAC"],
         "source": "Entirely invented software fixture; no biological samples or benchmark results.",
         "prior": "Deterministic toy candidate weights; no motif scan or prior biological knowledge.",
         "truth_usage": "theta_true is retained for diagnostics only; GRN inputs use fitted phase posteriors.",
@@ -87,5 +89,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--rna-only", action="store_true", help="Do not generate ATAC matrices")
     arguments = parser.parse_args()
-    generate(arguments.output, arguments.seed)
+    generate(arguments.output, arguments.seed, rna_only=arguments.rna_only)

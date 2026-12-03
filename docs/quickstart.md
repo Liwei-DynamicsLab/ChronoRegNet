@@ -32,6 +32,14 @@ The output directory must be new. The script creates 96 invented cells across fo
 
 The network receives the model's inferred phase. Generating phase is used for the diagnostic comparison only; it is not substituted for the prediction before pooling or network fitting.
 
+To test the same small pipeline without ATAC files, use a different output directory:
+
+```sh
+python examples/tiny_multiome/run.py --output results/tiny_rna_only --rna-only
+```
+
+This variant generates RNA only and keeps the same time-metadata contract. Its GRN stage uses the separately generated toy skeleton; it does not build candidate chromatin support from RNA.
+
 ## Inspect the outputs
 
 ```text

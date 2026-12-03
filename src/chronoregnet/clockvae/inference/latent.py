@@ -180,7 +180,7 @@ def _extract_modality_mu(
 def infer_latent(
     model,
     x_rna     : np.ndarray,
-    x_atac    : np.ndarray,
+    x_atac    : Optional[np.ndarray],
     ct_label  : np.ndarray,
     cond_label: Optional[np.ndarray] = None,
     batch_size: int                  = 512,
@@ -197,9 +197,12 @@ def infer_latent(
     if not isinstance(batch_size, int) or batch_size < 1:
         raise ValueError("batch_size must be a positive integer")
     _finite_matrix(x_rna, "x_rna")
-    _finite_matrix(x_atac, "x_atac")
-    if len(x_rna) != len(x_atac):
-        raise ValueError("RNA and ATAC cell axes differ")
+    if x_atac is not None:
+        _finite_matrix(x_atac, "x_atac")
+        if len(x_rna) != len(x_atac):
+            raise ValueError("RNA and ATAC cell axes differ")
+    elif not getattr(model, "use_rna", True):
+        raise ValueError("This checkpoint requires ATAC input")
     ct_label = _integer_vector(ct_label, "ct_label", len(x_rna))
     if cond_label is None:
         if getattr(model, "n_conditions", 1) != 1:
@@ -209,7 +212,7 @@ def infer_latent(
     if device is None:
         device = next(model.parameters()).device
 
-    use_atac = getattr(model, "use_atac", True)
+    use_atac = getattr(model, "use_atac", True) and x_atac is not None
 
     N = len(x_rna)
     z_list       = []
@@ -227,9 +230,10 @@ def infer_latent(
             xr_b = torch.tensor(
                 x_rna[start:end],
                 dtype=torch.float32).to(device)
-            xa_b = torch.tensor(
+            xa_b = (torch.tensor(
                 x_atac[start:end],
-                dtype=torch.float32).to(device)
+                dtype=torch.float32).to(device) if use_atac
+                else torch.empty((end - start, 0), dtype=torch.float32, device=device))
             ct_b = torch.tensor(
                 ct_label[start:end],
                 dtype=torch.long).to(device)

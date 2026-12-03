@@ -18,6 +18,17 @@ The output directory must be new. To regenerate only the input fixture:
 python examples/tiny_multiome/generate.py --output results/toy_inputs
 ```
 
+To check RNA-only phase training and inference, use a new output directory:
+
+```bash
+python examples/tiny_multiome/run.py --output results/tiny_rna_only --seed 20261203 --rna-only
+```
+
+This mode does not create `x_atac.npy` or `x_atac_raw.npy`. It retains the same
+collection-time supervision and report-only simulated phase truth. The network
+step still requires the explicitly supplied toy candidate skeleton; RNA-only
+phase inference does not create chromatin evidence or a candidate network.
+
 Our example trains ClockVAE for two epochs on CPU, exports its actual predicted
 phase and concentration, pools raw RNA counts within cell type and condition,
 prepares the observations, checks exact file identities, fits four small GRNs

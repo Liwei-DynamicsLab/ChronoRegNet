@@ -6,7 +6,7 @@ We link cellular circadian phase to continuous regulatory dynamics in single-cel
 
 **ClockVAE** integrates paired RNA and chromatin-derived gene activity for ZT-anchored phase refinement. **CircaGRN** learns continuous periodic TF–target weight functions within a chromatin-supported candidate network.
 
-[Installation](INSTALL.md) · [Quick start](docs/quickstart.md) · [Tutorials](docs/tutorials/README.md) · [Gallery](docs/gallery/README.md) · [Paper reproduction](reproduce/README.md)
+[Installation](INSTALL.md) · [Quick start](docs/quickstart.md) · [Tutorials](docs/tutorials/README.md) · [Paper reproduction](reproduce/README.md)
 
 <br clear="right"/>
 
@@ -41,20 +41,6 @@ Start with our [small-data walkthrough](docs/quickstart.md). The [examples](exam
 | Fit and export a continuous GRN | [Network inference](docs/tutorials/grn_inference.md) |
 | Redraw recorded results | [Visualization](docs/tutorials/visualization.md) |
 | Reproduce the paper's experiments | [Reproduction guide](reproduce/README.md) |
-
-## Gallery
-
-### ClockVAE encoder states
-
-[![Recorded synthetic encoder-state views](docs/images/encoder_states.png)](docs/gallery/README.md#clockvae-encoder-states)
-
-We inspect paired RNA, gene-activity and joint encoder representations together with phase diagnostics. The recorded UMAP views describe high-dimensional representations; the model's circular latent variable has one angular coordinate. The source table and renderer support redrawing this example.
-
-### Regulatory programs and continuous networks in mouse liver
-
-[![Selected mouse liver regulatory programs and continuous networks](docs/images/liver_dynamics.png)](docs/gallery/README.md#mouse-liver-regulatory-dynamics)
-
-We compare TF expression, inferred regulatory activity and signed edge-weight profiles across inferred phase. The current manuscript figure shows Hep.PV programs and Hep.CV network snapshots. Our [liver workflow](reproduce/liver/README.md) records the selected analysis and its required inputs.
 
 ## Repository guide
 

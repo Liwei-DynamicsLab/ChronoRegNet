@@ -23,6 +23,22 @@ Use a new `results/phase_tutorial` directory. Training writes the selected check
 
 The two-epoch schedule above is an interface example. It intentionally does not estimate paper-quality phases.
 
+## Run without ATAC
+
+The registered array workflow can train ClockVAE on RNA alone. Use `--rna-only` explicitly when training; `x_atac.npy` and `x_atac_raw.npy` are then unnecessary. Cell identifiers, RNA features and the existing time metadata remain required by the selected input contract.
+
+From the repository root, use a new output directory:
+
+```sh
+python examples/tiny_multiome/generate.py --output results/rna_phase_tutorial/data --rna-only
+chronoregnet phase train --data_dir results/rna_phase_tutorial/data --run_dir results/rna_phase_tutorial/fit --rna-only --device cpu --epochs 2 --batch-size 8 --hidden-dims 16 8 --kl-warmup-epochs 0 --seed 42
+chronoregnet phase infer --ckpt results/rna_phase_tutorial/fit/checkpoints/best_model.pt --data_dir results/rna_phase_tutorial/data --cell_metadata results/rna_phase_tutorial/data/cell_metadata.csv --out results/rna_phase_tutorial/inference --device cpu
+```
+
+Inference reads the RNA-only mode from this checkpoint. When deliberately applying a paired checkpoint to RNA alone, add `--rna-only` to the inference command; retain the checkpoint's RNA feature selection and preprocessing. The inference manifest records which modality was used. These predictions are not assumed equivalent to paired predictions.
+
+RNA-only phase inference can feed circular pooling. Continuing to a GRN requires a separately supplied, axis-aligned candidate skeleton. The small example's invented skeleton is an engineering fixture, not a reconstruction of missing ATAC data.
+
 ## Interpret the result
 
 ![Recorded encoder-state views](../images/encoder_states.png)

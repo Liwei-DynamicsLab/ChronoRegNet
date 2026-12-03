@@ -384,12 +384,12 @@ def train_epoch(
 
         rm_rna  = recon_metrics(
             out["x_rna_hat"],  x_rna)
-        rm_atac = recon_metrics(
-            out["x_atac_hat"], x_atac)
         terms["rna_rmse"]  = rm_rna["rmse"]
         terms["rna_nll"]   = rm_rna["nll"]
-        terms["atac_rmse"] = rm_atac["rmse"]
-        terms["atac_nll"]  = rm_atac["nll"]
+        if x_atac.shape[1]:
+            rm_atac = recon_metrics(out["x_atac_hat"], x_atac)
+            terms["atac_rmse"] = rm_atac["rmse"]
+            terms["atac_nll"] = rm_atac["nll"]
 
         n = x_rna.shape[0]
         for k, v in terms.items():
@@ -477,12 +477,12 @@ def validate(
 
         rm_rna  = recon_metrics(
             out["x_rna_hat"],  x_rna)
-        rm_atac = recon_metrics(
-            out["x_atac_hat"], x_atac)
         terms["rna_rmse"]  = rm_rna["rmse"]
         terms["rna_nll"]   = rm_rna["nll"]
-        terms["atac_rmse"] = rm_atac["rmse"]
-        terms["atac_nll"]  = rm_atac["nll"]
+        if x_atac.shape[1]:
+            rm_atac = recon_metrics(out["x_atac_hat"], x_atac)
+            terms["atac_rmse"] = rm_atac["rmse"]
+            terms["atac_nll"] = rm_atac["nll"]
 
         n = x_rna.shape[0]
         for k, v in terms.items():
@@ -552,6 +552,10 @@ def _train(args):
 
 
     apply_ablation_env(train_cfg)
+    if getattr(args, "rna_only", False):
+        train_cfg.use_rna = True
+        train_cfg.use_atac = False
+        train_cfg.use_poe = False
 
     phase_supervision = configure_phase_supervision(
         train_cfg,
@@ -694,7 +698,7 @@ def _train(args):
     logger.info(
         "Loading data from %s ...",
         train_cfg.data_dir)
-    dataset = load_synthetic_data_full(train_cfg.data_dir)
+    dataset = load_synthetic_data_full(train_cfg.data_dir, use_atac=train_cfg.use_atac)
     logger.info(
         "Total cells: %d", len(dataset))
 
@@ -780,8 +784,6 @@ def _train(args):
         data = {
             "x_rna"       : dataset.x_rna[
                 idx].numpy(),
-            "x_atac"      : dataset.x_atac[
-                idx].numpy(),
             "theta_true"  : theta,
             "t_true_h"    : np.where(
                 theta >= 0,
@@ -796,6 +798,8 @@ def _train(args):
                 idx].numpy(),
             "condition_id": cond,
         }
+        if dataset.has_atac:
+            data["x_atac"] = dataset.x_atac[idx].numpy()
         for key in ("x_rna_raw", "x_atac_raw"):
             raw = getattr(dataset, key, None)
             if raw is not None:
@@ -1063,9 +1067,9 @@ def _train(args):
                     f"  rna_nll="
                     f"{tm.get('rna_nll',0):.4f}"
                     f"  atac_rmse="
-                    f"{tm.get('atac_rmse',0):.4f}"
+                    f"{tm.get('atac_rmse',float('nan')):.4f}"
                     f"  atac_nll="
-                    f"{tm.get('atac_nll',0):.4f}")
+                    f"{tm.get('atac_nll',float('nan')):.4f}")
                 print(
                     f"  [Recon val]"
                     f" rna_rmse="
@@ -1073,9 +1077,9 @@ def _train(args):
                     f"  rna_nll="
                     f"{vm.get('rna_nll',0):.4f}"
                     f"  atac_rmse="
-                    f"{vm.get('atac_rmse',0):.4f}"
+                    f"{vm.get('atac_rmse',float('nan')):.4f}"
                     f"  atac_nll="
-                    f"{vm.get('atac_nll',0):.4f}")
+                    f"{vm.get('atac_nll',float('nan')):.4f}")
                 print(
                     f"  val_mae="
                     f"{val_mae:.3f}h"
@@ -1400,6 +1404,10 @@ def parse_args(argv=None):
         default=42,
         help="Seed for training, data splitting and modality dropout")
     p.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    p.add_argument(
+        "--rna-only", action="store_true",
+        help="Train from RNA without ATAC or cross-modality losses; sample-ZT supervision is unchanged",
+    )
     p.add_argument("--epochs", type=int, help="Override the maximum training epochs")
     p.add_argument("--batch-size", type=int, help="Override the training batch size")
     p.add_argument("--hidden-dims", type=int, nargs="+", help="Override encoder layer widths")

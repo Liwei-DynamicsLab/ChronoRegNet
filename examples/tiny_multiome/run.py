@@ -17,10 +17,10 @@ import numpy as np
 import pandas as pd
 
 
-def run(output: Path, seed: int = 42) -> None:
+def run(output: Path, seed: int = 42, *, rna_only: bool = False) -> None:
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    generate(output / "data", seed)
+    generate(output / "data", seed, rna_only=rna_only)
     environment = os.environ.copy()
     environment.update(OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                        MPLBACKEND="Agg", PYTHONUTF8="1")
@@ -42,14 +42,15 @@ def run(output: Path, seed: int = 42) -> None:
             raise RuntimeError(f"{name} failed; inspect {output / (name + '.log')}")
         print(f"{name}: completed", flush=True)
 
+    modality = ["--rna-only"] if rna_only else []
     command("train", ["phase", "train", "--data_dir", "data", "--run_dir", "phase",
                       "--device", "cpu", "--epochs", "2", "--batch-size", "8",
-                      "--hidden-dims", "16", "8", "--kl-warmup-epochs", "0", "--seed", seed])
+                      "--hidden-dims", "16", "8", "--kl-warmup-epochs", "0", "--seed", seed, *modality])
     command("training_plot", ["plot", "history", "--input", "phase/training_history.csv",
                               "--output-dir", "phase/visualization", "--seed", seed])
     command("infer", ["phase", "infer", "--ckpt", "phase/checkpoints/best_model.pt",
                       "--data_dir", "data", "--cell_metadata", "data/cell_metadata.csv",
-                      "--out", "inference", "--device", "cpu"])
+                      "--out", "inference", "--device", "cpu", *modality])
     phase = np.mod(np.load(output / "inference/stage1_phases.npy").astype(np.float64), 2 * np.pi)
     truth = np.load(output / "data/theta_true.npy")
     pd.DataFrame({"cell_id": np.load(output / "data/cell_ids.npy"),
@@ -100,6 +101,7 @@ def run(output: Path, seed: int = 42) -> None:
                 "--output_dir", f"exports/{name}", "--sparsity_rates", "0.02", "--curve_sparsity_rate", "0.02"])
     package = Path(chronoregnet.__file__).resolve().parent
     final = {"status": "SMOKE_COMPLETE_PENDING_VISUAL_REVIEW", "seed": seed,
+             "modalities": ["RNA"] if rna_only else ["RNA", "ATAC"],
              "scope": "CPU software execution only; two-epoch fits do not establish scientific accuracy.",
              "phase_source": "ClockVAE fitted posterior, then within-cell-type and condition moment pooling",
              "toy_overrides": {"epochs": 2, "hidden_dims": [16, 8], "kl_warmup_epochs": 0,
@@ -117,5 +119,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="New output directory; existing directories are refused")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--rna-only", action="store_true", help="Train and infer without ATAC input files")
     arguments = parser.parse_args()
-    run(arguments.output, arguments.seed)
+    run(arguments.output, arguments.seed, rna_only=arguments.rna_only)

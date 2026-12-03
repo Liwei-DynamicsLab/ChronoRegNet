@@ -220,9 +220,16 @@ def compute_loss(
 
     if use_weighted_mse:
         l_rna  = weighted_mse_log1p(x_rna_hat,  x_rna_true)
-        l_atac = weighted_mse_log1p(x_atac_hat, x_atac_true)
     else:
         l_rna  = recon_loss(x_rna_hat,  x_rna_true)
+
+    if x_atac_true.shape[1] == 0:
+        if cfg.lambda_atac != 0 or both_modalities:
+            raise ValueError("Missing ATAC requires disabled ATAC and consistency losses")
+        l_atac = theta_hat.new_zeros(())
+    elif use_weighted_mse:
+        l_atac = weighted_mse_log1p(x_atac_hat, x_atac_true)
+    else:
         l_atac = recon_loss(x_atac_hat, x_atac_true)
 
 

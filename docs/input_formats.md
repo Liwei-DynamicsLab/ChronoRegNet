@@ -4,11 +4,12 @@ ChronoRegNet uses named cell, gene and TF axes. Match cells by identifiers befor
 
 ## ClockVAE
 
-The registered array route expects aligned RNA and ATAC-derived gene-activity matrices. The ATAC input at this stage is gene activity, not a raw peak matrix. The preprocessing choice and reconstruction target scale must match the selected configuration.
+The registered array route supports paired RNA and ATAC-derived gene activity, or RNA alone with `--rna-only`. The ATAC input at this stage is gene activity, not a raw peak matrix. The preprocessing choice and reconstruction target scale must match the selected configuration.
 
 | Input | Meaning |
 | --- | --- |
-| `x_rna.npy`, `x_atac.npy` | Finite, nonnegative log1p cell-by-feature arrays for the synthetic route |
+| `x_rna.npy` | Required finite, nonnegative log1p cell-by-feature RNA array for the synthetic route |
+| `x_atac.npy` | Aligned gene-activity array; required for paired mode and omitted for RNA-only mode |
 | `ct_labels.npy` | Integer cell-type labels in the model vocabulary |
 | `sample_ids.npy`, `sample_zt.npy` | A cell-length nonnegative integer index into the sample-level ZT-hours vector |
 | `condition_ids.npy` | Optional integer condition labels; omission assigns one condition |
@@ -21,6 +22,10 @@ The registered array route expects aligned RNA and ATAC-derived gene-activity ma
 The synthetic loader accepts sample ZTs 0, 4, 8, 12, 16 and 20 h. Cell metadata must preserve exactly the matrix row order; inference checks its `cell_id` column against `cell_ids.npy`. The model configuration fixes feature dimensions and label vocabularies. The example generator supplies that contract; an arbitrary real dataset is not interchangeable with it.
 
 Sampling ZT supplies weak supervision in the manuscript protocol; it is distinct from the unknown true cellular phase. Do not relabel sampling ZT as generating ground truth for evaluation. The generic array entry and the frozen liver preparation route have different preparation contracts; follow the selected [liver workflow](../reproduce/liver/README.md) for the manuscript analysis.
+
+For RNA-only training, pass `--rna-only`; do not construct a zero-filled ATAC file. The disabled modality contributes no ATAC reconstruction loss or cross-modal alignment loss. Inference recognizes an RNA-only checkpoint automatically. To use only RNA with a paired checkpoint, explicitly pass `--rna-only` to `phase infer`; this changes the inference modality, not the stored checkpoint. A paired checkpoint still requires gene activity unless that option is selected. The export records the inference modality.
+
+RNA-only support does not change the time-label, feature-selection or preprocessing contracts, and does not enable generic training directly from an arbitrary H5AD file. Downstream GRN fitting still requires a separately prepared candidate skeleton with documented provenance and matching TF/target axes; RNA-only phase estimation does not construct chromatin evidence.
 
 Softplus decoders output nonnegative reconstruction values. Keep encoder normalization separate from reconstruction targets and preserve the fitted training scalers. Centered negative targets are incompatible with that output range.
 

@@ -41,6 +41,10 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--batch_size", type=int, default=512)
     parser.add_argument("--device", default=None)
+    parser.add_argument(
+        "--rna-only", action="store_true",
+        help="Use only RNA, including when applying a paired checkpoint to RNA-only input",
+    )
     return parser.parse_args(argv)
 
 
@@ -84,26 +88,37 @@ def sha256_file(path: Path) -> str:
 def run(args: argparse.Namespace) -> None:
     if args.out.exists():
         raise FileExistsError(f"Refusing to overwrite inference output: {args.out}")
-    required = (
+    required = [
         args.ckpt,
         args.data_dir / "x_rna.npy",
-        args.data_dir / "x_atac.npy",
         args.data_dir / "ct_labels.npy",
         args.cell_metadata,
-    )
+    ]
     missing = [str(path) for path in required if not path.is_file()]
     if missing:
         raise FileNotFoundError("Missing input files:\n" + "\n".join(missing))
     if args.batch_size < 1:
         raise ValueError("batch_size must be at least 1")
 
+    model, _, device = load_model(str(args.ckpt), args.device)
+    rna_only = getattr(args, "rna_only", False) or not model.use_atac
+    if rna_only and not model.use_rna:
+        raise ValueError("RNA-only inference requires a checkpoint with an RNA encoder")
+    atac_path = args.data_dir / "x_atac.npy"
+    if not rna_only:
+        if not atac_path.is_file():
+            raise FileNotFoundError(
+                "This checkpoint expects x_atac.npy; use --rna-only to explicitly infer from RNA")
+        required.append(atac_path)
     x_rna = np.load(args.data_dir / "x_rna.npy", mmap_mode="r")
-    x_atac = np.load(args.data_dir / "x_atac.npy", mmap_mode="r")
+    x_atac = np.load(atac_path, mmap_mode="r") if not rna_only else None
     cell_type = np.load(args.data_dir / "ct_labels.npy", allow_pickle=False)
-    if x_rna.shape[0] != x_atac.shape[0] or x_rna.shape[0] != len(cell_type):
+    if ((x_atac is not None and x_rna.shape[0] != x_atac.shape[0])
+            or x_rna.shape[0] != len(cell_type)):
         raise ValueError(
             "Cell-axis mismatch: "
-            f"RNA={x_rna.shape}, ATAC={x_atac.shape}, labels={cell_type.shape}"
+            f"RNA={x_rna.shape}, ATAC={None if x_atac is None else x_atac.shape}, "
+            f"labels={cell_type.shape}"
         )
 
     condition_path = args.data_dir / "condition_ids.npy"
@@ -132,10 +147,9 @@ def run(args: argparse.Namespace) -> None:
         "Load Stage1 model | cells=%d RNA=%d ATAC=%d device=%s",
         x_rna.shape[0],
         x_rna.shape[1],
-        x_atac.shape[1],
+        x_atac.shape[1] if x_atac is not None else 0,
         args.device or "auto",
     )
-    model, _, device = load_model(str(args.ckpt), args.device)
     result = infer_latent(
         model=model,
         x_rna=x_rna,
@@ -182,6 +196,10 @@ def run(args: argparse.Namespace) -> None:
         "phase_source": "theta_hat; radians",
         "mu_source": "joint posterior mean; unit-circle embedding, not high-dimensional UMAP",
         "cell_axis_verified": True,
+        "input_modalities": ["RNA"] if rna_only else ["RNA", "ATAC"],
+        "checkpoint_modalities": [name for name, enabled in
+                                  (("RNA", model.use_rna), ("ATAC", model.use_atac)) if enabled],
+        "rna_only_override": bool(getattr(args, "rna_only", False)),
         "inputs": {str(p.resolve()): {"bytes": p.stat().st_size, "sha256": sha256_file(p)}
                    for p in inputs},
         "outputs": {p.name: {"bytes": p.stat().st_size, "sha256": sha256_file(p)}
