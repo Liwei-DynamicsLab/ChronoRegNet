@@ -48,13 +48,20 @@ python -m pip check
 python -m chronoregnet --help
 ```
 
-The repository is private during submission preparation; cloning requires access. If you already have a checkout, start with the environment commands from its root. We use Python 3.11 for the tested CPU environment. The [installation guide](INSTALL.md) also covers virtual environments, Windows PowerShell, GPU setup and external motif tools. Use the same Python environment for installation and execution.
+If you already have a checkout, start with the environment commands from its root. We use Python 3.11 for the tested CPU environment. The [installation guide](INSTALL.md) also covers virtual environments, Windows PowerShell, GPU setup and external motif tools. Use the same Python environment for installation and execution.
 
 The Conda recipe is in [packaging/conda](packaging/conda/README.md). It provides a build configuration; a public Conda channel is not currently our installation route. Comparator environments and the R simulation generator are installed separately under [reproduce](reproduce/README.md).
 
 ## Example data
 
-We generate a small synthetic dataset locally, with no private data or downloads. It exercises the installed package from phase training to continuous network export.
+We use example data to demonstrate input preparation, executable commands and interpretable outputs. We provide two routes on the same locally generated 1,000-cell dataset; neither requires private data or downloads.
+
+| Goal | Example | What we check |
+| --- | --- | --- |
+| Check installation and file handoffs | [Short paired or RNA-only pipeline](examples/tiny_multiome/README.md) | Two-epoch training, inference, pooling and small network exports |
+| Learn and evaluate cellular phase | [Full ClockVAE phase example](examples/tiny_multiome/README.md#full-clockvae-phase-example) | Full architecture, up to 150 epochs, validation-loss checkpoint selection and comparison with the sample-ZT baseline |
+
+The short pipeline is a software check. The full phase example assesses learning on simplified artificial data; neither replaces the manuscript benchmarks. We describe the separate [real-liver example and its data requirements](examples/README.md#real-liver-data).
 
 | Property | Small example |
 | --- | --- |
@@ -68,7 +75,7 @@ We generate a small synthetic dataset locally, with no private data or downloads
 
 The generator writes `x_rna.npy`, the paired-mode `x_atac.npy`, raw-count arrays, cell IDs, sample-time arrays, cell-type/condition labels and `cell_metadata.csv`. The CSV contains `cell_id`, `cell_type`, `condition` and `sample_zt_h`. It also creates `rna_counts.h5ad` for the 16-gene pooling example and an explicitly artificial `toy_skeleton.npz` for the GRN step.
 
-The 2,000-feature phase input and the 16-gene network input serve different parts of this short example. The [example description](examples/tiny_multiome/README.md) records its reduced architecture, two-epoch schedule and pooling/transport settings.
+The 2,000-feature phase input and the 16-gene network input serve different parts of the short pipeline. The [example description](examples/tiny_multiome/README.md) records the settings for each route. The full phase example uses the 2,000-feature inputs and does not fit a GRN.
 
 ## Quick start
 
@@ -86,7 +93,7 @@ python examples/tiny_multiome/run.py --output results/tiny_rna_only --seed 20261
 
 Both commands generate the inputs, train ClockVAE, infer cellular phase, pool counts, fit four small CircaGRN models and export continuous edges. The GRN receives the fitted phase estimates; simulated phase truth is used for diagnostic comparison. The RNA-only example uses the supplied artificial skeleton.
 
-We use these short runs to check software execution and file handoffs. Two training epochs are insufficient to assess phase recovery or regulatory accuracy. Follow the [small-data walkthrough](docs/quickstart.md) to inspect the outputs, or the [phase tutorial](docs/tutorials/phase_inference.md) to run training and inference separately.
+We use these short runs to check software execution and file handoffs. Two training epochs are insufficient to assess phase recovery or regulatory accuracy. For a complete phase-training exercise, follow the [full ClockVAE example](examples/tiny_multiome/README.md#full-clockvae-phase-example), which separates preparation, training and evaluation so that the diagnostic figures can be inspected between steps. The [small-data walkthrough](docs/quickstart.md) explains the short pipeline outputs.
 
 ## Core workflow
 
@@ -177,7 +184,7 @@ See the [command reference](docs/cli.md) for the complete interface. When applyi
 | [tests](tests) | Software tests and integration fixtures |
 | [.github](.github) | Contribution templates and automated checks |
 
-We record dataset access separately from the software installation. The phase-benchmark input bundle passed an actual authenticated download and size/SHA-256 checks; other research assets have their own availability records. See [data availability](docs/data_availability.md), [third-party notices](docs/third_party_notices.md) and the [reproduction manifest](reproduce/manifest.json) before selecting a paper workflow. The repository remains private during submission preparation.
+We record dataset access separately from software installation. The generated examples need no external assets; paper workflows require the versioned inputs listed in their manifests. Check current asset availability, size and SHA-256 before selecting a paper workflow. See [data availability](docs/data_availability.md), [third-party notices](docs/third_party_notices.md) and the [reproduction manifest](reproduce/manifest.json).
 
 ## Citation and license
 

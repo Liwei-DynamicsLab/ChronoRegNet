@@ -62,6 +62,20 @@ This short example deliberately changes the architecture, epoch count, pooling s
 
 ## Explore one component
 
+### Complete ClockVAE training
+
+The [full phase example](../examples/tiny_multiome/README.md#full-clockvae-phase-example)
+uses 1,000 generated cells with the full `[512, 256, 128]` architecture, up to
+150 epochs and a 30-epoch KL warm-up. It preserves generating phase for external
+evaluation and masks it during training. Sample ZT remains the weak supervision.
+Follow its preparation, visual inspection, training and evaluation commands to
+compare validation predictions with the sample-ZT baseline. This route does not
+fit a GRN.
+
+For biological inputs, see the [real-liver example scope and prerequisites](../examples/README.md#real-liver-data).
+
+### Circular pooling
+
 To inspect the circular-pooling operation without model fitting:
 
 ```sh
