@@ -28,12 +28,13 @@ def generate(output: Path, seed: int = 42, *, rna_only: bool = False) -> Path:
     output.mkdir(parents=True, exist_ok=False)
     rng = np.random.default_rng(seed)
     config = ModelConfig(species="mouse")
-    cell_type = np.repeat(np.arange(4), 24)
-    sample = np.tile(np.repeat(np.arange(6), 4), 4)
+    n_cells = 1000
+    cell_type = np.repeat(np.arange(4), n_cells // 4)
+    sample = np.tile(np.arange(n_cells // 4) % 6, 4)
     sample_zt = np.arange(0, 24, 4, dtype=np.float32)
-    theta = np.mod(sample_zt[sample] * (2 * np.pi / 24) + rng.normal(0, 0.12, 96), 2 * np.pi)
+    theta = np.mod(sample_zt[sample] * (2 * np.pi / 24) + rng.normal(0, 0.12, n_cells), 2 * np.pi)
     genes = np.array([*ANCHOR_GENES_MOUSE, *[f"ToyGene{i:04d}" for i in range(config.n_hvg)]])
-    cell_ids = np.array([f"toy_cell_{i:03d}" for i in range(96)])
+    cell_ids = np.array([f"toy_cell_{i:04d}" for i in range(n_cells)])
     offset = rng.uniform(0, 2 * np.pi, len(genes))
     rates = np.exp(1.2 + 0.6 * np.cos(theta[:, None] - offset) + cell_type[:, None] * 0.05)
     rna = rng.poisson(rates).astype(np.float32)
@@ -41,9 +42,9 @@ def generate(output: Path, seed: int = 42, *, rna_only: bool = False) -> Path:
         "x_rna": np.log1p(rna), "x_rna_raw": rna,
         "theta_true": theta.astype(np.float32), "ct_labels": cell_type,
         "sample_ids": sample, "sample_zt": sample_zt,
-        "condition_ids": np.zeros(96, dtype=np.int64), "cell_ids": cell_ids,
+        "condition_ids": np.zeros(n_cells, dtype=np.int64), "cell_ids": cell_ids,
         "cell_type": np.array([f"CT{i + 1}" for i in cell_type]),
-        "condition": np.repeat("toy", 96),
+        "condition": np.repeat("toy", n_cells),
     }
     if not rna_only:
         atac = rng.poisson(0.7 * rates + 0.5).astype(np.float32)
@@ -73,7 +74,7 @@ def generate(output: Path, seed: int = 42, *, rna_only: bool = False) -> Path:
                         f"{name}_indptr": matrix.indptr, f"{name}_shape": np.array(matrix.shape)})
     np.savez_compressed(output / "toy_skeleton.npz", **archive)
     manifest = {
-        "seed": seed, "cells": 96, "phase_features": len(genes), "grn_genes": 16,
+        "seed": seed, "cells": n_cells, "phase_features": len(genes), "grn_genes": 16,
         "modalities": ["RNA"] if rna_only else ["RNA", "ATAC"],
         "source": "Entirely invented software fixture; no biological samples or benchmark results.",
         "prior": "Deterministic toy candidate weights; no motif scan or prior biological knowledge.",

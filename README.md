@@ -58,10 +58,10 @@ We generate a small synthetic dataset locally, with no private data or downloads
 
 | Property | Small example |
 | --- | --- |
-| Cells | 96 |
+| Cells | 1,000; 250 per cell type |
 | Cell types | 4: CT1–CT4 |
 | Sampling times | ZT0, ZT4, ZT8, ZT12, ZT16 and ZT20 |
-| Cells per cell-type/time combination | 4, in one synthetic condition |
+| Cells per cell-type/time combination | 41 or 42, in one synthetic condition |
 | ClockVAE input features | 2,000 in RNA and, for paired mode, gene activity |
 | Network example | 16 genes and 4 candidate TFs |
 | Phase reference | Simulated cellular phase, retained for diagnostic reporting |
@@ -159,7 +159,7 @@ See the [command reference](docs/cli.md) for the complete interface. When applyi
 ## Practical notes and support
 
 - **Compute:** the small example runs on CPU. Larger fits can use a compatible PyTorch CUDA installation. Motif-based candidate construction additionally needs the Linux toolchain and reference resources described in [INSTALL.md](INSTALL.md#motif-based-candidate-construction).
-- **Runtime:** our recorded paired-example step took 34 s on `windows-latest` and 22 s on `ubuntu-latest` in [this CPU CI run](https://github.com/Liwei-DynamicsLab/ChronoRegNet/actions/runs/47074657246). These times exclude installation and unit tests and apply only to the reduced example; runtime varies with hardware and environment.
+- **Runtime:** the current example uses 1,000 cells and reduced two-epoch fits. Earlier timings from the 96-cell example do not describe this workload. Runtime varies with hardware and environment; retain the per-command logs when checking your installation.
 - **Input checks:** resolve missing files and cell/feature-axis mismatches before fitting. Use the selected preprocessing and label vocabularies in [input formats](docs/input_formats.md), and run `grn check` before network training.
 - **Output directories:** use a new directory for each run. The example refuses existing output directories; retain its logs and manifests when diagnosing an error.
 - **Questions and bugs:** open a [GitHub issue](https://github.com/Liwei-DynamicsLab/ChronoRegNet/issues) with the command, package/dependency versions, error message and a small reproducible input. Our [issue template](.github/ISSUE_TEMPLATE/bug_report.md) lists the useful details.

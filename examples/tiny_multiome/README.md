@@ -1,8 +1,8 @@
 # Small paired-input software check
 
 We use this entirely invented dataset to exercise our installed Python package.
-It contains 96 cells (four cell types, six collection times and four cells per
-combination), 2,000 paired input features and a 16-gene network example. It uses
+It contains 1,000 cells (250 per cell type, six collection times and 41 or 42 cells
+per cell-type/time combination), 2,000 paired input features and a 16-gene network example. It uses
 no private data and downloads no data.
 
 After following [the installation instructions](../../INSTALL.md), run from the

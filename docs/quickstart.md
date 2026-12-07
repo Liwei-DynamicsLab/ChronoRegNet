@@ -21,7 +21,7 @@ From the repository root:
 python examples/tiny_multiome/run.py --output results/tiny_multiome
 ```
 
-The output directory must be new. The script creates 96 invented cells across four cell types and six collection times, 2,000 paired RNA/gene-activity input features, and a 16-gene network example. It then:
+The output directory must be new. The script creates 1,000 invented cells across four cell types and six collection times, 2,000 paired RNA/gene-activity input features, and a 16-gene network example. Each cell type has 250 cells, with 41 or 42 cells per collection time. It then:
 
 1. Trains a small ClockVAE on CPU for two epochs.
 2. Exports the fitted phase and concentration, with matching cell identifiers.

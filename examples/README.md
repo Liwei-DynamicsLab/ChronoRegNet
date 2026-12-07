@@ -3,7 +3,7 @@
 We provide two examples that need no private data:
 
 - [Tiny paired-input pipeline](tiny_multiome/README.md): actual CPU training,
-  phase inference, pooling, GRN fitting and edge exports on 96 invented cells.
+  phase inference, pooling, GRN fitting and edge exports on 1,000 invented cells.
 - `circular_pooling.py`: an eight-cell demonstration of circular neighbors.
 
 ## Circular pooling
