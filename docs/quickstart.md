@@ -18,7 +18,7 @@ These checks confirm dependencies and command availability; they do not train a 
 From the repository root:
 
 ```sh
-python examples/tiny_multiome/run.py --output results/tiny_multiome
+python examples/tiny_multiome/run.py --output results/example_run --seed 42
 ```
 
 The output directory must be new. The script creates 1,000 invented cells across four cell types and six collection times, 2,000 paired RNA/gene-activity input features, and a 16-gene network example. Each cell type has 250 cells, with 41 or 42 cells per collection time. It then:
@@ -35,7 +35,7 @@ The network receives the model's inferred phase. Generating phase is used for th
 To test the same small pipeline without ATAC files, use a different output directory:
 
 ```sh
-python examples/tiny_multiome/run.py --output results/tiny_rna_only --rna-only
+python examples/tiny_multiome/run.py --output results/example_rna_only --seed 42 --rna-only
 ```
 
 This variant generates RNA only and keeps the same time-metadata contract. Its GRN stage uses the separately generated toy skeleton; it does not build candidate chromatin support from RNA.
@@ -43,7 +43,7 @@ This variant generates RNA only and keeps the same time-metadata contract. Its G
 ## Inspect the outputs
 
 ```text
-results/tiny_multiome/
+results/example_run/
 ├── data/                    # Generated paired inputs and their identities
 ├── phase/                   # ClockVAE checkpoints, history and diagnostics
 ├── inference/               # Cell-aligned phases and concentration
@@ -60,28 +60,8 @@ Check the command exit codes and output manifest, then open the PNG diagnostics.
 
 This short example deliberately changes the architecture, epoch count, pooling size and transport settings. The candidate skeleton is an invented matrix. It does not test motif scanning, bootstrap uncertainty, paper-scale speed or the manuscript's accuracy. Read [the fixture description](../examples/tiny_multiome/README.md) for the exact reduced settings.
 
-## Explore one component
+## Continue with your own data
 
-### Complete ClockVAE training
-
-The [full phase example](../examples/tiny_multiome/README.md#full-clockvae-phase-example)
-uses 1,000 generated cells with the full `[512, 256, 128]` architecture, up to
-150 epochs and a 30-epoch KL warm-up. It preserves generating phase for external
-evaluation and masks it during training. Sample ZT remains the weak supervision.
-Follow its preparation, visual inspection, training and evaluation commands to
-compare validation predictions with the sample-ZT baseline. This route does not
-fit a GRN.
-
-For biological inputs, see the [real-liver example scope and prerequisites](../examples/README.md#real-liver-data).
-
-### Circular pooling
-
-To inspect the circular-pooling operation without model fitting:
-
-```sh
-python examples/circular_pooling.py
-```
-
-The eight supplied phases illustrate why 23.5 h and 0.5 h are neighbors. This separate example explains pooling; it does not estimate phase.
-
-Continue with [input preparation](input_formats.md), the [tutorials](tutorials/README.md), or the [paper reproduction workflows](../reproduce/README.md). Use the selected paper configurations and registered datasets for a scientific rerun.
+See [input preparation](input_formats.md), the [tutorials](tutorials/README.md),
+or the [paper reproduction workflows](../reproduce/README.md). Use the selected
+configurations and registered datasets for scientific analysis.

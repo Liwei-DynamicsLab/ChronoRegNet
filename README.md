@@ -54,14 +54,7 @@ The Conda recipe is in [packaging/conda](packaging/conda/README.md). It provides
 
 ## Example data
 
-We use example data to demonstrate input preparation, executable commands and interpretable outputs. We provide two routes on the same locally generated 1,000-cell dataset; neither requires private data or downloads.
-
-| Goal | Example | What we check |
-| --- | --- | --- |
-| Check installation and file handoffs | [Short paired or RNA-only pipeline](examples/tiny_multiome/README.md) | Two-epoch training, inference, pooling and small network exports |
-| Learn and evaluate cellular phase | [Full ClockVAE phase example](examples/tiny_multiome/README.md#full-clockvae-phase-example) | Full architecture, up to 150 epochs, validation-loss checkpoint selection and comparison with the sample-ZT baseline |
-
-The short pipeline is a software check. The full phase example assesses learning on simplified artificial data; neither replaces the manuscript benchmarks. We describe the separate [real-liver example and its data requirements](examples/README.md#real-liver-data).
+We provide one 1,000-cell synthetic dataset with an input generator and a model-running example. It requires no external datasets or pretrained weights. See the [example guide](examples/tiny_multiome/README.md) for the input files and commands.
 
 | Property | Small example |
 | --- | --- |
@@ -75,25 +68,29 @@ The short pipeline is a software check. The full phase example assesses learning
 
 The generator writes `x_rna.npy`, the paired-mode `x_atac.npy`, raw-count arrays, cell IDs, sample-time arrays, cell-type/condition labels and `cell_metadata.csv`. The CSV contains `cell_id`, `cell_type`, `condition` and `sample_zt_h`. It also creates `rna_counts.h5ad` for the 16-gene pooling example and an explicitly artificial `toy_skeleton.npz` for the GRN step.
 
-The 2,000-feature phase input and the 16-gene network input serve different parts of the short pipeline. The [example description](examples/tiny_multiome/README.md) records the settings for each route. The full phase example uses the 2,000-feature inputs and does not fit a GRN.
+The 2,000-feature phase input and the 16-gene network input serve different parts of this example. To generate the inputs without running a model:
+
+```sh
+python examples/tiny_multiome/generate.py --output results/example_inputs --seed 42
+```
 
 ## Quick start
 
 From the repository root in the installed environment, choose a new output directory:
 
 ```sh
-python examples/tiny_multiome/run.py --output results/tiny_multiome --seed 20261203
+python examples/tiny_multiome/run.py --output results/example_run --seed 42
 ```
 
 To run the same small workflow without ATAC files, use a different directory:
 
 ```sh
-python examples/tiny_multiome/run.py --output results/tiny_rna_only --seed 20261203 --rna-only
+python examples/tiny_multiome/run.py --output results/example_rna_only --seed 42 --rna-only
 ```
 
 Both commands generate the inputs, train ClockVAE, infer cellular phase, pool counts, fit four small CircaGRN models and export continuous edges. The GRN receives the fitted phase estimates; simulated phase truth is used for diagnostic comparison. The RNA-only example uses the supplied artificial skeleton.
 
-We use these short runs to check software execution and file handoffs. Two training epochs are insufficient to assess phase recovery or regulatory accuracy. For a complete phase-training exercise, follow the [full ClockVAE example](examples/tiny_multiome/README.md#full-clockvae-phase-example), which separates preparation, training and evaluation so that the diagnostic figures can be inspected between steps. The [small-data walkthrough](docs/quickstart.md) explains the short pipeline outputs.
+The example uses reduced model sizes and a two-epoch schedule to keep execution short. Follow the [walkthrough](docs/quickstart.md) for the commands and output-file descriptions, and use the selected task configurations for scientific analysis.
 
 ## Core workflow
 
