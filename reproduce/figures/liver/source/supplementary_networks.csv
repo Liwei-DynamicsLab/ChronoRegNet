@@ -1,0 +1,241 @@
+cell_type,tf,target,phase_hour,signed_weight,representative
+Endothelial,Sp4,Samd14,0.0,-8.48772794761569,True
+Endothelial,Sp4,Colca2,0.0,-6.054064188810331,True
+Endothelial,Ctcf,Syndig1,0.0,6.4828930337893045,True
+Endothelial,Klf16,Cbln3,0.0,6.874190657656683,True
+Endothelial,Klf16,Nox3,0.0,6.617383785264469,True
+Endothelial,Ctcf,Plch1,0.0,6.31284744640387,True
+Endothelial,Klf1,Kcnq4,0.0,-1.2379911951187945,True
+Endothelial,Klf1,Gm13262,0.0,-2.5321480434609973,True
+Endothelial,Sp4,Cbln3,0.0,-3.015774786717081,False
+Endothelial,Sp4,Nox3,0.0,-2.2910157507164244,False
+Endothelial,Ctcf,Cbln3,0.0,0.5715257678071037,False
+Endothelial,Ctcf,Samd14,0.0,-1.4607070333358363,False
+Endothelial,Klf1,Colca2,0.0,1.7569906248182312,False
+Endothelial,Klf1,Nox3,0.0,0.4997401006170703,False
+Endothelial,Sp4,Gm13262,0.0,-0.8117421663720863,False
+Endothelial,Sp4,Samd14,4.0,-12.065946711774075,True
+Endothelial,Sp4,Colca2,4.0,-10.979127656508409,True
+Endothelial,Ctcf,Syndig1,4.0,8.041474075755687,True
+Endothelial,Klf16,Cbln3,4.0,4.696121842622388,True
+Endothelial,Klf16,Nox3,4.0,3.750713864696473,True
+Endothelial,Ctcf,Plch1,4.0,5.293689826419043,True
+Endothelial,Klf1,Kcnq4,4.0,2.0082661547954506,True
+Endothelial,Klf1,Gm13262,4.0,-0.2558381485607799,True
+Endothelial,Sp4,Cbln3,4.0,-3.527330290344601,False
+Endothelial,Sp4,Nox3,4.0,-3.1361259425613026,False
+Endothelial,Ctcf,Cbln3,4.0,-1.9027264745797832,False
+Endothelial,Ctcf,Samd14,4.0,-1.2687239901316891,False
+Endothelial,Klf1,Colca2,4.0,1.2365436536403398,False
+Endothelial,Klf1,Nox3,4.0,-1.1110544276688676,False
+Endothelial,Sp4,Gm13262,4.0,-1.3524173437905018,False
+Endothelial,Sp4,Samd14,12.0,0.24028334791240366,True
+Endothelial,Sp4,Colca2,12.0,-1.2746570669569217,True
+Endothelial,Ctcf,Syndig1,12.0,-0.5419949808148958,True
+Endothelial,Klf16,Cbln3,12.0,-1.5216182152423436,True
+Endothelial,Klf16,Nox3,12.0,-1.062582245861851,True
+Endothelial,Ctcf,Plch1,12.0,-1.7541312303931138,True
+Endothelial,Klf1,Kcnq4,12.0,-1.188665067487571,True
+Endothelial,Klf1,Gm13262,12.0,-1.5803991303678466,True
+Endothelial,Sp4,Cbln3,12.0,1.1038063086701688,False
+Endothelial,Sp4,Nox3,12.0,-0.7986233289464187,False
+Endothelial,Ctcf,Cbln3,12.0,-0.7008700974728151,False
+Endothelial,Ctcf,Samd14,12.0,1.828543968419815,False
+Endothelial,Klf1,Colca2,12.0,-1.5864506450285651,False
+Endothelial,Klf1,Nox3,12.0,-0.35005263359002936,False
+Endothelial,Sp4,Gm13262,12.0,1.1361635128246574,False
+Endothelial,Sp4,Samd14,16.0,3.818502112070788,True
+Endothelial,Sp4,Colca2,16.0,3.650406400741157,True
+Endothelial,Ctcf,Syndig1,16.0,-2.1005760227812798,True
+Endothelial,Klf16,Cbln3,16.0,0.6564505997919505,True
+Endothelial,Klf16,Nox3,16.0,1.8040876747061432,True
+Endothelial,Ctcf,Plch1,16.0,-0.7349736104082889,True
+Endothelial,Klf1,Kcnq4,16.0,-4.4349224174018165,True
+Endothelial,Klf1,Gm13262,16.0,-3.856709025268063,True
+Endothelial,Sp4,Cbln3,16.0,1.6153618122976896,False
+Endothelial,Sp4,Nox3,16.0,0.0464868628984596,False
+Endothelial,Ctcf,Cbln3,16.0,1.7733821449140714,False
+Endothelial,Ctcf,Samd14,16.0,1.6365609252156683,False
+Endothelial,Klf1,Colca2,16.0,-1.066003673850674,False
+Endothelial,Klf1,Nox3,16.0,1.2607418946959086,False
+Endothelial,Sp4,Gm13262,16.0,1.6768386902430734,False
+Fibroblasts,Wt1,Lbx2,0.0,1.1068378394699745,True
+Fibroblasts,Wt1,Rimklb,0.0,-0.7099882782604302,True
+Fibroblasts,Klf10,Rimklb,0.0,0.5304045691227387,True
+Fibroblasts,Klf10,Sox15,0.0,1.1309153230346274,True
+Fibroblasts,Klf11,Eno1b,0.0,-2.8721068567797863,True
+Fibroblasts,Klf11,Rin1,0.0,-2.717963402753581,True
+Fibroblasts,Wt1,Sox15,0.0,-1.54622347947042,False
+Fibroblasts,Klf1,Obp2a,0.0,0.0799949887098046,True
+Fibroblasts,Klf1,Tcp11,0.0,-0.025894151284368803,True
+Fibroblasts,Wt1,Obp2a,0.0,-0.9497448366560882,False
+Fibroblasts,Klf10,Lbx2,0.0,-0.39229066967342596,False
+Fibroblasts,Klf11,Obp2a,0.0,-0.25280380900198723,False
+Fibroblasts,Wt1,Lbx2,4.0,3.70955495116511,True
+Fibroblasts,Wt1,Rimklb,4.0,-3.3097397370421273,True
+Fibroblasts,Klf10,Rimklb,4.0,-1.5819413880494744,True
+Fibroblasts,Klf10,Sox15,4.0,-0.46029615259911094,True
+Fibroblasts,Klf11,Eno1b,4.0,-2.179333397511573,True
+Fibroblasts,Klf11,Rin1,4.0,-1.3783424180414787,True
+Fibroblasts,Wt1,Sox15,4.0,-2.3607841076433265,False
+Fibroblasts,Klf1,Obp2a,4.0,-1.1499640590670095,True
+Fibroblasts,Klf1,Tcp11,4.0,-1.2506975430575968,True
+Fibroblasts,Wt1,Obp2a,4.0,-0.9118504911213936,False
+Fibroblasts,Klf10,Lbx2,4.0,0.6309852462831304,False
+Fibroblasts,Klf11,Obp2a,4.0,-0.1837872975966433,False
+Fibroblasts,Wt1,Lbx2,12.0,1.7186090198126567,True
+Fibroblasts,Wt1,Rimklb,12.0,-2.144765195449183,True
+Fibroblasts,Klf10,Rimklb,12.0,-2.4925923431274293,True
+Fibroblasts,Klf10,Sox15,12.0,-2.928011559354923,True
+Fibroblasts,Klf11,Eno1b,12.0,1.1246300841003354,True
+Fibroblasts,Klf11,Rin1,12.0,1.7289256688250891,True
+Fibroblasts,Wt1,Sox15,12.0,0.0372289119871752,False
+Fibroblasts,Klf1,Obp2a,12.0,-1.357713291019528,True
+Fibroblasts,Klf1,Tcp11,12.0,0.10698257163732482,True
+Fibroblasts,Wt1,Obp2a,12.0,1.231726836229806,False
+Fibroblasts,Klf10,Lbx2,12.0,0.7297712958341869,False
+Fibroblasts,Klf11,Obp2a,12.0,0.8629533207042022,False
+Fibroblasts,Wt1,Lbx2,16.0,-0.8841080918824786,True
+Fibroblasts,Wt1,Rimklb,16.0,0.45498626333251346,True
+Fibroblasts,Klf10,Rimklb,16.0,-0.38024638595521676,True
+Fibroblasts,Klf10,Sox15,16.0,-1.3368000837211858,True
+Fibroblasts,Klf11,Eno1b,16.0,0.43185662483212306,True
+Fibroblasts,Klf11,Rin1,16.0,0.3893046841129879,True
+Fibroblasts,Wt1,Sox15,16.0,0.8517895401600819,False
+Fibroblasts,Klf1,Obp2a,16.0,-0.12775424324271412,True
+Fibroblasts,Klf1,Tcp11,16.0,1.3317859634105529,True
+Fibroblasts,Wt1,Obp2a,16.0,1.1938324906951117,False
+Fibroblasts,Klf10,Lbx2,16.0,-0.2935046201223693,False
+Fibroblasts,Klf11,Obp2a,16.0,0.7939368092988585,False
+Hep.CV,Klf10,Muc19,0.0,-19.09707037983853,True
+Hep.CV,Klf10,Psme2b,0.0,-12.27672262626145,True
+Hep.CV,Sp2,Ccr6,0.0,-14.8661704516379,True
+Hep.CV,Patz1,Cpz,0.0,18.91761509048692,True
+Hep.CV,Patz1,Ankrd13d,0.0,-6.784264967438787,True
+Hep.CV,Sp2,Ldlrad2,0.0,6.916327724613406,True
+Hep.CV,Nr2f6,Arhgap15os,0.0,13.588616338832495,True
+Hep.CV,Nr2f6,Ehf,0.0,-14.18618625077354,True
+Hep.CV,Sp2,Psme2b,0.0,-4.424272510012157,False
+Hep.CV,Patz1,Psme2b,0.0,-8.913061748053273,False
+Hep.CV,Patz1,Muc19,0.0,-1.4605681777004964,False
+Hep.CV,Nr2f6,Cpz,0.0,-7.47861250408911,False
+Hep.CV,Klf10,Ccr6,0.0,-0.5789948625210368,False
+Hep.CV,Patz1,Ldlrad2,0.0,5.041444713438503,False
+Hep.CV,Klf10,Ankrd13d,0.0,1.1557546420885219,False
+Hep.CV,Sp2,Muc19,0.0,1.4566718438822654,False
+Hep.CV,Klf10,Cpz,0.0,-1.1477981839724662,False
+Hep.CV,Klf10,Muc19,4.0,-5.181176218274001,True
+Hep.CV,Klf10,Psme2b,4.0,-11.283676330707038,True
+Hep.CV,Sp2,Ccr6,4.0,0.19341057919173466,True
+Hep.CV,Patz1,Cpz,4.0,15.107171090150084,True
+Hep.CV,Patz1,Ankrd13d,4.0,-9.630746100604403,True
+Hep.CV,Sp2,Ldlrad2,4.0,16.788423580785217,True
+Hep.CV,Nr2f6,Arhgap15os,4.0,4.907945079221912,True
+Hep.CV,Nr2f6,Ehf,4.0,-13.391666526304169,True
+Hep.CV,Sp2,Psme2b,4.0,-0.6752688485787209,False
+Hep.CV,Patz1,Psme2b,4.0,-7.61573258581034,False
+Hep.CV,Patz1,Muc19,4.0,0.3562160000132094,False
+Hep.CV,Nr2f6,Cpz,4.0,-3.718609049544961,False
+Hep.CV,Klf10,Ccr6,4.0,-5.422269790562617,False
+Hep.CV,Patz1,Ldlrad2,4.0,1.1283366562255026,False
+Hep.CV,Klf10,Ankrd13d,4.0,3.49839238642066,False
+Hep.CV,Sp2,Muc19,4.0,-0.4114173806795569,False
+Hep.CV,Klf10,Cpz,4.0,-3.8180915143628327,False
+Hep.CV,Klf10,Muc19,12.0,5.931932915577068,True
+Hep.CV,Klf10,Psme2b,12.0,18.170233824742517,True
+Hep.CV,Sp2,Ccr6,12.0,8.440843449679157,True
+Hep.CV,Patz1,Cpz,12.0,-2.4640786376881127,True
+Hep.CV,Patz1,Ankrd13d,12.0,13.908673072364406,True
+Hep.CV,Sp2,Ldlrad2,12.0,1.0988508965335224,True
+Hep.CV,Nr2f6,Arhgap15os,12.0,-2.603232336480264,True
+Hep.CV,Nr2f6,Ehf,12.0,3.4159572388319908,True
+Hep.CV,Sp2,Psme2b,12.0,13.183790747183858,False
+Hep.CV,Patz1,Psme2b,12.0,7.99411975387201,False
+Hep.CV,Patz1,Muc19,12.0,8.297896862758122,False
+Hep.CV,Nr2f6,Cpz,12.0,0.12321307560757848,False
+Hep.CV,Klf10,Ccr6,12.0,1.3678782591796617,False
+Hep.CV,Patz1,Ldlrad2,12.0,-5.884342217757732,False
+Hep.CV,Klf10,Ankrd13d,12.0,-3.953567019287822,False
+Hep.CV,Sp2,Muc19,12.0,2.7319996462805958,False
+Hep.CV,Klf10,Cpz,12.0,-2.7517061085361942,False
+Hep.CV,Klf10,Muc19,16.0,-7.983961245987458,True
+Hep.CV,Klf10,Psme2b,16.0,17.17718752918811,True
+Hep.CV,Sp2,Ccr6,16.0,-6.618737581150475,True
+Hep.CV,Patz1,Cpz,16.0,1.3463653626487213,True
+Hep.CV,Patz1,Ankrd13d,16.0,16.75515420553003,True
+Hep.CV,Sp2,Ldlrad2,16.0,-8.773244959638292,True
+Hep.CV,Nr2f6,Arhgap15os,16.0,6.077438923130316,True
+Hep.CV,Nr2f6,Ehf,16.0,2.621437514362624,True
+Hep.CV,Sp2,Psme2b,16.0,9.434787085750424,False
+Hep.CV,Patz1,Psme2b,16.0,6.696790591629078,False
+Hep.CV,Patz1,Muc19,16.0,6.481112685044418,False
+Hep.CV,Nr2f6,Cpz,16.0,-3.6367903789365688,False
+Hep.CV,Klf10,Ccr6,16.0,6.211153187221243,False
+Hep.CV,Patz1,Ldlrad2,16.0,-1.9712341605447334,False
+Hep.CV,Klf10,Ankrd13d,16.0,-6.296204763619961,False
+Hep.CV,Sp2,Muc19,16.0,4.600088870842418,False
+Hep.CV,Klf10,Cpz,16.0,-0.08141277814582804,False
+Kupffer cells,Prdm9,Ptprz1,0.0,2.544951619923224,True
+Kupffer cells,Klf6,Calcr,0.0,1.496786800934216,True
+Kupffer cells,Prdm9,9930014A18Rik,0.0,2.3323052619049465,True
+Kupffer cells,Klf6,Tex22,0.0,0.9941644984190267,True
+Kupffer cells,Klf7,Trpm1,0.0,-2.4957147201155534,True
+Kupffer cells,Klf7,Olah,0.0,-2.7424562510901422,True
+Kupffer cells,Klf7,Tex22,0.0,-0.9467066021163085,False
+Kupffer cells,Klf16,Calcr,0.0,-1.3912383727147575,True
+Kupffer cells,Klf16,Ryr2,0.0,-1.1773989674130914,True
+Kupffer cells,Prdm9,Ryr2,0.0,1.4114262967310984,False
+Kupffer cells,Prdm9,Trpm1,0.0,-0.5259704241808492,False
+Kupffer cells,Klf7,Calcr,0.0,-0.8594425379742348,False
+Kupffer cells,Klf16,Olah,0.0,1.1772913212659664,False
+Kupffer cells,Klf16,Tex22,0.0,-0.28157663397928995,False
+Kupffer cells,Klf7,9930014A18Rik,0.0,-1.1521924695968442,False
+Kupffer cells,Klf16,Ptprz1,0.0,0.7698364625243771,False
+Kupffer cells,Prdm9,Ptprz1,4.0,3.253601880336866,True
+Kupffer cells,Klf6,Calcr,4.0,-0.1242467968246243,True
+Kupffer cells,Prdm9,9930014A18Rik,4.0,2.894188001235614,True
+Kupffer cells,Klf6,Tex22,4.0,-0.5592073206395806,True
+Kupffer cells,Klf7,Trpm1,4.0,-2.7391696710957825,True
+Kupffer cells,Klf7,Olah,4.0,-2.452260469754816,True
+Kupffer cells,Klf7,Tex22,4.0,0.5074710405066107,False
+Kupffer cells,Klf16,Calcr,4.0,-0.2306873018365908,True
+Kupffer cells,Klf16,Ryr2,4.0,0.033929091143729884,True
+Kupffer cells,Prdm9,Ryr2,4.0,0.6753556189194488,False
+Kupffer cells,Prdm9,Trpm1,4.0,-1.5990127423792146,False
+Kupffer cells,Klf7,Calcr,4.0,-0.16023483320274634,False
+Kupffer cells,Klf16,Olah,4.0,0.8611454806861529,False
+Kupffer cells,Klf16,Tex22,4.0,-0.059129145489345586,False
+Kupffer cells,Klf7,9930014A18Rik,4.0,-0.7713854312326045,False
+Kupffer cells,Klf16,Ptprz1,4.0,0.6353391041925431,False
+Kupffer cells,Prdm9,Ptprz1,12.0,-0.5976945223042884,True
+Kupffer cells,Klf6,Calcr,12.0,-3.14892042025829,True
+Kupffer cells,Prdm9,9930014A18Rik,12.0,-0.19812148863682794,True
+Kupffer cells,Klf6,Tex22,12.0,-2.8097873218457816,True
+Kupffer cells,Klf7,Trpm1,12.0,0.4733933492119103,True
+Kupffer cells,Klf7,Olah,12.0,0.4472928814774217,True
+Kupffer cells,Klf7,Tex22,12.0,2.578116094736311,False
+Kupffer cells,Klf16,Calcr,12.0,2.4635276606061787,True
+Kupffer cells,Klf16,Ryr2,12.0,2.426491665658112,True
+Kupffer cells,Prdm9,Ryr2,12.0,-1.477475611291578,False
+Kupffer cells,Prdm9,Trpm1,12.0,-0.16709901423670848,False
+Kupffer cells,Klf7,Calcr,12.0,1.7007077809376916,False
+Kupffer cells,Klf16,Olah,12.0,-0.4549690277113119,False
+Kupffer cells,Klf16,Tex22,12.0,1.1431453779436367,False
+Kupffer cells,Klf7,9930014A18Rik,12.0,0.4646889609279006,False
+Kupffer cells,Klf16,Ptprz1,12.0,-0.7570105607719454,False
+Kupffer cells,Prdm9,Ptprz1,16.0,-1.3063447827179309,True
+Kupffer cells,Klf6,Calcr,16.0,-1.5278868224994504,True
+Kupffer cells,Prdm9,9930014A18Rik,16.0,-0.7600042279674953,True
+Kupffer cells,Klf6,Tex22,16.0,-1.256415502787175,True
+Kupffer cells,Klf7,Trpm1,16.0,0.7168483001921397,True
+Kupffer cells,Klf7,Olah,16.0,0.15709710014209555,True
+Kupffer cells,Klf7,Tex22,16.0,1.1239384521133924,False
+Kupffer cells,Klf16,Calcr,16.0,1.3029765897280126,True
+Kupffer cells,Klf16,Ryr2,16.0,1.2151636071012915,True
+Kupffer cells,Prdm9,Ryr2,16.0,-0.7414049334799291,False
+Kupffer cells,Prdm9,Trpm1,16.0,0.9059433039616572,False
+Kupffer cells,Klf7,Calcr,16.0,1.0015000761662038,False
+Kupffer cells,Klf16,Olah,16.0,-0.13882318713149874,False
+Kupffer cells,Klf16,Tex22,16.0,0.9206978894536927,False
+Kupffer cells,Klf7,9930014A18Rik,16.0,0.08388192256366102,False
+Kupffer cells,Klf16,Ptprz1,16.0,-0.6225132024401114,False

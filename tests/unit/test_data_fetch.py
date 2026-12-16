@@ -30,6 +30,20 @@ class DataAssetTests(unittest.TestCase):
                 stream.writestr(name, b"data")
         return path
 
+    def test_distribution_index_is_local_only(self):
+        records = json.loads(PATH.with_name("assets.json").read_text(encoding="utf-8"))["assets"]
+        with patch.object(fetch.urllib.request, "build_opener") as network:
+            for asset in records:
+                with self.subTest(asset=asset["id"]):
+                    self.assertIn(asset["access_status"], fetch.LOCAL_ONLY)
+                    self.assertFalse(asset.get("url") or asset.get("api_url"))
+                    with patch("sys.argv", ["fetch.py", asset["id"], "--output",
+                                            str(self.root / asset["filename"])]), \
+                            patch("sys.stderr", io.StringIO()) as err, self.assertRaises(SystemExit):
+                        fetch.main()
+                    self.assertIn("no current download", err.getvalue())
+            network.assert_not_called()
+
     def test_verified_existing_file_avoids_download(self):
         path = self.root / "existing"
         path.write_bytes(b"data")

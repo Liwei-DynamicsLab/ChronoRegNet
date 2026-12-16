@@ -8,6 +8,43 @@ import numpy as np
 from chronoregnet._execution.execution import file_record
 
 
+# The historical Simulation 1 transfer was internally consistent but its RNA axes
+# were reversed. Reject only those exact counts, jittered expression and depths.
+_TRANSPOSED_RNA = frozenset({
+    "63265a45ce18a24c5210ffaaccea27aa1d7e5ea5b704421a57328093db60e3e0",
+    "a2f678970d909d52b652bc6511e61a674fa2040e045f0c8f3d7d2fa3cd2336f4",
+    "9d9259b2d6c61c92226098e4d6f70d6ce3b1752f64687cbe3643697556d31ed9",
+})
+
+
+def reject_transposed_rna(digest):
+    if digest.lower() in _TRANSPOSED_RNA:
+        raise ValueError("Known transposed Simulation 1 RNA cache. Rebuild from verified cells-by-genes counts.")
+
+
+def pooled_digest(path, shape):
+    """A square count cache cannot establish its axes from its dimensions."""
+    manifest = path.with_name("pooling_manifest.json")
+    square = shape[0] == shape[1]
+    if square and not manifest.is_file():
+        raise ValueError("Square pooled RNA requires pooling_manifest.json from a verified pool")
+    record = json.loads(manifest.read_text(encoding="utf-8-sig")) if manifest.is_file() else {}
+    if square:
+        labeled = record.get("input_mode") == "registered_h5ad"
+        measured = (record.get("input_mode") == "matrix_market"
+                    and record.get("raw_and_pooled_umi_verified") is True)
+        if (not (labeled or measured) or record.get("cell_axis_verified") is not True
+                or record.get("rna_orientation") not in ("cells_by_genes", "genes_by_cells")
+                or record.get("schema_version") != "1.1"):
+            raise ValueError("Rebuild the square RNA pool with explicit, verified cell and gene axes")
+    digest = file_record(path)["sha256"]
+    reject_transposed_rna(digest)
+    if square or "pooled_counts" in record:
+        if record.get("pooled_counts", {}).get("sha256") != digest:
+            raise ValueError("Pooled RNA checksum differs from its verified manifest")
+    return digest
+
+
 def cell_axis(values, *, unique=True):
     values = np.asarray(values)
     if values.ndim != 1 or not len(values) or values.dtype.kind not in ('U', 'S', 'O'):
@@ -36,6 +73,7 @@ def verify_handoff(args, n, mask):
         if not isinstance(record, dict):
             raise ValueError(f'input is not registered in the handoff: {path.name}')
         current = file_record(path)
+        reject_transposed_rna(current["sha256"])
         expected = record.get('sha256')
         if (not isinstance(expected, str) or re.fullmatch(r'[0-9a-fA-F]{64}', expected) is None
                 or expected.lower() != current['sha256']

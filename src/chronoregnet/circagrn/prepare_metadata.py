@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from chronoregnet.circagrn.input_identity import pooled_digest
+
 
 def _hash(path: Path) -> str:
     h = hashlib.sha256()
@@ -34,6 +36,17 @@ def prepare(pooled_counts: Path, metadata_csv: Path, keep_mask: Path,
     table = pd.read_csv(metadata_csv)
     if counts.ndim != 2 or len(counts) != len(mask) or len(table) != len(mask):
         raise ValueError("pooled counts, keep mask, and metadata rows do not align")
+    count_hash = pooled_digest(pooled_counts, counts.shape)
+    mask_hash = _hash(keep_mask)
+    observation = keep_mask.with_name("observation_manifest.json")
+    if observation.is_file():
+        record = json.loads(observation.read_text(encoding="utf-8-sig"))
+        if record.get("input", {}).get("sha256", "").lower() != count_hash:
+            raise ValueError("Pooled RNA differs from the observation input")
+        if record.get("outputs", {}).get("keep_mask", {}).get("sha256", "").lower() != mask_hash:
+            raise ValueError("Keep mask differs from the observation output")
+    elif counts.shape[0] == counts.shape[1]:
+        raise ValueError("Square pooled RNA requires observation_manifest.json beside the keep mask")
     mapping = {"cell_type": cell_type_col, "batch": batch_col,
                "condition": condition_col}
     missing = [v for v in mapping.values() if v not in table.columns]
@@ -67,7 +80,8 @@ def prepare(pooled_counts: Path, metadata_csv: Path, keep_mask: Path,
     manifest = {
         "schema_version": 1, "n_raw": len(mask), "n_kept": int(mask.sum()),
         "columns": mapping, "library_size_pre_log1p_pre_jitter": True,
-        "inputs": {p.name: {"path": str(p.resolve()), "sha256": _hash(p)} for p in paths},
+        "inputs": {p.name: {"path": str(p.resolve()), "sha256": digest}
+                   for p, digest in zip(paths, (count_hash, _hash(metadata_csv), mask_hash))},
         "outputs": {k: {"path": str(v.resolve()), "sha256": _hash(v)} for k, v in outputs.items()},
     }
     (out_dir / "metadata_manifest.json").write_text(

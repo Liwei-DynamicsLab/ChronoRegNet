@@ -69,14 +69,14 @@ class Stage2ContractTests(unittest.TestCase):
 
 
 class EnrichmentTests(unittest.TestCase):
-    def test_frozen_mode_boundary(self):
+    def test_manuscript_mode_boundary(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/"edges.csv"
             pd.DataFrame(dict(cell_type=["Hep.PV"]*4,tf=["TF"]*4,target=list("abcd"),
-                              abs_peak_zt_h=[0,8,19.75,20],retention_fraction_0p5pct=[.1]*4,
+                              abs_peak_zt_h=[0,11.75,12,23.75],retention_fraction_0p5pct=[.1]*4,
                               retention_fraction_1pct=[.2]*4,retention_fraction_2pct=[.3]*4)).to_csv(path,index=False)
             self.assertEqual(target_sets.prepare_edges(path)["mode"].tolist(),
-                             ["Dark dominant","Light dominant","Light dominant","Dark dominant"])
+                             ["Light dominant","Light dominant","Dark dominant","Dark dominant"])
 
     def test_ora_background_and_queries(self):
         genes={f"g{i}" for i in range(20)}

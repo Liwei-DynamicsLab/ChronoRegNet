@@ -15,6 +15,8 @@ import scipy.sparse as sp
 from scipy.special import i0e, i1e
 from sklearn.neighbors import NearestNeighbors
 
+from chronoregnet._execution.execution import file_record
+
 
 logging.basicConfig(
     level=logging.INFO,
@@ -68,43 +70,51 @@ def load_rna(
     barcode_path: Path,
     gene_path: Path,
     metadata_path: Path,
+    *,
+    orientation: str | None = None,
+    umi_key: str | None = None,
 ) -> tuple[sp.csr_matrix, pd.DataFrame, list[str]]:
     barcodes = read_lines(barcode_path)
     genes = read_lines(gene_path)
+    if orientation not in (None, "cells_by_genes", "genes_by_cells"):
+        raise ValueError("Invalid Matrix Market orientation")
+    if len(genes) == len(barcodes) and (orientation is None or not umi_key):
+        raise ValueError(
+            "Square Matrix Market input requires --rna_orientation and an independent "
+            "--rna_umi_key in --cell_meta or a labeled H5AD input"
+        )
     matrix = sp.csr_matrix(sio.mmread(matrix_path), dtype=np.float64)
-    if len(genes) == len(barcodes):
-        raise ValueError("Square Matrix Market input has ambiguous axes; use labeled H5AD input")
-    if matrix.shape == (len(genes), len(barcodes)):
+    if orientation == "genes_by_cells" or (
+            orientation is None and matrix.shape == (len(genes), len(barcodes))):
         matrix = matrix.T.tocsr()
-    elif matrix.shape != (len(barcodes), len(genes)):
+    if matrix.shape != (len(barcodes), len(genes)):
         raise ValueError(
             f"RNA shape {matrix.shape} does not match "
             f"{len(barcodes)} barcodes x {len(genes)} genes"
         )
 
-    metadata = pd.read_csv(metadata_path, encoding="utf-8-sig")
+    id_columns = ("barcode", "cell_id", "cell", "Cell")
+    metadata = pd.read_csv(metadata_path, encoding="utf-8-sig", dtype=dict.fromkeys(id_columns, str))
     if len(metadata) != len(barcodes):
         raise ValueError(
             f"Metadata rows {len(metadata)} != barcode count {len(barcodes)}"
         )
-    barcode_columns = [
-        column
-        for column in ("barcode", "cell_id", "cell", "Cell")
-        if column in metadata.columns
-    ]
+    barcode_columns = [key for key in id_columns if key in metadata]
     if not barcode_columns:
         raise ValueError("Metadata requires an explicit cell ID column")
-    if barcode_columns:
-        if metadata[barcode_columns[0]].isna().any():
-            raise ValueError("Metadata contains missing cell IDs")
-        metadata_barcodes = metadata[barcode_columns[0]].astype(str).tolist()
-        if metadata_barcodes != barcodes:
-            raise ValueError(
-                f"Metadata column {barcode_columns[0]!r} is not aligned with RNA barcodes"
-            )
+    for key in barcode_columns:
+        if metadata[key].isna().any() or metadata[key].tolist() != barcodes:
+            raise ValueError(f"Metadata column {key!r} is not aligned with RNA barcodes")
+    matrix = _validate_raw_counts(matrix)
+    if umi_key is not None:
+        if umi_key not in metadata or umi_key in barcode_columns:
+            raise ValueError(f"Missing independent RNA UMI column {umi_key!r}")
+        expected = pd.to_numeric(metadata[umi_key], errors="raise").to_numpy()
+        if not np.array_equal(matrix.sum(axis=1).A1, expected):
+            raise ValueError("RNA row sums disagree with independent per-cell UMI totals")
     metadata = metadata.copy()
     metadata.index = pd.Index(barcodes, name="barcode")
-    return _validate_raw_counts(matrix), metadata, genes
+    return matrix, metadata, genes
 
 
 def load_rna_h5ad(
@@ -338,6 +348,10 @@ def parse_args(argv=None) -> argparse.Namespace:
     source.add_argument("--rna_h5ad", type=Path)
     parser.add_argument("--rna_barcodes", type=Path)
     parser.add_argument("--rna_genes", type=Path)
+    parser.add_argument("--rna_orientation", choices=("cells_by_genes", "genes_by_cells"),
+                        help="Source axis order of the Matrix Market file (required if square)")
+    parser.add_argument("--rna_umi_key", help="Independent cell metadata column of RNA totals "
+                        "over the same genes (required for square Matrix Market files)")
     parser.add_argument("--cell_meta", type=Path)
     parser.add_argument("--output_dir", type=Path, required=True)
     parser.add_argument("--k", type=int, required=True)
@@ -356,12 +370,16 @@ def run(args: argparse.Namespace) -> None:
         )
     rna_h5ad = getattr(args, "rna_h5ad", None)
     rna_mtx = getattr(args, "rna_mtx", None)
+    orientation = getattr(args, "rna_orientation", None)
+    umi_key = getattr(args, "rna_umi_key", None)
     cell_meta = getattr(args, "cell_meta", None)
     input_paths = [
         args.stage1_dir / "stage1_phases.npy",
         args.stage1_dir / "stage1_kappa.npy",
     ]
     if rna_h5ad is not None:
+        if orientation is not None or umi_key is not None:
+            raise ValueError("--rna_orientation and --rna_umi_key apply to Matrix Market files only")
         input_paths.append(rna_h5ad)
         if cell_meta is not None:
             input_paths.append(cell_meta)
@@ -393,6 +411,8 @@ def run(args: argparse.Namespace) -> None:
             args.rna_barcodes,
             args.rna_genes,
             cell_meta,
+            orientation=orientation,
+            umi_key=umi_key,
         )
     if rna.shape[0] != len(phase_source):
         raise ValueError(
@@ -453,6 +473,10 @@ def run(args: argparse.Namespace) -> None:
             np.any(rna_pooled.data > 2**24)):
         raise ValueError("Pooled counts cannot be represented exactly in the float32 export")
     rna_pooled.eliminate_zeros()
+    if umi_key is not None:
+        totals = pd.to_numeric(metadata[umi_key]).to_numpy(dtype=np.float64)
+        if not np.array_equal(rna_pooled.sum(axis=1).A1, totals + totals[neighbor_idx].sum(axis=1)):
+            raise ValueError("Pooled RNA totals disagree with center and neighbor UMI totals")
     phase_pooled, kappa_pooled = uncertainty_weighted_pool_phase(
         phase_source, kappa, neighbor_idx
     )
@@ -503,7 +527,11 @@ def run(args: argparse.Namespace) -> None:
     manifest = {
         "inputs": input_records,
         "cell_axis_verified": True,
-        "schema_version": "1.0",
+        "schema_version": "1.1",
+        "rna_orientation": orientation or ("cells_by_genes" if rna_h5ad else "inferred_rectangular"),
+        "rna_umi_key": umi_key,
+        "raw_and_pooled_umi_verified": umi_key is not None,
+        "pooled_counts": file_record(args.output_dir / "rna_counts_pooled.npy"),
         "pooling_method": "within_cell_type_condition_unweighted_sum",
         "neighbor_definition": "K nearest neighbours excluding self",
         "phase_metric": "circular arc distance in radians",

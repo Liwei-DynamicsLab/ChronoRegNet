@@ -51,8 +51,8 @@ def forward_pairs(phase, n_forward=3, min_gap=np.pi / 12,
             np.asarray(delta, np.float32), np.asarray(weight, np.float32))
 
 
-def phase_moments(phase, kappa):
-    """Expected H=1 Fourier features under a von Mises phase posterior."""
+def phase_moments(phase, kappa, representation="latent"):
+    """Use posterior moments by default, or unit vectors in the point-phase experiment."""
     theta = np.asarray(phase, dtype=np.float64).reshape(-1)
     concentration = np.asarray(kappa, dtype=np.float64).reshape(-1)
     if len(theta) != len(concentration):
@@ -60,6 +60,10 @@ def phase_moments(phase, kappa):
     if (not np.isfinite(theta).all() or not np.isfinite(concentration).all()
             or np.any(concentration < 0)):
         raise ValueError("phase/kappa must be finite and kappa non-negative")
+    if representation == "point":
+        return np.column_stack((np.cos(theta), np.sin(theta))).astype(np.float32)
+    if representation != "latent":
+        raise ValueError("phase representation must be latent or point")
     rho = i1e(concentration) / np.maximum(
         i0e(concentration), np.finfo(np.float64).tiny)
     return np.column_stack((rho * np.cos(theta), rho * np.sin(theta))).astype(
@@ -146,7 +150,7 @@ def _sinkhorn_masked(cost, allowed, epsilon, tolerance, max_iter):
 def optimal_transport_pairs(phase, embedding, n_forward=3,
                             min_gap=np.pi / 12, max_gap=np.pi / 6,
                             n_anchors=24, epsilon=0.1, tolerance=1e-6,
-                            max_iter=1000, empty_source_policy="error"):
+                            max_iter=1000, empty_source_policy="error", source_mask=None):
     """Build sparse expression/phase OT pseudo-transitions on one full unit."""
     theta = np.asarray(phase, dtype=np.float64).reshape(-1)
     state = np.asarray(embedding, dtype=np.float64)
@@ -159,10 +163,15 @@ def optimal_transport_pairs(phase, embedding, n_forward=3,
         raise ValueError("invalid OT configuration")
     anchor_index = np.floor(np.mod(theta, 2 * np.pi) * n_anchors / (2 * np.pi)).astype(int)
     all_index = np.arange(len(theta))
+    # In a matched comparison only origins are restricted. All destinations stay eligible.
+    source_allowed = np.ones(len(theta), dtype=bool) if source_mask is None else np.asarray(source_mask)
+    if (source_allowed.dtype != np.bool_ or source_allowed.shape != theta.shape
+            or not source_allowed.any()):
+        raise ValueError("source_mask must select at least one source on the boolean profile axis")
     sources_out, destinations_out, gaps_out, weights_out = [], [], [], []
     diagnostics = []
     for anchor in range(n_anchors):
-        source_index = all_index[anchor_index == anchor]
+        source_index = all_index[(anchor_index == anchor) & source_allowed]
         if not len(source_index):
             if empty_source_policy == "error":
                 raise ValueError(f"OT anchor {anchor} has no source profiles")
@@ -262,7 +271,7 @@ def optimal_transport_pairs(phase, embedding, n_forward=3,
     used_source = np.unique(source)
     if not np.allclose(per_source[used_source], 1.0, atol=1e-5):
         raise RuntimeError("Sparse OT weights do not sum to one per retained source")
-    if empty_source_policy == "error" and len(used_source) != len(theta):
+    if empty_source_policy == "error" and not np.array_equal(used_source, np.flatnonzero(source_allowed)):
         raise RuntimeError("Strict OT policy unexpectedly omitted source profiles")
     return source, destination, delta, weight, diagnostics
 

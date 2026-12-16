@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "assets": [
     {
       "filename": "phase-inputs.zip",
@@ -12,14 +12,14 @@
       "unpacked_bytes": 520360232,
       "member_count": 95,
       "id": "phase-benchmark-inputs",
-      "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/phase-inputs.zip",
-      "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/815837367",
-      "access_status": "private_repository_authorization_required",
+      "url": null,
+      "api_url": null,
+      "access_status": "withdrawn",
       "scope": "Four frozen synthetic phase benchmark cohorts; numerical inputs and splits unchanged; portable metadata derivations recorded",
-      "release_url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/tag/submission-data-v1",
       "asset_id": 815837367,
       "upload_verification": "GitHub uploaded asset size and server SHA-256 equal the prepared archive",
-      "download_roundtrip": "PASS_REMOTE_SIZE_SHA256_AND_LOCAL_ARCHIVE_EQUALITY"
+      "download_roundtrip": "PASS_REMOTE_SIZE_SHA256_AND_LOCAL_ARCHIVE_EQUALITY",
+      "historical_tag": "submission-data-v1"
     },
     {
       "filename": "liver-training-source.zip",
@@ -27,14 +27,15 @@
       "sha256": "f412b0d2c2a94bd79951f333b2859e34950196693d40fa68791c8194580c289e",
       "unpacked_bytes": 285980,
       "member_count": 30,
-      "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/liver-training-source.zip",
-      "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/816283742",
-      "access_status": "private_repository_authorization_required",
+      "url": null,
+      "api_url": null,
+      "access_status": "withdrawn",
       "download_roundtrip": "PASS_SIZE_AND_SHA256",
       "id": "liver-training-source",
       "github_asset_id": 816283742,
       "scope": "Reviewed portable first-party training source; original-to-derived identities and MIT license included",
-      "upload_verification": "Uploaded asset size and GitHub server SHA-256 match the reviewed archive"
+      "upload_verification": "Uploaded asset size and GitHub server SHA-256 match the reviewed archive",
+      "historical_tag": "submission-data-v1"
     },
     {
       "filename": "modality-training-source.zip",
@@ -42,14 +43,15 @@
       "sha256": "986467a6d807a4727cca2badec3d0bf3d016af3429005cff4a636507ea984fe7",
       "unpacked_bytes": 160681,
       "member_count": 18,
-      "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/modality-training-source.zip",
-      "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/816285114",
-      "access_status": "private_repository_authorization_required",
+      "url": null,
+      "api_url": null,
+      "access_status": "withdrawn",
       "download_roundtrip": "PASS_SIZE_AND_SHA256",
       "id": "modality-training-source",
       "github_asset_id": 816285114,
       "scope": "Reviewed portable first-party training source; original-to-derived identities and MIT license included",
-      "upload_verification": "Uploaded asset size and GitHub server SHA-256 match the reviewed archive"
+      "upload_verification": "Uploaded asset size and GitHub server SHA-256 match the reviewed archive",
+      "historical_tag": "submission-data-v1"
     },
     {
       "filename": "scaling-training-source.zip",
@@ -57,14 +59,15 @@
       "sha256": "50137b52d361de37bbbf009748bfad6aa3b812ac616daa0c7ad5ad3b0ff47dc7",
       "unpacked_bytes": 157264,
       "member_count": 19,
-      "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/scaling-training-source.zip",
-      "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/816286350",
-      "access_status": "private_repository_authorization_required",
+      "url": null,
+      "api_url": null,
+      "access_status": "withdrawn",
       "download_roundtrip": "PASS_SIZE_AND_SHA256",
       "id": "scaling-training-source",
       "github_asset_id": 816286350,
       "scope": "Reviewed portable first-party training source; original-to-derived identities and MIT license included",
-      "upload_verification": "Uploaded asset size and GitHub server SHA-256 match the reviewed archive"
+      "upload_verification": "Uploaded asset size and GitHub server SHA-256 match the reviewed archive",
+      "historical_tag": "submission-data-v1"
     },
     {
       "id": "modality-inputs",
@@ -199,13 +202,13 @@
       "required_assets": [
         "phase-benchmark-inputs"
       ],
-      "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/phase-evaluation-records.zip",
-      "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/817561710",
-      "access_status": "private_repository_authorization_required",
+      "url": null,
+      "api_url": null,
+      "access_status": "withdrawn",
       "download_roundtrip": "PASS_SIZE_AND_SHA256",
       "asset_id": 817561710,
-      "release_url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/tag/submission-data-v1",
-      "upload_verification": "PASS_SERVER_SIZE_AND_SHA256"
+      "upload_verification": "PASS_SERVER_SIZE_AND_SHA256",
+      "historical_tag": "submission-data-v1"
     },
     {
       "id": "phase-clockvae-checkpoints",
@@ -227,5 +230,6 @@
       "access_status": "local_prepared_not_scheduled_for_upload",
       "download_roundtrip": "NOT_PERFORMED_LOCAL_DISTRIBUTION_ONLY"
     }
-  ]
+  ],
+  "availability_note": "No public archive downloads. Upload IDs and verification fields are historical. Use local copies only."
 }

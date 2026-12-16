@@ -12,12 +12,16 @@ def main():
     args = parser.parse_args()
     root = args.directory.resolve(strict=True)
     failed = []
+    missing = []
     with args.manifest.open(encoding="utf-8", newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             path = (root / row["filename"]).resolve()
             if not path.is_relative_to(root):
                 raise ValueError("Manifest path escapes the input directory")
-            if not path.is_file() or path.stat().st_size != int(row["bytes"]):
+            if not path.is_file():
+                missing.append(row["filename"])
+                continue
+            if path.stat().st_size != int(row["bytes"]):
                 failed.append(row["id"])
                 continue
             digest = hashlib.sha256()
@@ -26,8 +30,13 @@ def main():
                     digest.update(block)
             if digest.hexdigest() != row["sha256"]:
                 failed.append(row["id"])
-    if failed:
-        raise SystemExit("Input identity failed: " + ", ".join(failed))
+    if failed or missing:
+        issues = []
+        if missing:
+            issues.append("Missing local files: " + ", ".join(missing))
+        if failed:
+            issues.append("Input identity failed: " + ", ".join(failed))
+        raise SystemExit("\n".join(issues))
     print("INPUT_IDENTITY_PASS")
 
 

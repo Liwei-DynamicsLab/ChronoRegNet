@@ -1,0 +1,37 @@
+{
+  "feature_panel": "original_27",
+  "seed_genes": 27,
+  "highly_variable_genes": 1973,
+  "feature_order": "inputs/original_27_genes.txt",
+  "normalization": "Per modality and cell, scale the selected features to 10000 and apply log1p",
+  "n_train": 10000,
+  "n_validation": 10000,
+  "initializations": [42, 2026, 3407],
+  "arms": {
+    "rna_only": {"atac_encoder_omission_probability": 0.0, "lambda_atac": 0.0, "lambda_cons": 0.0},
+    "rna_atac_concat": {"atac_encoder_omission_probability": 0.1, "lambda_atac": 0.4, "lambda_cons": 0.15},
+    "rna_atac_poe": {"atac_encoder_omission_probability": 0.1, "lambda_atac": 0.4, "lambda_cons": 0.15}
+  },
+  "hidden_dropout": 0.15,
+  "phase_head_dropout": 0.05,
+  "late_concat_input": ["rna_mean_direction", "rna_log_concentration", "atac_mean_direction", "atac_log_concentration"],
+  "late_concat_hidden": [64, 32],
+  "loss_weights": {"lambda_rna": 1.0, "lambda_reg": 0.3, "lambda_kl": 0.1, "lambda_anch": 0.1, "lambda_unif": 0.0001},
+  "checkpoint_selection": {"metric": "val_total_loss_post_kl_warmup", "first_epoch": 31, "use_true_phase": false},
+  "calibration": "Fit a sign and global angular offset per fit with training sample ZT only",
+  "score": "Arithmetic mean across initializations of validation circular MAE in hours after calibration",
+  "source_selection": {"feature_panel": "original_27", "comparison_dropout": 0.1, "shared_rna_only_fit_dropout": 0.0},
+  "historical_comparison_sha256": "7666fbbf4cd6c5907407424e2b85cb9bbc01cf047c1c534385845b585c60e992",
+  "registered_input_sha256": {
+    "original_27_genes.txt": "044b2707fdd9a345ecd8f39c8bd2ca8003c4254b95b2d0fb831aad7c5e48fad3",
+    "train_idx.npy": "04b2aa5e87a4dac3d609139275b964b13222010bbb072a5f0e3037bfbb06f983",
+    "val_idx.npy": "716108835654bb6bafa287f3dd055b4b5acabf45dd5f4565b582ef64c9ef269b",
+    "theta_true.npy": "0cda4daabd6196ea3e0bfb8377ee68f0ba9b71937163f95ac07719704301774b",
+    "sample_zt.npy": "9bb74df952b711c81ac018792682e9dc147b431b44d3c69af032754dc95866b0",
+    "sample_ids.npy": "b579d893c1c5a98a9b72403fa25c094e1f9b6eb11953c86fe403234d9c6df753"
+  },
+  "historical_matrix_sha256": {
+    "x_rna.npy": "82800d5c3d2a643d4dcb4bf9a62bb1d919b899eb48ee58baaa4f8171c0cb04cb",
+    "x_atac.npy": "b1ba4a66d5cd8d8f4083f9be8bd6635c8cc6aaad6c000ab9e84fc733221e695f"
+  }
+}

@@ -21,7 +21,7 @@ pandas 2.2.2, Matplotlib 3.10.8, and Pillow 12.3.0.
 From the repository root with the listed Python dependencies installed:
 
 ```powershell
-python docs/gallery/embedding_story/render_embedding_story.py --output ../embedding_story_render
+python reproduce/figures/embedding_story/render_embedding_story.py --output results/embedding_story
 ```
 
 The command creates `visualization/` in that new directory, with PNG, SVG,
@@ -31,5 +31,4 @@ metadata even when rendered pixels agree; compare the image and source data,
 not only the PNG file hash. The local verification reproduced the frozen PNG
 pixels exactly at 5640 × 1230 and 300 dpi with Matplotlib 3.10.8.
 
-We retain these assets in the private GitHub candidate. Manuscript placement
-and public release remain separate decisions.
+See the [panel index](../README.md) for how these coordinates relate to the paper figures.

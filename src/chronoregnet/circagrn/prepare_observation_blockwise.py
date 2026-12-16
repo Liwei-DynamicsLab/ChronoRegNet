@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+from chronoregnet.circagrn.input_identity import pooled_digest
+
 
 def sha256_file(path: Path, block: int = 8 << 20) -> str:
     digest = hashlib.sha256()
@@ -44,6 +46,7 @@ def prepare(
     if (counts.ndim != 2 or 0 in counts.shape or np.iscomplexobj(counts)
             or not np.issubdtype(counts.dtype, np.number)):
         raise ValueError("pooled_counts must be a numeric cells x genes matrix")
+    input_digest = pooled_digest(pooled_counts, counts.shape)
     n_rows, n_genes = counts.shape
     library = np.empty(n_rows, dtype=np.float64)
     for start in range(0, n_rows, row_chunk_size):
@@ -96,7 +99,7 @@ def prepare(
         "operation": "library_filter -> blockwise log1p -> independent Gaussian jitter (no clipping)",
         "input": {
             "path": str(pooled_counts.resolve()),
-            "sha256": sha256_file(pooled_counts),
+            "sha256": input_digest,
             "shape": list(counts.shape),
             "dtype": str(counts.dtype),
         },

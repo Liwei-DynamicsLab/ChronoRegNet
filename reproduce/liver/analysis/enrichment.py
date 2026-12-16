@@ -79,7 +79,7 @@ def run(args) -> dict:
                    thresholds={"min_query":5,"term_size":[10,500],"min_overlap":3,"q":.05,"odds_ratio_above":1},
                    FDR="BH within cell type x scope x sparsity x mode x database",
                    primary_sparsity=.01, sensitivity_sparsities=[.005,.02],
-                   mode_definition="8 <= abs_peak_zt_h < 20 is Light dominant; complement is Dark dominant",
+                   mode_definition="96-grid abs_peak_zt_h: Light [0,12), Dark [12,24)",
                    interpretation="Operational inferred-phase windows; not a direct light-vs-dark significance test")
     dump(args.output / "analysis_manifest.json", checked)
     return checked

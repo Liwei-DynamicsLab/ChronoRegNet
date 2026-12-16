@@ -1,26 +1,35 @@
-# Modality ablation
+# ClockVAE modality and fusion ablation
 
-We compare RNA only, equal RNA/ATAC concatenation and gated PoE with omission rates 0 and 0.1, using random seeds 42, 2026 and 3407. The design contains 15 independent fits and three explicitly registered reuse rows. Training-only detection retains 79 seed genes and 1,921 background features. The held-out split remains fixed at 10,000 cells.
+## Manuscript comparison
 
-`run_plan.json` is the complete design, `protocol.json` records immutable settings and input hashes, and `code/run_campaign.py` provides preflight, per-fit and campaign entry points. `code/zt_calibration.py` fixes direction and offset using training-cell sample ZT before held-out scoring. No generating phase is used for selection. Recorded quantitative sources are in `../../figures/source_data/modality_ablation/`.
+We compared three models on the same 20,000 simulated cells. We used 10,000 cells for training and the other 10,000 for validation and checkpoint selection. Each model used the [same ordered gene list](inputs/original_27_genes.txt). Positions 1–27 hold the circadian seed genes and positions 28–2,000 the highly variable genes. We normalized RNA and ATAC separately over this axis to 10,000 units per cell and applied `log1p`.
 
-The reviewed first-party training source is distributed as `modality-training-source.zip`, asset ID `modality-training-source`, with its exact size and SHA-256 in `runtime_asset.json`. The source is required because this experiment used an instrumented training implementation; it must not silently substitute the generic installed implementation. `runtime_derivation.json` retains every historical-to-portable source identity. Changes are limited to English diagnostics and portable documentation; scientific settings and calculations are preserved. Large training inputs are registered separately.
+| Model | ATAC encoder omission during training | Mean validation circular MAE (h) |
+|---|---:|---:|
+| RNA alone | No ATAC input | 1.119 |
+| Late concatenation | 0.1 | 1.047 |
+| Gated product of experts (PoE) | 0.1 | 0.833 |
 
-Create a **new** campaign using this checkout's protocol and run plan. Do not overwrite an existing campaign or edit its old protocol to make a hash check pass. The input directory must contain the original registered inputs; the source distribution does not include those arrays. The 16-file `modality-inputs.zip` (asset ID `modality-inputs`) passed local extraction and campaign `check`, and is retained locally with no upload scheduled. The input-fetch command below is usable only if that exact archive has been separately provided at `--output`; [assets.json](../../data/assets.json) records its local-only status. Our code release retains the scientific preparation, configuration, seed and identity records rather than requiring a large GitHub data upload.
+Each mean gives equal weight to initializations 42, 2026 and 3407. For the two multimodal arms, we omitted the ATAC encoder independently per minibatch with probability 0.1. The ATAC reconstruction target stayed active and we skipped the consistency loss on these minibatches. Validation used both modalities. The RNA baseline is shared across the omission settings. The [manuscript protocol](manuscript_protocol.json) lists the loss weights, the separate hidden-layer dropout rates, the checkpoint rule and input identities.
+
+### Verify the reported numbers
+
+From the repository root, run
 
 ```bash
-python reproduce/data/fetch.py modality-training-source --output downloads/modality-training-source.zip --extract-to sources/modality
-python reproduce/data/fetch.py modality-inputs --output downloads/modality-inputs.zip --extract-to data/modality-ablation
-mkdir -p results
-mkdir results/modality-new
-cp reproduce/experiments/modality_ablation/protocol.json reproduce/experiments/modality_ablation/run_plan.json results/modality-new/
-cp -R data/modality-ablation/inputs results/modality-new/inputs
-python reproduce/experiments/modality_ablation/code/run_campaign.py check --root results/modality-new --snapshot-root sources/modality
-python reproduce/experiments/modality_ablation/code/run_campaign.py preflight --root results/modality-new --snapshot-root sources/modality
+python reproduce/experiments/modality_ablation/code/score_manuscript.py
 ```
 
-These are shell examples; Windows users may copy the same files and directory with their native file tools. `check` verifies the current protocol, run plan, input bytes and distributed source bytes without fitting or querying CUDA. It rejects old or modified campaign protocols. `preflight` additionally requires the declared CUDA environment, exercises the models and writes numerical and visual evidence; review that evidence before the `run` action. Availability and authentication for each archive are stated by the [data asset index](../../data/README.md). The repository migration did not repeat any fitting or replace measurements.
+The command checks the [nine per-fit records](../../figures/source_data/modality_ablation/calibrated_27.csv) and computes means and percentage reductions without fitting. For each frozen checkpoint we determined a direction (+1 or −1) and an offset in radians with [training-cell sampling ZT](code/zt_calibration.py). We applied this transformation unchanged to validation predictions. We used the true phases only for scoring. We report `calibrated_mae_h` in the manuscript. The PoE mean was 25.6% lower than the RNA mean and 20.5% lower than the late-concatenation mean, calculated before rounding. Late concatenation had lower errors than PoE in two of three individual runs.
 
-We checked the 15 distributed training-source members, compared all four modality-arm fixtures with the historical source, and recalculated calibration and prediction metrics for the 18 design rows. Fixture losses and predictions are identical on the same CPU; registered error summaries agree within a maximum difference of `2.88e-7` hours from float32 CSV roundtripping. This verifies source portability and the recorded scoring path, not a new set of fits or cross-hardware identity.
+The [historical table](../../figures/source_data/modality_ablation/manuscript_source_data.csv) retains the uncalibrated scores under *both* comparison settings. To match the nine fits, select the 0.1 block and join on `arm` and `seed`. Its RNA rows reuse the 0.0 fit. We record the actual omission probability in the nine-row table. Re-evaluation of the same checkpoints reproduced the historical raw MAEs within 0.000001 h.
 
-All 16 distributed input files retain their original registered identities, including the gene-axis, split and seed-selection files. The archive's `asset_manifest.json` records their identity and structure checks. Do not edit a copied input to make a campaign proceed; resolve any mismatch before preflight or training.
+### Optional per-cell check
+
+For users who already hold the prediction exports, append `--predictions PATH` to the command above. Within `PATH/dropout_{rate}/{arm}/seed_{seed}`, use rates `0` for RNA and `0.1` for the multimodal arms, with four-digit seeds such as `0042`. Supply `training_calibration_predictions.csv` with `cell_index,theta_pred,sample_zt_h` and `validation_predictions.csv` with `cell_index,theta_pred`. Angles are in radians. The script checks the stored zero-based split order and sampling labels, refits only the calibration, then recomputes both errors. We include split indices and labels here. Individual predictions, input matrices and weights are outside this release, so a fresh clone supports summary verification only.
+
+## Separate 79-gene sensitivity analysis
+
+[protocol.json](protocol.json), [run_plan.json](run_plan.json) and [run_campaign.py](code/run_campaign.py) describe the sensitivity analysis. Training-cell RNA detection of at least 1% selected 79 of 104 candidate genes, leaving 1,921 background genes. The 15 independent fits and three reuse rows span omission settings 0 and 0.1. The files `inputs/gene_names.txt`, `seed_genes.txt`, `n_marker.npy` and `n_hvg.npy` in that folder belong to this analysis. The manuscript comparison shares the split and labels but uses its own feature order.
+
+The instrumented training-source archive was withdrawn. The input archive was prepared locally. We retain [historical checksums](runtime_asset.json), the [derivation record](runtime_derivation.json) and the [data registry](../../data/assets.json). Holders of both original archives can verify their existing local copies with `reproduce/data/fetch.py` and check an assembled campaign with `code/run_campaign.py check --root PATH --snapshot-root SOURCE`. That check requires the matching protocol, run plan, input files and instrumented source. Substituting the installed package or the 27-gene axis would change the experiment.

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use ChronoRegNet, please cite this software. Publication metadata will be added when available."
+message: "Please cite the software and identify the commit used. For the study, cite the bioRxiv preprint listed in references."
 type: software
 title: ChronoRegNet
 authors:
@@ -29,3 +29,34 @@ keywords:
   - single-cell multiomics
   - gene regulatory networks
   - variational autoencoder
+references:
+  - type: generic
+    title: "ChronoRegNet links cellular circadian phase to continuous regulatory dynamics in single-cell multiomics"
+    notes: "bioRxiv preprint"
+    year: 2026
+    doi: "10.64898/2026.12.07.771900"
+    authors:
+      - family-names: Xiao
+        given-names: Lishan
+      - family-names: Zhang
+        given-names: Hanmo
+      - family-names: Wang
+        given-names: Congcong
+      - family-names: Gong
+        given-names: Kun
+      - family-names: Li
+        given-names: Junfang
+      - family-names: Zhao
+        given-names: Liang
+      - family-names: Zong
+        given-names: Tingyu
+      - family-names: Wang
+        given-names: Zhibin
+      - family-names: Dyar
+        given-names: Kenneth A
+      - family-names: Martinez-Jimenez
+        given-names: Celia Pilar
+      - family-names: Zhang
+        given-names: Liwei
+      - family-names: Sun
+        given-names: Pin

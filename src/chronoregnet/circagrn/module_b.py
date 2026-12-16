@@ -179,7 +179,8 @@ def fit(phase_path, skeleton_npz, module_a_dir, out_dir, *, phase_unit="radians"
         ot_empty_source_policy="error",
         epochs=500, lr=1e-3, batch_size=64, gene_chunk_size=64, seed=2026,
         device="auto", resume=False, checkpoint_interval=1, log_interval=1,
-        variance_floor=1e-6, progress_callback=None, console_detail="progress"):
+        variance_floor=1e-6, progress_callback=None, console_detail="progress",
+        phase_representation="latent", source_mask_path=None):
     """Fit full-data OT-SDE to the requested epoch; no validation split is used."""
     if min(epochs, checkpoint_interval, log_interval, batch_size) < 1:
         raise ValueError("epochs, intervals, and batch_size must be positive")
@@ -202,7 +203,8 @@ def fit(phase_path, skeleton_npz, module_a_dir, out_dir, *, phase_unit="radians"
     genes_a = np.load(genes_path, allow_pickle=True).astype(str)
     phase = canonical_radians(np.load(phase_path), phase_unit)
     kappa = np.load(phase_kappa_path).astype(np.float32).reshape(-1)
-    expected_phase = phase_moments(phase, kappa)
+    expected_phase = phase_moments(phase, kappa, representation=phase_representation)
+    source_mask = None if source_mask_path is None else np.load(source_mask_path, allow_pickle=False)
     tf_names, genes, full_mask, prior = load_skeleton_with_prior(
         skeleton_npz, candidate_prior)
     _, _, full_self_edges = canonical_candidate_edges(full_mask, tf_names, genes)
@@ -227,7 +229,7 @@ def fit(phase_path, skeleton_npz, module_a_dir, out_dir, *, phase_unit="radians"
         phase, transport_embedding, n_forward=n_forward,
         min_gap=min_phase_gap, max_gap=max_phase_gap, n_anchors=ot_anchors,
         epsilon=ot_epsilon, tolerance=ot_tolerance, max_iter=ot_max_iter,
-        empty_source_policy=ot_empty_source_policy)
+        empty_source_policy=ot_empty_source_policy, source_mask=source_mask)
     q0 = np.maximum(
         np.var(x[destination] - x[source], axis=0) / max(float(dt.mean()), 1e-4),
         1e-4).astype(np.float32)
@@ -254,6 +256,12 @@ def fit(phase_path, skeleton_npz, module_a_dir, out_dir, *, phase_unit="radians"
         gene_chunk_size=gene_chunk_size, seed=seed, variance_floor=variance_floor)
     identity_paths = [phase_path, phase_kappa_path, skeleton_npz, expression_path, genes_path,
                       Path(__file__), Path(__file__).with_name("sde_model.py")]
+    if phase_representation != "latent" or source_mask_path is not None:
+        config.update(phase_representation=phase_representation,
+                      concentration_attenuation_used=phase_representation == "latent",
+                      common_source_mask_used=source_mask_path is not None)
+    if source_mask_path is not None:
+        identity_paths.append(source_mask_path)
     expression_ids = module_a_dir / "cell_ids.npy"
     phase_ids = Path(phase_path).parent / "cell_ids.npy"
     if expression_ids.exists() != phase_ids.exists():
@@ -435,6 +443,8 @@ def fit(phase_path, skeleton_npz, module_a_dir, out_dir, *, phase_unit="radians"
     _atomic_json({
         "model": "cell_type_specific_continuous_periodic_stochastic_grn",
         "objective": "OT_weighted_gaussian_transition_nll_plus_edge_group_lasso",
+        "phase_representation": phase_representation,
+        "common_source_mask_used": source_mask_path is not None,
         "completed_epochs": int(history[-1]["epoch"]) if history else start_epoch - 1,
         "n_transitions": n_pairs, "n_edges_before_top_k": int(full_mask.nnz),
         "n_edges": len(edge_tf), "excluded_self_edges": int(full_self_edges),

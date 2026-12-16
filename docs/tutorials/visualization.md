@@ -1,6 +1,6 @@
 # Visualization
 
-We keep reusable plotting functions with the algorithm and paper-specific figure assembly under [reproduce/figures](../../reproduce/figures/README.md).
+Use the [CSV recipes](../../visualization/README.md) for existing tables, the [Gallery](../gallery/README.md) for worked plots, or the [panel index](../../reproduce/figures/README.md) for paper sources. The two commands below are built into the installed package.
 
 For a ClockVAE history produced by a local run:
 

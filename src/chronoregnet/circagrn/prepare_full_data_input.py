@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
+from chronoregnet.circagrn.input_identity import reject_transposed_rna
+
 
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -46,6 +48,12 @@ def prepare(existing_input_dir: Path, phase_estimates: Path, neighbor_idx: Path,
         raise FileNotFoundError("Missing input files: " + ", ".join(missing))
     if output_dir.exists():
         raise FileExistsError(f"Refusing to overwrite derived input: {output_dir}")
+    checked = {}
+    for name in ("expr_final.npy", "log_library_size.npy"):
+        path = existing_input_dir / name
+        if path.is_file():
+            checked[name] = sha256(path)
+            reject_transposed_rna(checked[name])
     with np.load(phase_estimates) as estimates:
         needed = {"z_hat_source", "kappa_source"}
         if not needed.issubset(estimates.files):
@@ -83,7 +91,7 @@ def prepare(existing_input_dir: Path, phase_estimates: Path, neighbor_idx: Path,
         inherited.append({
             "name": source.name,
             "bytes": source.stat().st_size,
-            "sha256": sha256(source),
+            "sha256": checked.get(source.name) or sha256(source),
             "transfer_method": method,
         })
     source_transfer = existing_input_dir / "transfer_manifest.json"

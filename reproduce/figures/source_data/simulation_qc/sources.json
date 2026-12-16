@@ -1,0 +1,38 @@
+{
+  "inputs": {
+    "source_data.csv": {
+      "sha256": "9274491bcdf2ebd2ab01ab3f2dbb3a131eff7c7fb7639d232378b6cafff308e9",
+      "bytes": 4352516
+    },
+    "ground_truth_true_edge_source.csv": {
+      "sha256": "f4f388d38332d621ab41becf8847a1322666a92a91cc7c6065945c6be3c8e035",
+      "bytes": 1921500
+    },
+    "synthetic_qc_metrics.csv": {
+      "sha256": "57108c9084f964f1ed840acdc67ac2ce4aa85a38961a88c491f954bba7bbc570",
+      "bytes": 7223
+    },
+    "clock_gene_zt_source.csv": {
+      "sha256": "585faa7abcc6ecdc0b709b74e8e813bfbcc9aa78acf9ba68753f72b0011e200f",
+      "bytes": 84543
+    },
+    "clock_gene_curve_source.csv": {
+      "sha256": "79c26ea16e3335db750f424e3daf4628e36eb61aaa9571be9787c20caed8c0c3",
+      "bytes": 83713
+    },
+    "harmonic_gene_metrics.csv": {
+      "sha256": "ab6fbcde37c124350462dd2c1fa11a811f04cc32e4f64efcb1ccbed6f9a095b3",
+      "bytes": 13718
+    },
+    "edge_function_source.csv": {
+      "sha256": "552cfbefd84b773a31e65c24c09f4486d00cacb5160f68f392e6677ebaae9557",
+      "bytes": 311232
+    },
+    "cell_metadata.csv": {
+      "sha256": "aec8e565124688e81e1c4f955df26368901f1dbe5cdde552b9ca83d9aff6dd34",
+      "bytes": 2900229
+    }
+  },
+  "figure": "S1",
+  "scope": "Aggregate summaries and selected curves. Counts refer to simulated cells or cell-type-specific edges."
+}

@@ -1,0 +1,100 @@
+{
+  "ct_order": [
+    "CT1",
+    "CT2",
+    "CT3",
+    "CT4"
+  ],
+  "arms": [
+    "clockvae",
+    "direct_zt",
+    "true_phase"
+  ],
+  "profiles_per_CT": 1000,
+  "selection_seed": 2026,
+  "source_mask_counts": {
+    "CT1": 999,
+    "CT2": 1000,
+    "CT3": 1000,
+    "CT4": 995
+  },
+  "n_fits": 12,
+  "effective_CT_seeds": {
+    "CT1": 2026,
+    "CT2": 2027,
+    "CT3": 2028,
+    "CT4": 2029
+  },
+  "pool_neighbors": 30,
+  "phase_aggregation": "unweighted circular mean of the center and its 30 fixed neighbors",
+  "source_mask_policy": "intersection of geometric forward support across arms, within each cell type, before transport",
+  "fit": {
+    "phase_representation": "point",
+    "jitter_sigma": 0.1,
+    "candidate_prior": "A_kg_raw",
+    "candidate_top_k": 20,
+    "ridge_lambda": 0.0,
+    "group_lambda": 10.0,
+    "n_forward": 3,
+    "min_phase_gap": 0.2617993877991494,
+    "max_phase_gap": 0.5235987755982988,
+    "phase_kernel": 10.0,
+    "pca_components": 16,
+    "pca_max_features": 512,
+    "ot_anchors": 24,
+    "ot_epsilon": 0.1,
+    "ot_tolerance": 1e-06,
+    "ot_max_iter": 1000,
+    "ot_empty_source_policy": "error",
+    "epochs": 500,
+    "lr": 0.001,
+    "batch_size": 256,
+    "gene_chunk_size": 16,
+    "variance_floor": 1e-06,
+    "checkpoint_interval": 1,
+    "log_interval": 1,
+    "device": "cuda",
+    "phase_unit": "radians"
+  },
+  "figure": {
+    "ct_means": "arithmetic, n=4",
+    "bounds": [
+      0.59,
+      2.2,
+      0.59,
+      0.45,
+      0.45,
+      0.47
+    ],
+    "ticks": [
+      "0.4",
+      "1.5",
+      "0.4",
+      "0.3",
+      "0.3",
+      "0.3"
+    ],
+    "scopes": [
+      "Global",
+      "ZT-resolved"
+    ],
+    "densities": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "panel_metrics": {
+      "a": "prediction_precision",
+      "b": "gt_recall",
+      "c": "f0_1",
+      "d": "mean_edge_mae",
+      "e": "mean_edge_medae",
+      "f": "mean_edge_rmse"
+    },
+    "palette_roles": [
+      "C7",
+      "benchmark_box_blue",
+      "benchmark_box_purple"
+    ]
+  }
+}

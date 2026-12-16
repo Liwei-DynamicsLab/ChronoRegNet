@@ -1,4 +1,4 @@
-"""Download a registered data asset and optionally extract it after verification."""
+"""Check a registered archive before extraction. The bundled index is local only."""
 import argparse
 import hashlib
 import json
@@ -10,6 +10,9 @@ import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
+
+
+LOCAL_ONLY = {"withdrawn", "local_prepared_not_scheduled_for_upload"}
 
 
 class HTTPSRedirect(urllib.request.HTTPRedirectHandler):
@@ -40,6 +43,8 @@ def download(asset, destination, token=None):
         return destination
     if asset.get("parts"):
         return download_parts(asset, destination, token)
+    if asset.get("access_status") in LOCAL_ONLY or not asset.get("url"):
+        raise ValueError("This archive has no current distribution. Supply an existing local copy.")
     url = asset["api_url"] if token else asset["url"]
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme != "https" or parsed.username or parsed.password:
@@ -160,8 +165,11 @@ def main():
                        if not (cache / part["filename"]).is_file()]
         else:
             pending = [asset]
+    if pending and asset.get("access_status") in LOCAL_ONLY:
+        parser.error(f"{asset['id']} ({asset['access_status']}) has no current download. "
+                     "Supply a local copy at --output. See reproduce/data/README.md.")
     if any(not item.get("url") for item in pending):
-        parser.error("This asset is prepared but not yet uploaded; obtain the registered archive before using --output")
+        parser.error("No URL registered. Supply the archive or all locally cached parts.")
     if pending and asset["access_status"] == "private_repository_authorization_required" and not os.environ.get("GH_TOKEN"):
         parser.error("This private asset requires GH_TOKEN from an account with repository access")
     path = download(asset, args.output, os.environ.get("GH_TOKEN"))

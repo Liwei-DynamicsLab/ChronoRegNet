@@ -1,0 +1,18 @@
+{
+  "version": "20260908-v2-six-methods",
+  "status": "ACTIVE",
+  "methods": [
+    "CircaGRN",
+    "CellOracle",
+    "Dictys",
+    "GENIE3",
+    "LINGER",
+    "SCODE"
+  ],
+  "excluded_methods": {
+    "Geneformer": "REMOVED_BY_USER_20260908",
+    "scFoundation": "REMOVED_BY_USER_20260908"
+  },
+  "subset_policy": "Keep relative order; never sort display positions by performance.",
+  "history_policy": "Preserve v1 and accepted releases; do not continue excluded-model integration."
+}

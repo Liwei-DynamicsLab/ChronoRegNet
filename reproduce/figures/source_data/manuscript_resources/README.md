@@ -1,6 +1,6 @@
 # Manuscript resource measurements
 
-We retain the numerical resource inputs used in Figure S4c and Figures S8c–d and S9c–d. The corresponding S8 and S9 artwork is byte-identical to the images embedded in the selected supporting document.
+We retain the numerical resource inputs used in Figure S4c and Figures S8c–d and S9c–d. We record the earlier artwork and current embedded images separately in [provenance.json](provenance.json). The two document versions have different image hashes.
 
 | File | Contents |
 | --- | --- |

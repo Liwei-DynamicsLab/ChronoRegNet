@@ -1,5 +1,8 @@
 # CircaGRN
 
+The Simulation 1 values in Figures 3 and S4 predate the RNA axis correction.
+See [scope and limitations](../../README.md) before interpreting the comparison.
+
 `code/export_circagrn_scheme2.py` exports the selected four-CT Stage2 model
 results to the common candidate universe. The reviewed candidate checks each
 unit's recorded CT identity and exactly 500 completed epochs, and records the

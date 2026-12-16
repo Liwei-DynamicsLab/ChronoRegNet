@@ -26,23 +26,21 @@
     },
     {
       "file": "figure_1_workflow.png",
-      "bytes": 4390396,
-      "sha256": "cc62d8f000986dec3da62a5dcc8cfbecb0f9cc7a508ac216df3b6997f36fcefa",
-      "operation": "unchanged byte copy",
-      "source": "author-selected manuscript embedded image",
+      "bytes": 663157,
+      "sha256": "5762142eb5a9b2645dedae81a60fa2f0169d35e65d14f243665ed8d68209ae56",
+      "operation": "Unchanged embedded artwork",
       "source_document": "Manuscript.docx",
-      "source_document_sha256": "03e5eab5acbb12ce6a97d974535f5ba5cae707ee5adefe2f6ff8aa019d7f3d1e",
+      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
       "source_member": "word/media/image2.png",
       "figure": "Figure 1"
     },
     {
       "file": "liver_dynamics.png",
-      "bytes": 1405704,
-      "sha256": "44c6af8ae090ddf2a47b9a40fa02707177e962c1ef4a42c774283df5d17619e3",
-      "operation": "unchanged byte copy",
-      "source": "author-selected manuscript embedded image",
+      "bytes": 1251841,
+      "sha256": "190960a1a6e752e3061ee7c589e7015698ccb5320e257f41ff22eca2390301f4",
+      "operation": "Unchanged embedded artwork",
       "source_document": "Manuscript.docx",
-      "source_document_sha256": "03e5eab5acbb12ce6a97d974535f5ba5cae707ee5adefe2f6ff8aa019d7f3d1e",
+      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
       "source_member": "word/media/image5.png",
       "figure": "Figure 4"
     },
@@ -54,10 +52,44 @@
       "source": "previously registered project asset",
       "reproduction_record": "../../reproduce/figures/embedding_story/figure_provenance.json",
       "scientific_scope": "Registered synthetic encoder-state example; not the final manuscript Figure 2 composition"
+    },
+    {
+      "file": "phase_embedding.png",
+      "bytes": 506748,
+      "sha256": "00a8b6ccdd0b39cc66f397b2c5358c2c308325510e3652ea7ac6ebd90224e74e",
+      "source": "reproduce/figures/embedding_story/source_data.csv",
+      "source_sha256": "d6254c6ffa0f990cee03a9b0629377d1bbf6a042a6a1b95de0655e044b966071",
+      "recipe": "visualization/recipes/phase.py",
+      "mode": "embedding",
+      "options": []
+    },
+    {
+      "file": "dynamics_heatmap.png",
+      "bytes": 213360,
+      "sha256": "99cc173c8341da22f1f654bf70b419abaf09d5f21feb16fe4919342c7cc4a7dc",
+      "source": "reproduce/figures/liver/source/selected_edge_curves.csv",
+      "source_sha256": "7ffd86894c19be2d531e117730df5804b8d025349b1476d2c60957643c9b29c4",
+      "recipe": "visualization/recipes/dynamics.py",
+      "mode": "heatmap",
+      "options": [
+        "--cell-type",
+        "Hep.PV"
+      ]
+    },
+    {
+      "file": "dynamics_network.png",
+      "bytes": 318775,
+      "sha256": "55bdc83cde3ac25692b730957fea773a6ae57ada147e6447621d87bc9d0580a2",
+      "source": "reproduce/figures/liver/source/layout_arrows.csv",
+      "source_sha256": "390066e29d62b8496d114a4d890e5fe77cd70e7ecb5318f06c645f9972e682db",
+      "recipe": "visualization/recipes/dynamics.py",
+      "mode": "network",
+      "options": [
+        "--phases",
+        "6",
+        "18"
+      ]
     }
   ],
-  "figure_1_visual_review": "PASS: inspected all four workflow panels",
-  "liver_visual_review": "PASS: inspected current Figure 4 and TF labels",
-  "scope": "display assets; see reproduction records for quantitative sources",
-  "logo_visual_review": "PASS: inspected the purple, orange and yellow author-selected mark after margin crop and proportional resizing; all network elements preserved"
+  "scope": "Display files. Figure 1 and Figure 4 match the manuscript artwork. The three recipe views are separate renderings from reported estimates."
 }

@@ -50,7 +50,7 @@
   },
   "historical_technical_qa": "PASS",
   "historical_author_acceptance": "PENDING at time of original render",
-  "github_retention": "Author selected retention on 2026-10-08; local candidate only",
-  "manuscript_selection": "UNCONFIRMED",
+  "github_retention": "Author selected retention on 2026-10-08. The public table and renderer support the gallery.",
+  "manuscript_selection": "Coordinates used for the phase views. The archived eight-panel composition is distinct from manuscript Figure 2.",
   "interpretation_limit": "The formal ClockVAE latent is one circular phase angle. These UMAPs use high-dimensional input or metadata-conditioned encoder backbone states; they are descriptive embeddings, not replacement latent variables."
 }

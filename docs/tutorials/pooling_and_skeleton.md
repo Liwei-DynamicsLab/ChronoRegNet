@@ -6,7 +6,9 @@ Circular pooling and the candidate skeleton provide different inputs to CircaGRN
 
 Use inferred phase, concentration, original RNA counts and matching metadata. `chronoregnet pool --help` lists the supported count formats and axis arguments. Pool within the configured cell-type and condition groups. A neighborhood with `k = 30` contains 30 neighbors and the center cell.
 
-Keep raw count sums, pooled circular summaries and the neighbor-index record. The [eight-cell example](../../examples/README.md) demonstrates neighbors across midnight. It is a local illustration, not an independent biological replicate design.
+Keep raw count sums, pooled circular summaries and the neighbor-index record. In the [1,000-cell workflow](../../examples/README.md) we pool within cell type using the inferred circular phase. Cells just before and after midnight can be neighbors.
+
+For a square RNA array, use labeled H5AD or supply the actual orientation (`--rna_orientation cells_by_genes` or `--rna_orientation genes_by_cells`) with an independently recorded per-cell total (`--rna_umi_key rna_target_umi`). Match the IDs and count totals on the same feature set before pooling. Recomputing a total from an ambiguously oriented matrix would repeat the same error. Start with a new output directory and retain the pooling manifest. See the [historical input issue](../../reproduce/benchmarks/grn_inference/README.md).
 
 ## Candidate skeleton
 

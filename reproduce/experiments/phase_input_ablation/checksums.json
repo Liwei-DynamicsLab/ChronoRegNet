@@ -1,0 +1,214 @@
+{
+  "phase_inputs": {
+    "cell_metadata.csv": {
+      "bytes": 2900229,
+      "sha256": "aec8e565124688e81e1c4f955df26368901f1dbe5cdde552b9ca83d9aff6dd34"
+    },
+    "knn_neighbor_idx_sum.npy": {
+      "bytes": 4800128,
+      "sha256": "f3741a625cca42df2c0cc547fed5cc689188d9a36d87cd218f65dac396add3a5"
+    },
+    "sample_ids.npy": {
+      "bytes": 80128,
+      "sha256": "b579d893c1c5a98a9b72403fa25c094e1f9b6eb11953c86fe403234d9c6df753"
+    },
+    "sample_zt.npy": {
+      "bytes": 152,
+      "sha256": "9bb74df952b711c81ac018792682e9dc147b431b44d3c69af032754dc95866b0"
+    },
+    "theta_true.npy": {
+      "bytes": 80128,
+      "sha256": "0cda4daabd6196ea3e0bfb8377ee68f0ba9b71937163f95ac07719704301774b"
+    },
+    "phase_estimates_sum.npz": {
+      "bytes": 259140,
+      "sha256": "d252bde9432b6ea148f044859f65dae3c3f47503cadc2237a062c2eaef17b10d"
+    },
+    "gene_names.txt": {
+      "bytes": 177032,
+      "sha256": "cf41387def0023122e58add8830066bd29d5be430368873c5f2b6e4b674eec6b"
+    },
+    "rna_barcodes.txt": {
+      "bytes": 228894,
+      "sha256": "adf7192e84e9cf14b47843c5438806a0924030cf19bfc129c381e69075c54a1e"
+    }
+  },
+  "corrected_module_a": {
+    "CT1": {
+      "bytes": 400000128,
+      "sha256": "a1fbf7d8ab64dfc296cc2e364547c6c73211992ce21dfbe5adb17c7a8b7f4fef"
+    },
+    "CT2": {
+      "bytes": 400000128,
+      "sha256": "a93cbfa8f216f58d59d9f999bfc52e50720dd6610ad95c1b1d9baa581896ac34"
+    },
+    "CT3": {
+      "bytes": 400000128,
+      "sha256": "e61b4180d5835188b87cceade7bc80b6b7d506c04ee1165403216527defe13ae"
+    },
+    "CT4": {
+      "bytes": 400000128,
+      "sha256": "bb654db5863cbb531e707aa597e005541a70108f08395c9f389c42d2f603b9b4"
+    }
+  },
+  "skeleton": {
+    "bytes": 90068344,
+    "sha256": "5a04aed1da0ae8630584805f5cf63bff6bc7e998a3df388566547155d5ad0405"
+  },
+  "prepared": {
+    "CT1": {
+      "clockvae_phase.npy": {
+        "bytes": 4128,
+        "sha256": "f57895765e043e511085e926496fa5a70816899de701e418fdb66a6351f264ce"
+      },
+      "direct_zt_phase.npy": {
+        "bytes": 4128,
+        "sha256": "7857afb9392f631bc8a99982daa0d971ceeaa9adb134e564c9d838379e7fbf50"
+      },
+      "global_indices.npy": {
+        "bytes": 8128,
+        "sha256": "8d2c5c23c2c55e325df1a70dd0014ca3a60a018189eef9c94e21175bee62704d"
+      },
+      "gene_names.npy": {
+        "bytes": 1120128,
+        "sha256": "0aad35731f95335970a90f659b00c28f2c54b9860322edff0d8c931e5a6dca0f"
+      },
+      "technical_corrected_expression.npy": {
+        "bytes": 80000128,
+        "sha256": "9c2245e37ddea42780e6972568bbe80ea608817b25f4d5d8de93c2b5d4e805ee"
+      },
+      "phase_kappa.npy": {
+        "bytes": 4128,
+        "sha256": "f19dc99f9d0806f154fb2aefea02ec234a63cff69ba7a2fecee9c516b46fef2c"
+      },
+      "source_mask.npy": {
+        "bytes": 1128,
+        "sha256": "567645772d75e0000c267b84de8e56e7894895f625a9dabba545d5226aaf7fad"
+      },
+      "true_phase_phase.npy": {
+        "bytes": 4128,
+        "sha256": "62d78a9087d4f887afe10c43d10f66057aeb0bf581bdc71a5b13afa7fa7cdf33"
+      },
+      "cell_ids_sha256": "cade2c1b6580d8bc67d5e127101ec4b6b19a571edaeb02757eabb84f75e8c02e"
+    },
+    "CT2": {
+      "clockvae_phase.npy": {
+        "bytes": 4128,
+        "sha256": "4d2f03e8dff9473370be1ff37672d69707dcc27cc3a35f2dc689045081922707"
+      },
+      "direct_zt_phase.npy": {
+        "bytes": 4128,
+        "sha256": "71eb2f735ff12ada331b4c4e91ef32ee2cb1524edb790f364ccd676074607c6b"
+      },
+      "global_indices.npy": {
+        "bytes": 8128,
+        "sha256": "05607cebd2cc967bf7fe33449f88cdeb18f57bc13ad173184c440ad1f912cb60"
+      },
+      "gene_names.npy": {
+        "bytes": 1120128,
+        "sha256": "0aad35731f95335970a90f659b00c28f2c54b9860322edff0d8c931e5a6dca0f"
+      },
+      "technical_corrected_expression.npy": {
+        "bytes": 80000128,
+        "sha256": "7cd9a8e5ae09a6aa32ae6bf3818ba469b98aa25d67e1f3739a38c67ceb8ede98"
+      },
+      "phase_kappa.npy": {
+        "bytes": 4128,
+        "sha256": "f19dc99f9d0806f154fb2aefea02ec234a63cff69ba7a2fecee9c516b46fef2c"
+      },
+      "source_mask.npy": {
+        "bytes": 1128,
+        "sha256": "714511b2244f12b001400c7839852fe5542a428e11236cdff88061e635ef9ece"
+      },
+      "true_phase_phase.npy": {
+        "bytes": 4128,
+        "sha256": "22c15f7d5c6851aaaadb5691732ef4e2a1460e06a071100bbcac3b74134bf035"
+      },
+      "cell_ids_sha256": "37bf230dce03335b568f73954012bd1f4a79c4887e76ee4fef710b3c6772778e"
+    },
+    "CT3": {
+      "clockvae_phase.npy": {
+        "bytes": 4128,
+        "sha256": "d2f19513ce252ff9db2e631f7c56910a19cd186242d5da37f4644fcae8662286"
+      },
+      "direct_zt_phase.npy": {
+        "bytes": 4128,
+        "sha256": "822ecc3f25aff05d2e3d354b2963e45b4363fa27b57a08492cad3996d037c41c"
+      },
+      "global_indices.npy": {
+        "bytes": 8128,
+        "sha256": "23bcd8c7644ca06fe36072956a9a66221d237051aed8bbb95a6e8ed80e6ef2e2"
+      },
+      "gene_names.npy": {
+        "bytes": 1120128,
+        "sha256": "0aad35731f95335970a90f659b00c28f2c54b9860322edff0d8c931e5a6dca0f"
+      },
+      "technical_corrected_expression.npy": {
+        "bytes": 80000128,
+        "sha256": "5cf486e601755e37bf5a4ff73614cb4925acaa892b1a7a4a919b54510b1bfd63"
+      },
+      "phase_kappa.npy": {
+        "bytes": 4128,
+        "sha256": "f19dc99f9d0806f154fb2aefea02ec234a63cff69ba7a2fecee9c516b46fef2c"
+      },
+      "source_mask.npy": {
+        "bytes": 1128,
+        "sha256": "714511b2244f12b001400c7839852fe5542a428e11236cdff88061e635ef9ece"
+      },
+      "true_phase_phase.npy": {
+        "bytes": 4128,
+        "sha256": "5411f63f3882b23612c0a6f7c6c3933f32a762e2b5a6f16aa063c6a90df31db0"
+      },
+      "cell_ids_sha256": "6c3f34ed3e3427baff6fd75f84992fab10d895bb6bff2f63111246ba3117a6db"
+    },
+    "CT4": {
+      "clockvae_phase.npy": {
+        "bytes": 4128,
+        "sha256": "0ddc74a3f1011ee013cb555c1ed38aa538aa85be7863989c3bba2eb68de30b19"
+      },
+      "direct_zt_phase.npy": {
+        "bytes": 4128,
+        "sha256": "493ea5cf907503d3d68a56cdc3f7fea542a1d27eed15356d19566577b24b025f"
+      },
+      "global_indices.npy": {
+        "bytes": 8128,
+        "sha256": "042ad3796cd1ffae084bba705480acd55c37819e36391d8d4e893bde50ee4421"
+      },
+      "gene_names.npy": {
+        "bytes": 1120128,
+        "sha256": "0aad35731f95335970a90f659b00c28f2c54b9860322edff0d8c931e5a6dca0f"
+      },
+      "technical_corrected_expression.npy": {
+        "bytes": 80000128,
+        "sha256": "a06ccf028f586ad23c05e14a495357d6c6ceb249f1f4a159fa512671ed05c392"
+      },
+      "phase_kappa.npy": {
+        "bytes": 4128,
+        "sha256": "f19dc99f9d0806f154fb2aefea02ec234a63cff69ba7a2fecee9c516b46fef2c"
+      },
+      "source_mask.npy": {
+        "bytes": 1128,
+        "sha256": "92108e33c86f80afdd4acaf7f1bcda357dddbc64a88639b606c89e0a59522b34"
+      },
+      "true_phase_phase.npy": {
+        "bytes": 4128,
+        "sha256": "70150315e1632ba3290085d2b77ad02d4cb36803c65777318cf632c042752bbe"
+      },
+      "cell_ids_sha256": "316b026c1e51404b21d6347e621cd15109ee494131b8c291b0ebafbc5511e3a1"
+    }
+  },
+  "figure_sources": {
+    "phase_macro_fixed_density.csv": {
+      "bytes": 2903,
+      "sha256": "db89b46c18ac371d6b3be750b913754571b1061ed4d0b842cef4f6154321a3b2"
+    },
+    "phase_fixed_density.csv": {
+      "bytes": 47422,
+      "sha256": "9fc5e4683169d7e533c8fda7d83449cc75a0dabdc381986b65b5532bcf430c4c"
+    },
+    "source_data.csv": {
+      "bytes": 17887,
+      "sha256": "d34e54969c4eb6d9bc10edf7d1796d004e953b67a23c94bed5e1fcd6fa02e13e"
+    }
+  }
+}

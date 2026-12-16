@@ -1,6 +1,9 @@
 # Benchmark figure reproduction
 
-`render_comparison.py` renders the accepted six-method Global and ZT-resolved
+Read the [Simulation 1 RNA axis warning](../README.md) before using the
+historical CircaGRN values. Rendering reproduces the archived tables.
+
+`render_comparison.py` renders the historical six-method Global and ZT-resolved
 tables. `comparison_style.py` contains the shared matrix, radar and sensitivity
 plot implementation. `input_snapshot/` supplies the seven frozen input tables
 and color records. The two JSON contracts in this directory retain the project

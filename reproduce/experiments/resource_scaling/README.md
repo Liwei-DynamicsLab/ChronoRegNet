@@ -23,8 +23,8 @@ so the table provides no between-seed uncertainty estimate.
 | `runtime_derivation.json` | Historical-to-portable source identities and scope of distribution changes |
 | `provenance.json` | Source-table and migration hashes |
 
-The campaign requires the registered Simulation 1 matrices and the separately
-distributed `scaling-training-source.zip` (asset ID `scaling-training-source`).
+The campaign requires the registered Simulation 1 matrices and a local copy of the withdrawn
+archive `scaling-training-source.zip` (asset ID `scaling-training-source`).
 Its size, hash and member identities are registered in `runtime_identity.json`.
 The source is distinct from the current packaged CLI. `runtime_derivation.json`
 retains the historical source identities; portability changes affect comments,
@@ -37,9 +37,8 @@ We prepared the complete nine-file base input locally as
 `resource-scaling-inputs.zip` (asset ID `resource-scaling-inputs`). The local ZIP
 passed identity, extraction and full base-input structural checks. No upload is
 scheduled. Its [asset record](../../data/assets.json) does not supply a remote
-download. The input-fetch command below requires the exact archive to have been
-separately provided at `--output`; it then verifies that local file without a
-network request. The code release retains the generation/preparation scripts,
+download. Both commands below require existing local copies at the
+specified `--output` paths. They verify the files before extracting them. The code release retains the generation/preparation scripts,
 parameters, seed and input identities.
 
 ```sh
@@ -48,7 +47,7 @@ python reproduce/data/fetch.py resource-scaling-inputs --output downloads/resour
 ```
 
 The [data asset index](../../data/README.md) states archive availability and
-authentication. Use `sources/scaling/stage2/run_stage2.py` as `--stage2-runner`
+verification requirements. Use `sources/scaling/stage2/run_stage2.py` as `--stage2-runner`
 and `sources/scaling` as `--project-root`. Every registered source member is
 verified before training; an old source tree is not accepted by silently
 relabeling it.

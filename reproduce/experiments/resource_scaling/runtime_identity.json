@@ -65,7 +65,7 @@
       "sha256": "22c08efd57d13c0d1313eda535838ec6995d68ff3d18c17861a5a2c808640508"
     }
   },
-  "availability": "Reviewed portable source distribution registered separately from the installed package.",
+  "availability": "Historical distribution withdrawn. Verification requires an existing copy.",
   "asset": {
     "asset_id": "scaling-training-source",
     "filename": "scaling-training-source.zip",
@@ -73,15 +73,15 @@
     "sha256": "50137b52d361de37bbbf009748bfad6aa3b812ac616daa0c7ad5ad3b0ff47dc7",
     "unpacked_bytes": 157264,
     "member_count": 19,
-    "url": "https://github.com/Liwei-DynamicsLab/ChronoRegNet/releases/download/submission-data-v1/scaling-training-source.zip",
-    "access_status": "private_repository_authorization_required",
+    "url": null,
+    "access_status": "withdrawn",
     "historical_archive": {
       "bytes": 47655,
       "sha256": "b942acd6b80f465520d6ff03d9b58c354732141bc51cba0bcaf3afa817613c5b",
       "filename": "resource_scaling_runtime.zip"
     },
     "source_derivation": "runtime_derivation.json",
-    "api_url": "https://api.github.com/repos/Liwei-DynamicsLab/ChronoRegNet/releases/assets/816286350",
+    "api_url": null,
     "download_roundtrip": "PASS_SIZE_AND_SHA256"
   }
 }

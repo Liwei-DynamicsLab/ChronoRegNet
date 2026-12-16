@@ -36,24 +36,6 @@
   },
   "original_native_gpu_missingness_preserved": true,
   "hypothetical_preview_used": false,
-  "final_artwork": [
-    {
-      "figure": "Figure S8",
-      "selected_document": "Supporting_Figures.docx",
-      "document_member": "word/media/image10.png",
-      "bytes": 611260,
-      "sha256": "b50a437a75edb65c014170e2481bb71ab20316bca78387523410d3d2debecc98",
-      "embedded_artwork_byte_identity": true
-    },
-    {
-      "figure": "Figure S9",
-      "selected_document": "Supporting_Figures.docx",
-      "document_member": "word/media/image11.png",
-      "bytes": 608131,
-      "sha256": "4892de234fbef9df022c027ddc9ba04f28e6906b24b470c40da5d71c4e512f41",
-      "embedded_artwork_byte_identity": true
-    }
-  ],
   "sources": [
     {
       "source_id": "resource_source_01",
@@ -271,5 +253,38 @@
     "selected_value_matches": 18,
     "scope": "Four Figure S4c records and fourteen Figure S8/S9 records.",
     "raw_trace_recalculation_complete": false
-  }
+  },
+  "historical_artwork": [
+    {
+      "figure": "Figure S8",
+      "selected_document": "Supporting_Figures.docx",
+      "document_member": "word/media/image10.png",
+      "bytes": 611260,
+      "sha256": "b50a437a75edb65c014170e2481bb71ab20316bca78387523410d3d2debecc98",
+      "embedded_artwork_byte_identity": true
+    },
+    {
+      "figure": "Figure S9",
+      "selected_document": "Supporting_Figures.docx",
+      "document_member": "word/media/image11.png",
+      "bytes": 608131,
+      "sha256": "4892de234fbef9df022c027ddc9ba04f28e6906b24b470c40da5d71c4e512f41",
+      "embedded_artwork_byte_identity": true
+    }
+  ],
+  "historical_artwork_note": "Earlier supporting document only. These file identities do not represent the current layout.",
+  "current_artwork": [
+    {
+      "figure": "Figure S8",
+      "document_member": "word/media/image10.png",
+      "sha256": "c91ccf02e165787d4a4728d13f43e84df02d8be289c4ed696d62d9c20a4e8563",
+      "bytes": 904080
+    },
+    {
+      "figure": "Figure S9",
+      "document_member": "word/media/image11.png",
+      "sha256": "f822f6acbe602dc32f166fd9194126eb07cf33038fd4561cc8053d7fbb5481ba",
+      "bytes": 906005
+    }
+  ]
 }

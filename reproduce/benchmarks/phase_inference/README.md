@@ -10,12 +10,11 @@ The training adapters use the registered cohort layout: `data/<cohort>/method_in
 
 ## Recalculate the selected evaluation
 
-We distribute the fixed predictions and their identity records separately as
-`phase-evaluation-records`. This small bundle requires `phase-benchmark-inputs`,
-but does not require trained weights or the four method environments. Both
-bundles have passed an authenticated download and size/SHA-256 check. While
-the repository is private, set `GH_TOKEN` through your environment using an
-account with repository access.
+The original `phase-evaluation-records` and `phase-benchmark-inputs` attachments
+have been withdrawn. We provide [summary and bootstrap tables](../../figures/source_data/phase_benchmark/)
+for inspection. Rescoring requires both archives, but no trained weights. Only
+run the following commands if you already hold the two matching local files.
+The first two steps verify and unpack those files.
 
 From the repository root, use new extraction and output directories:
 

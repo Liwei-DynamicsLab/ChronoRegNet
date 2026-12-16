@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "build>=1"]
+test = ["pytest>=7", "build>=1", "psutil>=5.9"]
 
 [project.scripts]
 chronoregnet = "chronoregnet.cli:main"

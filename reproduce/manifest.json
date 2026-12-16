@@ -1,13 +1,19 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "CODE_FOCUSED_RELEASE_WITH_DOCUMENTED_REPRODUCTION_LIMITS",
   "phase_benchmark": "native_official_zt_calibrated",
-  "grn_benchmark": "selected_six_method_frozen_results",
+  "grn_benchmark": "historical_simulation1_circagrn_rna_axes_transposed",
   "biology": "seed_genes_99_random_seed_42_lambda_reg_0.1",
-  "final_manuscript_additions": [],
+  "final_manuscript_additions": [
+    "S10_phase_input_ablation",
+    "figure2gh_four_concentrations",
+    "calibrated_modality_27",
+    "liver_0_12_and_12_24",
+    "core_clock_and_klf10"
+  ],
   "formal_scientific_fits_rerun": false,
   "selected_scientific_results_replaced": false,
-  "registered_results_independently_recalculated": true,
+  "registered_results_independently_recalculated": false,
   "implemented_additions": [
     "simulation2",
     "simulation3",
@@ -16,8 +22,61 @@
     "modality_ablation"
   ],
   "complete_research_rerun_certified": false,
-  "data_access": "The existing phase-input, phase-evaluation and three training-source archives are retained; all five passed actual authenticated download checks. Larger phase-checkpoint, modality, resource-scaling and simulation archives passed local preparation and are not scheduled for upload. Code release completeness does not require mirroring every large data object; scientific workflows still document their required upstream inputs and generation routes.",
-  "completed_checks": [
+  "data_access": "No archive URLs. Five withdrawn attachments and four local-only records. Use GEO GSE288579, the simulation generators and the listed numerical tables.",
+  "open_gates": [
+    {
+      "id": "input_acquisition_and_generation_guidance",
+      "status": "WORKFLOW_GUIDANCE_REVIEW_REQUIRED",
+      "scope": "The maintained scMultiSim baseline generation entry is included with four small reference-input roles, source provenance, parameters and official reference-provider links. baseline.rds is a generated intermediate and need not be uploaded with its code. The exact acquisition/export chain for the ordered gene and peak lists, matching downstream mappings and remaining prerequisites still requires documentation. A new baseline must receive new identities rather than silently replace frozen inputs. Further external delivery is a separate decision; large GitHub uploads are not a mandatory code-release gate."
+    },
+    {
+      "id": "full_liver_execution",
+      "status": "NOT_RUN_BEYOND_DOCUMENTED_REPLAY",
+      "scope": "Complete raw-matrix reconstruction, full pooled-expression replay, five new epoch-500 GRN fits and the complete database-to-ORA execution have not been rerun through the migrated entries. The execution paths and bounded checks above are implemented; unexecuted long fits are not classified as a directory-migration defect."
+    },
+    {
+      "id": "complete_from_scratch_reproduction",
+      "status": "NOT_CERTIFIED",
+      "scope": "The current workflows have not been used to repeat every full scientific fit. Inspect the panel index and task-specific input requirements."
+    },
+    {
+      "id": "resource_remeasurement_provenance",
+      "status": "MEASURED_SUMMARIES_VERIFIED_RAW_TRACES_NOT_LOCATED",
+      "scope": "All 18 manual supplements used the same benchmark host and methods. Their retained measured-summary values match the selected plotting inputs, and host records identify an NVIDIA RTX A5000. Separate raw sampling logs and per-measurement baseline/timestamp records were not located in the reviewed archives and registered run directories; independent reconstruction from raw traces remains incomplete. Manual launch does not imply a lower measurement-quality category."
+    },
+    {
+      "id": "r_generator_clean_environment",
+      "status": "NOT_RUN",
+      "scope": "Sixteen R sources parsed; 51 harmonic contracts, 14 waveform contracts and all three public identity entries passed. The portable input metadata and serialized-string audit also passed. A new R environment, full large-RDS object contract check and complete scientific generation remain unexecuted."
+    },
+    {
+      "id": "windows_conda_build_wrapper",
+      "status": "DOCUMENTED_HOST_LIMITATION",
+      "scope": "The earlier package artifact and independent installation passed for its historical source snapshot. Its original Windows build wrapper retained exit 1. The new loader is validated by the current wheel, not that old Conda archive; an updated Conda build or unadapted build-wrapper success is not certified."
+    },
+    {
+      "id": "historical_grn_axis_error",
+      "status": "HISTORICAL_ONLY",
+      "scope": "144/144 checked CircaGRN metrics match the transposed Simulation 1 input run. None matches the corrected run within 1e-9. No main benchmark replacement. S10 uses an independent matched subset."
+    }
+  ],
+  "distribution_policy": {
+    "primary_contents": [
+      "code",
+      "environments",
+      "one_synthetic_example",
+      "figure_source_tables",
+      "necessary_configurations"
+    ],
+    "large_asset_upload_scheduled": false,
+    "retain_already_published_assets": false,
+    "public_raw_data": "GEO GSE288579",
+    "project_generated_intermediates": "Generation scripts, parameters, random seeds and SHA-256 records",
+    "additional_external_delivery": "No distribution of raw data, model weights or historical archives."
+  },
+  "panel_index": "figures/README.md",
+  "registration_note": "Prior migration checks apply only to their recorded sources. Past transfer or installation checks do not establish current availability or scientific validity.",
+  "historical_checks": [
     {
       "id": "phase_evaluation_migration",
       "status": "PASS",
@@ -46,7 +105,7 @@
     {
       "id": "phase_input_archive_local_validation",
       "status": "PASS_LOCAL_EXTRACTION_AND_INPUT_CONTRACTS",
-      "scope": "The prepared phase-inputs.zip passed extraction of 95 members, 85 registered input checks and four cohort-manifest checks. Packaged and extracted bytes match. Actual phase-adapter configuration and native loaders also passed all four cohort input contracts and fixed splits without starting training. The separate remote download check verifies delivery of the same archive."
+      "scope": "The prepared phase-inputs.zip passed extraction of 95 members, 85 registered input checks and four cohort-manifest checks. Packaged and extracted bytes match. Actual phase-adapter configuration and native loaders also passed all four cohort input contracts and fixed splits without starting training. The attachment was subsequently withdrawn."
     },
     {
       "id": "portable_training_sources",
@@ -56,12 +115,12 @@
     {
       "id": "independent_conda_installation",
       "status": "PASS_ENGINEERING_SCOPE",
-      "scope": "An earlier noarch archive passed independent installation in a new 148-package CPU environment. Its 53 Python files matched the earlier source snapshot; imports, CLI, numerical checks and the 96-cell example passed, and six images were reviewed. Python 3.11.14 and PyTorch 2.15.0 were used. The original Windows build wrapper retained exit 1; generated tests and independent installation passed separately. This archive predates the dynamic-anchor loader repair and does not validate the current loader or an updated Conda build."
+      "scope": "An earlier noarch archive passed independent installation in a new 148-package CPU environment. Its 53 Python files matched the earlier source snapshot; imports, CLI, numerical checks and the earlier software example passed, and six images were reviewed. Python 3.11.14 and PyTorch 2.15.0 were used. The original Windows build wrapper retained exit 1; generated tests and independent installation passed separately. This archive predates the dynamic-anchor loader repair and does not validate the current loader or an updated Conda build."
     },
     {
       "id": "phase_input_download",
       "status": "PASS_REMOTE_SIZE_SHA256_AND_LOCAL_ARCHIVE_EQUALITY",
-      "scope": "The public downloader completed an actual authenticated network download of phase-inputs.zip from the private release. The 242,793,555-byte file matches both the registered SHA-256 and the locally validated archive. Repository authorization is still required; this input-delivery check does not certify model training."
+      "scope": "The historical 242,793,555-byte phase-inputs.zip passed the size and SHA-256 checks before withdrawal."
     },
     {
       "id": "simulation_prerequisite_transfer",
@@ -94,50 +153,5 @@
       "scope": "The 16-file modality input archive passed unchanged-input identity, extraction and actual campaign checks. The nine-file scaling base passed identity, extraction, full expression finite-value and structural/axis checks. The optional four phase checkpoints passed documented metadata-only derivation and current-loader inference checks. These local preparations are retained; upload is not scheduled and new formal training or resource measurements were not performed."
     }
   ],
-  "open_gates": [
-    {
-      "id": "input_acquisition_and_generation_guidance",
-      "status": "WORKFLOW_GUIDANCE_REVIEW_REQUIRED",
-      "scope": "The maintained scMultiSim baseline generation entry is included with four small reference-input roles, source provenance, parameters and official reference-provider links. baseline.rds is a generated intermediate and need not be uploaded with its code. The exact acquisition/export chain for the ordered gene and peak lists, matching downstream mappings and remaining prerequisites still requires documentation. A new baseline must receive new identities rather than silently replace frozen inputs. Further external delivery is a separate decision; large GitHub uploads are not a mandatory code-release gate."
-    },
-    {
-      "id": "full_liver_execution",
-      "status": "NOT_RUN_BEYOND_DOCUMENTED_REPLAY",
-      "scope": "Complete raw-matrix reconstruction, full pooled-expression replay, five new epoch-500 GRN fits and the complete database-to-ORA execution have not been rerun through the migrated entries. The execution paths and bounded checks above are implemented; unexecuted long fits are not classified as a directory-migration defect."
-    },
-    {
-      "id": "complete_from_scratch_reproduction",
-      "status": "NOT_CERTIFIED",
-      "scope": "Source, fixed-input and stored-result checks close the stated phase, low-kappa and ablation migration-equivalence checks. No identified scientific behavior change requires refitting those selected results for directory migration. Full native-environment installation and new formal fits would be needed for a separate claim of complete from-scratch research reproduction."
-    },
-    {
-      "id": "resource_remeasurement_provenance",
-      "status": "MEASURED_SUMMARIES_VERIFIED_RAW_TRACES_NOT_LOCATED",
-      "scope": "All 18 manual supplements used the same benchmark host and methods. Their retained measured-summary values match the selected plotting inputs, and host records identify an NVIDIA RTX A5000. Separate raw sampling logs and per-measurement baseline/timestamp records were not located in the reviewed archives and registered run directories; independent reconstruction from raw traces remains incomplete. Manual launch does not imply a lower measurement-quality category."
-    },
-    {
-      "id": "r_generator_clean_environment",
-      "status": "NOT_RUN",
-      "scope": "Sixteen R sources parsed; 51 harmonic contracts, 14 waveform contracts and all three public identity entries passed. The portable input metadata and serialized-string audit also passed. A new R environment, full large-RDS object contract check and complete scientific generation remain unexecuted."
-    },
-    {
-      "id": "windows_conda_build_wrapper",
-      "status": "DOCUMENTED_HOST_LIMITATION",
-      "scope": "The earlier package artifact and independent installation passed for its historical source snapshot. Its original Windows build wrapper retained exit 1. The new loader is validated by the current wheel, not that old Conda archive; an updated Conda build or unadapted build-wrapper success is not certified."
-    }
-  ],
-  "distribution_policy": {
-    "primary_contents": [
-      "code",
-      "environments",
-      "small_examples",
-      "figure_source_tables",
-      "necessary_configurations"
-    ],
-    "large_asset_upload_scheduled": false,
-    "retain_already_published_assets": true,
-    "public_raw_data": "Upstream accessions and acquisition instructions",
-    "project_generated_intermediates": "Generation scripts, parameters, random seeds and SHA-256 records",
-    "additional_external_delivery": "Decided separately if needed; local preparation is not a promised download"
-  }
+  "recalculation_scope": "Only the task-specific checks listed in the respective READMEs apply. No claim of a complete independent recalculation."
 }

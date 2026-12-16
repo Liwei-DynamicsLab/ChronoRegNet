@@ -48,6 +48,14 @@ def load_backgrounds(skeleton_root: Path) -> tuple[dict[str, dict[str, set[str]]
             )
     return backgrounds, pd.DataFrame(rows)
 
+def peak_modes(hours) -> np.ndarray:
+    """Assign peaks on the unshifted ZT-anchored phase axis."""
+    hours = np.asarray(hours, dtype=float)
+    if not np.all(np.isfinite(hours) & (hours >= 0) & (hours < 24)):
+        raise ValueError("Peak phase must be finite and in [0,24)")
+    return np.where(hours < 12, MODES[0], MODES[1])
+
+
 def prepare_edges(edge_path: Path) -> pd.DataFrame:
     edges = pd.read_csv(edge_path)
     required = {
@@ -60,11 +68,8 @@ def prepare_edges(edge_path: Path) -> pd.DataFrame:
     missing = sorted(required - set(edges.columns))
     if missing:
         raise RuntimeError(f"edge table lacks required columns: {missing}")
-    edges["mode"] = np.where(
-        (edges["abs_peak_zt_h"] >= 8.0) & (edges["abs_peak_zt_h"] < 20.0),
-        "Light dominant",
-        "Dark dominant",
-    )
+    # ORA uses the exported grid maximum. The TF display uses analytic extrema.
+    edges["mode"] = peak_modes(edges["abs_peak_zt_h"])
     if set(edges["mode"]) != set(MODES):
         raise RuntimeError("both peak-time modes must be represented")
     return edges

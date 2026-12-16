@@ -1,53 +1,26 @@
-# Reproduction scope
+# What can I reproduce?
 
-We distinguish four checks:
+| Check | Evidence | Limits |
+| --- | --- | --- |
+| Installation | [Install guide](../INSTALL.md), [CPU dependencies](../envs/constraints-cpu.txt), CLI help and tests | Separate tools and reference files are needed for motif analysis and comparator methods. |
+| Software workflow | [One synthetic dataset](../examples/tiny_multiome/README.md), generated on demand | Short training and a toy skeleton exercise the interfaces. Use the paper protocols for scientific evaluation. |
+| Figure rendering | [Panel index](../reproduce/figures/README.md) and [plotting recipes](../visualization/README.md) | A table can support a plot without providing the observations or models behind it. The reusable recipes illustrate chart types. |
+| Recalculation | [Experiment protocols](../reproduce/README.md) and [input identities](../reproduce/data/README.md) | Some checks require frozen predictions, individual input objects or fitted weights outside this repository. |
+| New fits | [Simulation](../reproduce/simulation/README.md) and [liver workflow](../reproduce/liver/README.md) | We have not certified a complete rerun of all scientific experiments from a clean checkout. |
 
-1. **Installation:** build and import the package, resolve dependencies and expose the commands.
-2. **Small-data execution:** train and query a reduced fixture through the implemented interfaces.
-3. **Figure regeneration:** redraw a figure from its recorded numerical source table.
-4. **Scientific reproduction:** obtain the registered inputs, run the selected preprocessing and fits, then compare the resulting metrics and figures.
+## Run the software and reproduction tests
 
-A passed earlier check does not establish a later one. The repository's automated checks and example output describe their own scope; the [reproduction manifest](../reproduce/manifest.json) records paper experiment availability.
+After installing the CPU version of PyTorch as described in the [environment guide](../envs/README.md), run the commands below from the repository root. The test extra includes `psutil` for the process profiler. The extended suite uses `prepend` so standalone benchmark scripts can import their neighboring modules.
 
-## Verified software scope
+```sh
+python -m pip install -c envs/constraints-cpu.txt ".[test]"
+python -m pytest --import-mode=prepend tests reproduce
+```
 
-We built a wheel, installed it without editable source links in an isolated Python 3.11.4 environment with PyTorch 2.6.0+cpu, and ran the small paired-input example from a working directory outside the repository. The run completed ClockVAE training and inference, posterior-based pooling, observation preparation, four cell-type network fits and continuous-edge export. All six diagnostic images were opened and reviewed.
+## Before comparing results
 
-The example uses two training epochs and deliberately reduced dimensions and transport settings. Its phase estimates do not establish scientific accuracy. The CPU dependency set is recorded in [envs](../envs/README.md).
-
-After repairing restoration of checkpoint-specific anchor buffers, we built a new wheel and installed it into an isolated target using the existing validated dependencies. All 54 installed package files matched that source snapshot. Eight original/portable checkpoint loads and four groups of eight real validation cells passed strict state and prediction comparisons, including the inference entry point. The source-tree suite and the independently installed wheel suite each passed 136 tests and 108 subchecks, with one documented skip. This is not a new dependency solve or a new scientific fit.
-
-We separately completed bounded CUDA inference and four-unit GRN execution on an invented 96-cell fixture, an external motif-adapter test using invented DNA and a motif, and a two-refit bootstrap test. These checks establish that those execution paths work on the tested inputs. They do not establish biological confidence, full-genome motif processing, CPU/GPU trajectory equivalence, or complete reproduction of the manuscript.
-
-An earlier Conda archive passed independent installation in a new 148-package CPU environment with Python 3.11.14 and PyTorch 2.15.0. Its 53 Python files matched the earlier source snapshot; imports, CLI, numerical checks and the small example passed, and six images were reviewed. That archive predates the checkpoint-loader repair and does not validate the current loader. Its original Windows build wrapper retained exit 1 because of host activation/sandbox issues; generated tests and independent installation passed separately. We do not claim an unadapted Windows build success or an updated Conda archive. See [environment validation](../envs/VALIDATION.md).
-
-## Migration and selected-result checks
-
-We check scientific computations separately from file movement and installation. The following results concern the selected sources and stored outputs; we did not repeat the formal training runs or replace their accepted results.
-
-| Scope | Completed checks | Limit |
-|---|---|---|
-| Phase benchmark | The migrated evaluation command passed 1,219 checks and reproduced eight registered CSVs byte-for-byte from the frozen predictions. Native fitting functions are unchanged; the Julia CYCLOPS entry is byte-identical. | No new comparator fit or figure was generated by this evaluation replay. |
-| Low-concentration phase comparison | Source/default comparisons, three fixed-input forward cases, a historical checkpoint replay on eight validation cells, and recalculation of 40 stored-prediction summaries passed. | We did not repeat full training trajectories. |
-| Modality ablation | Fourteen instrumented-source identities were verified. Recalculation covered 18 design rows representing 15 unique fits; the registered metrics agree within the declared CSV-roundtrip tolerance. | The frozen instrumented training source remains required; the generic trainer is not a substitute. |
-| Liver application | Preparation, inference, pooling, Stage2 and ORA entries are available. Ten contract/entry-point tests, 15 numerical-kernel comparisons and real-input checks passed. We completed inference for 20,753 cells, exact replay of registered KNN/pooled-latent arrays from their accepted inputs, reconstruction of 152,428 target/endpoint memberships, and independent recalculation of 439,620 ORA rows across 240 within-query BH groups. | This is a bounded replay and numerical audit, not a new raw-data-to-five-cell-type fit. The full pooled-expression sum and complete database-to-ORA execution were not repeated. |
-
-The liver CPU inference was close to the selected GPU export but not bitwise identical: its maximum phase difference was about `2.86e-6` radians. Forty-four cells changed one member of their 30-neighbour set. We retain the registered original predictions, KNN arrays and Stage2 inputs. The diagnostic CPU output does not silently become a new scientific result. See the [liver workflow](../reproduce/liver/README.md) for the numerical bounds, input contracts and actual execution limits.
-
-These checks close the stated migration-equivalence checks without requiring all selected models to be retrained. We found no scientific behavior change in the reviewed phase, low-concentration and ablation paths that requires refitting to preserve their selected results. A claim of complete from-scratch research reproduction would additionally require available external assets, validated native environments and execution of the full scientific workflows.
-
-## Manuscript scope
-
-The selected submission contains Figures 1–4 and S1–S9. The primary phase comparison uses the official Tempo, Cyclum and Julia CYCLOPS routes with a common training-ZT calibration. The GRN comparison covers three simulations. The selected liver analysis uses the 99-seed-gene panel and the matched five-cell-type network fits. Source records must follow those selections; an older package snapshot is not interchangeable with a newer paper execution.
-
-Figures S8 and S9 each summarize five available methods for Global inference and six for ZT-resolved inference. Missing Global outputs are not performance measurements and are excluded from ranks and averages. A completed ZT result does not establish a completed Global result for the same method.
-
-The [resource source tables](../reproduce/figures/source_data/manuscript_resources/README.md) distinguish original recorded profiles from six measured GPU supplements and twelve measured ZT timing/RAM supplements. We acquired these supplements manually on the same benchmark host using the same methods; retained host records identify an NVIDIA RTX A5000. All 18 summary values match the selected plotting inputs. Separate raw sampling logs and per-measurement baseline/timestamp records have not been located in the reviewed archives and registered run directories, so reconstruction from raw traces remains incomplete. Manual and automated launch are not different measurement-quality categories. We preserve the summary records' provenance without relabelling them as raw logs.
-
-Our code-focused release keeps environments, small examples, figure source tables and configurations in GitHub. The phase-input archive, selected phase-evaluation records and three portable training-source archives remain available and passed actual authenticated download checks. The phase evaluation reproduced eight registered CSVs after 1,219 checks.
-
-Large checkpoint, modality, simulation and resource-scaling archives are retained locally with completed preparation checks; no upload is scheduled. The modality campaign consumer and complete nine-file scaling base passed their bounded input checks. For simulation inputs, we audited serialized strings without loading the large matrices, derived three metadata files, and verified all three public R identity entries. Scientific settings and canonical source binding were preserved. Entry regression, 51 small harmonic contracts and 14 waveform contracts passed; full large-object checks and scientific generation were not executed.
-
-Full scientific reproduction still needs the appropriate data. We document public accessions and acquisition steps for upstream data, and generation scripts, parameters, seeds and hashes for project-generated intermediates. Required baseline objects are not claimed to arise automatically from the downstream generator. We provide a separate upstream [scMultiSim baseline entry](../reproduce/simulation/baseline/README.md), with its four reference inputs and source identities; new outputs require matching downstream objects and a new run registration. Any further external delivery will be decided separately. Not uploading a large archive is not a failure of the code release; an unavailable required input must still be identified honestly when describing a runnable scientific workflow. See the [data index](../reproduce/data/README.md) and reproduction manifest for these distinct scopes.
-
-Some generic software entries and the exact frozen paper adapters have different input preparation requirements. Use the task-specific reproduction instructions for scientific reruns. The archived encoder-state example redraws precomputed UMAP coordinates and does not refit an encoder or recompute UMAP.
+- Record the Git commit, input checksums, ordered cell and feature IDs, random seeds and environment. Start with an empty output directory when changing the input orientation or model settings.
+- Review the [known Simulation 1 issue](../reproduce/benchmarks/grn_inference/README.md). The archived CircaGRN scores in Figures 3 and S4 use historical inputs. We keep the [corrected phase-input experiment](../reproduce/experiments/phase_input_ablation/README.md) separate.
+- Distinguish the [calibrated modality comparison](../reproduce/experiments/modality_ablation/README.md) from the uncalibrated records. For [sampling ZT](../reproduce/experiments/sample_zt_comparison/README.md) distinguish the four manuscript points from the wider scan.
+- Read the [resource notes](../reproduce/figures/source_data/manuscript_resources/README.md) before interpreting runtime or memory. CPU-only GPU entries are unavailable. We exclude missing values from numerical comparisons.
+- The [manifest](../reproduce/manifest.json) preserves earlier verification results with their original scope, including checks of archives that have since been withdrawn. See [current data availability](data_availability.md).

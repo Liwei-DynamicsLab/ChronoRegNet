@@ -33,6 +33,8 @@ Softplus decoders output nonnegative reconstruction values. Keep encoder normali
 
 Pooling requires original RNA counts, inferred phase, concentration and the same cell IDs. Pools remain within the configured cell-type and condition groups. `k` counts neighbors excluding the center, giving `k + 1` members. Retain neighbor indices, raw count sums and circular summaries; these are inputs to downstream identity checks.
 
+For a square count array the shape cannot tell us which axis contains cells. See [orientation and cell totals](tutorials/pooling_and_skeleton.md#circular-pooling) before pooling.
+
 ## Candidate skeleton
 
 A candidate network has an explicit TF axis, target-gene axis and candidate support. Motif construction additionally uses peaks, genome coordinates, motifs and peak–gene links. A precomputed skeleton is valid only with its registered axes and provenance.
@@ -41,4 +43,4 @@ A candidate network has an explicit TF axis, target-gene axis and candidate supp
 
 The runner consumes pooled expression, gene names, phase and concentration, cell type, pre-jitter log library size, cell IDs, the skeleton and the transfer manifest. Optional covariates must be registered on the same cell axis. The manifest records file sizes and SHA-256 identities and links the pooling-neighbor record. Refer to `chronoregnet grn check --help` for the installed flags.
 
-Large datasets and trained models are acquired through the [data records](../reproduce/data/README.md), not inferred from example filenames. Historical checkpoints may contain Python configuration objects; use checkpoints with known provenance and the documented compatibility loader.
+The [data records](../reproduce/data/README.md) identify historical inputs and weights for local verification. Historical checkpoints may contain Python configuration objects; use checkpoints with known provenance and the documented compatibility loader.
