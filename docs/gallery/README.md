@@ -1,6 +1,6 @@
 # Gallery
 
-See [Figures from the study](../../README.md#figures-from-the-study) for the original manuscript panels. Here we show how to adapt the plots to your own data.
+See [Reading the outputs](../../README.md#reading-the-outputs) for the original manuscript panels. Here we show how to adapt the plots to your own data.
 
 We render these views from numerical study tables using our [16 CSV plotting recipes](../../visualization/README.md). They illustrate how to read the outputs, independently of the 1,000-cell software example. Run the commands from the repository root with the [core environment](../../INSTALL.md) or the [plotting requirements](../../visualization/requirements.txt). Choose a new output prefix for each run.
 

@@ -120,6 +120,191 @@
       ]
     },
     {
+      "file": "figure_2a_predicted_phase.png",
+      "bytes": 49411,
+      "sha256": "446201676049e8af5f97c6b6c425d9a7efa87ce9a5c47c6aee052ca33837aec8",
+      "output_size": [
+        250,
+        285
+      ],
+      "operation": "Original manuscript regions at native resolution",
+      "source_document": "Manuscript.docx",
+      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
+      "source_member": "word/media/image3.png",
+      "source_sha256": "c1f4510e902aa7e40b952c7621d1ab7b2cbafbeb42d23b51168058de51abba4c",
+      "figure": "Figure 2a",
+      "regions": [
+        {
+          "label": "Joint encoder, predicted phase",
+          "source_xyxy": [
+            1305,
+            55,
+            1555,
+            340
+          ],
+          "destination_xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "figure_2a_phase_key.png",
+      "bytes": 12891,
+      "sha256": "6ef175cde15e034976445509383d7b784d8790f0bb2ba8e9e8fe160746a78f3e",
+      "output_size": [
+        1530,
+        126
+      ],
+      "operation": "Original manuscript regions at native resolution",
+      "source_document": "Manuscript.docx",
+      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
+      "source_member": "word/media/image3.png",
+      "source_sha256": "c1f4510e902aa7e40b952c7621d1ab7b2cbafbeb42d23b51168058de51abba4c",
+      "figure": "Figure 2a",
+      "regions": [
+        {
+          "label": "Shared phase scale",
+          "source_xyxy": [
+            20,
+            340,
+            1550,
+            466
+          ],
+          "destination_xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "figure_4d.png",
+      "bytes": 181667,
+      "sha256": "6f25a62b245312d2960547a5e5576f7bee04f9bcbedf8e74283e7f07daeb49ec",
+      "output_size": [
+        758,
+        1394
+      ],
+      "operation": "Original manuscript regions at native resolution",
+      "source_document": "Manuscript.docx",
+      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
+      "source_member": "word/media/image5.png",
+      "source_sha256": "190960a1a6e752e3061ee7c589e7015698ccb5320e257f41ff22eca2390301f4",
+      "figure": "Figure 4d",
+      "regions": [
+        {
+          "label": "Signed weights",
+          "source_xyxy": [
+            912,
+            883,
+            1562,
+            2120
+          ],
+          "destination_xy": [
+            54,
+            0
+          ]
+        },
+        {
+          "label": "Dark-dominant edge key",
+          "source_xyxy": [
+            920,
+            2825,
+            1300,
+            2882
+          ],
+          "destination_xy": [
+            189,
+            1237
+          ]
+        },
+        {
+          "label": "Shared weight scale",
+          "source_xyxy": [
+            1320,
+            2825,
+            2063,
+            2925
+          ],
+          "destination_xy": [
+            8,
+            1294
+          ]
+        }
+      ]
+    },
+    {
+      "file": "figure_4e.png",
+      "bytes": 134448,
+      "sha256": "52996cec6586266a933d8dff0162e36211b64d468ab81741a0064eb1d7edcef3",
+      "output_size": [
+        1100,
+        713
+      ],
+      "operation": "Original manuscript regions at native resolution",
+      "source_document": "Manuscript.docx",
+      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
+      "source_member": "word/media/image5.png",
+      "source_sha256": "190960a1a6e752e3061ee7c589e7015698ccb5320e257f41ff22eca2390301f4",
+      "figure": "Figure 4e",
+      "regions": [
+        {
+          "label": "ZT6",
+          "source_xyxy": [
+            1562,
+            913,
+            2103,
+            1352
+          ],
+          "destination_xy": [
+            14,
+            18
+          ]
+        },
+        {
+          "label": "ZT18",
+          "source_xyxy": [
+            1562,
+            1351,
+            2103,
+            1790
+          ],
+          "destination_xy": [
+            555,
+            18
+          ]
+        },
+        {
+          "label": "TF program strength key",
+          "source_xyxy": [
+            1562,
+            1790,
+            2103,
+            1923
+          ],
+          "destination_xy": [
+            14,
+            475
+          ]
+        },
+        {
+          "label": "Edge key",
+          "source_xyxy": [
+            1562,
+            1923,
+            2103,
+            2150
+          ],
+          "destination_xy": [
+            555,
+            467
+          ]
+        }
+      ]
+    },
+    {
       "file": "encoder_states.png",
       "bytes": 2075607,
       "sha256": "a94bfaeacc45809f0657a7cb8a2fc18011de063de92ba7edbf72c49753854cca",

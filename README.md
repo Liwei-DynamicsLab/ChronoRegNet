@@ -54,21 +54,20 @@ python examples/tiny_multiome/generate.py --output results/example_inputs --seed
 
 [Walkthrough and output files](docs/quickstart.md) · [Paired or RNA-only input](docs/input_formats.md) · [Commands](docs/cli.md) · [Configuration](docs/configuration.md)
 
-## Figures from the study
+## Reading the outputs
 
-**Figure 2a · How ClockVAE represents circadian phase.** We follow the same 20,000 simulated cells from the RNA and ATAC inputs through the two encoders. The joint embedding shows true and predicted phase side by side. The last two views show absolute circular error and latent concentration.
+We show selected views from [Figure 2a](docs/images/figure_2a.png) and [Figure 4d–e](docs/images/figure_4de.png). Select a column heading for the data and plotting commands, or open [the complete Figure 4](docs/images/liver_dynamics.png).
 
-![Figure 2a. UMAP views of RNA, ATAC and joint encoder states with phase and diagnostic color scales](docs/images/figure_2a.png)
+| [Cellular phase](docs/gallery/README.md#cellular-phase) | [Continuous weights](docs/gallery/README.md#continuous-weights) |
+| :--- | :--- |
+| [<img src="docs/images/figure_2a_predicted_phase.png" width="420" alt="Figure 2a. Joint ClockVAE embedding colored by predicted phase"><br><img src="docs/images/figure_2a_phase_key.png" width="420" alt="Circadian phase from 0 to 24 hours">](docs/images/figure_2a.png) | [<img src="docs/images/figure_4d.png" width="280" alt="Figure 4d. Signed weights for 30 TF–target pairs in Hep.PV">](docs/images/figure_4d.png) |
+| Color marks predicted phase in the simulated cells. The two ends of the color scale meet at midnight. | In periportal hepatocytes (Hep.PV), red and blue show positive and negative weights. We scale each row independently. |
 
-**Figure 4d–e · Regulatory dynamics in mouse liver.** In periportal hepatocytes (Hep.PV), we trace 30 TF–target relationships across the day and compare the same subnetwork at phases corresponding to ZT6 and ZT18.
+[![Figure 4e. The same Hep.PV subnetwork at phases corresponding to ZT6 and ZT18](docs/images/figure_4e.png)](docs/images/figure_4e.png)
 
-<p align="center">
-  <img src="docs/images/figure_4de.png" width="620" alt="Figure 4d and 4e. Heatmap of signed weights alongside the Hep.PV network at ZT6 and ZT18">
-</p>
+**Hep.PV at 6 and 18 h.** We hold the nodes fixed so you can follow the same connections across phases. The fitted weight for Klf10 → Ppm1j changes from positive (red) to negative (blue). Gray arrows show connections without displaying their weights.
 
-Follow **Klf10 → Ppm1j** across the ninth row of the heatmap and the two network views. Its fitted weight changes from positive at ZT6 (red) to negative at ZT18 (blue). We scale each heatmap row by its largest absolute weight. Gray arrows show connections whose weights are omitted from the network view.
-
-[Full Figure 4](docs/images/liver_dynamics.png) · [Figure sources](reproduce/figures/README.md) · [Plotting gallery](docs/gallery/README.md) · [Plot your own CSV files](visualization/README.md)
+[Explore the Gallery](docs/gallery/README.md) · [Plot your own CSV files](visualization/README.md)
 
 ## Paper reproduction and data
 
