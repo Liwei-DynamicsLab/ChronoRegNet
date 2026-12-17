@@ -1,6 +1,9 @@
 # ChronoRegNet
 
-<img src="docs/images/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="142">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/chronoregnet-logo-dark.png">
+  <img src="docs/images/chronoregnet-logo.png" alt="ChronoRegNet logo" align="right" width="142">
+</picture>
 
 **How does the influence of a transcription factor change over the course of a day?** We developed ChronoRegNet to trace regulatory relationships along a continuous 24-hour clock in single-cell multiomics.
 
@@ -51,20 +54,21 @@ python examples/tiny_multiome/generate.py --output results/example_inputs --seed
 
 [Walkthrough and output files](docs/quickstart.md) · [Paired or RNA-only input](docs/input_formats.md) · [Commands](docs/cli.md) · [Configuration](docs/configuration.md)
 
-## Reading the outputs
+## Figures from the study
 
-We redrew three examples from the study tables to demonstrate the plotting scripts. Select a plot for the data and command, or open [Figure 4 as it appears in the manuscript](docs/images/liver_dynamics.png).
+**Figure 2a · How ClockVAE represents circadian phase.** We follow the same 20,000 simulated cells from the RNA and ATAC inputs through the two encoders. The joint embedding shows true and predicted phase side by side. The last two views show absolute circular error and latent concentration.
 
-| [Cellular phase](docs/gallery/README.md#cellular-phase) | [Continuous weights](docs/gallery/README.md#continuous-weights) |
-| :--- | :--- |
-| [![UMAP of joint ClockVAE encoder states colored by phase](docs/images/phase_embedding.png)](docs/gallery/README.md#cellular-phase) | [![Phase profiles of 30 signed TF–target weights in Hep.PV](docs/images/dynamics_heatmap.png)](docs/gallery/README.md#continuous-weights) |
-| Color marks predicted phase in the simulated cells. The two ends of the color scale meet at midnight. | In periportal hepatocytes (Hep.PV), red and blue show positive and negative weights. We scale each row independently. |
+![Figure 2a. UMAP views of RNA, ATAC and joint encoder states with phase and diagnostic color scales](docs/images/figure_2a.png)
 
-[![The same Hep.PV subnetwork at phases 6 and 18 hours](docs/images/dynamics_network.png)](docs/gallery/README.md#two-network-snapshots)
+**Figure 4d–e · Regulatory dynamics in mouse liver.** In periportal hepatocytes (Hep.PV), we trace 30 TF–target relationships across the day and compare the same subnetwork at phases corresponding to ZT6 and ZT18.
 
-**Hep.PV at 6 and 18 h.** We hold the nodes fixed so changes in arrow color and width show how sign and magnitude vary with phase.
+<p align="center">
+  <img src="docs/images/figure_4de.png" width="620" alt="Figure 4d and 4e. Heatmap of signed weights alongside the Hep.PV network at ZT6 and ZT18">
+</p>
 
-[Explore the Gallery](docs/gallery/README.md) · [Plot your own CSV files](visualization/README.md)
+Follow **Klf10 → Ppm1j** across the ninth row of the heatmap and the two network views. Its fitted weight changes from positive at ZT6 (red) to negative at ZT18 (blue). We scale each heatmap row by its largest absolute weight. Gray arrows show connections whose weights are omitted from the network view.
+
+[Full Figure 4](docs/images/liver_dynamics.png) · [Figure sources](reproduce/figures/README.md) · [Plotting gallery](docs/gallery/README.md) · [Plot your own CSV files](visualization/README.md)
 
 ## Paper reproduction and data
 

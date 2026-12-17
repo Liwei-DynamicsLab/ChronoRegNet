@@ -2,27 +2,29 @@
   "images": [
     {
       "file": "chronoregnet-logo.png",
-      "bytes": 106903,
-      "sha256": "44ad0df6426ecc00f331012cc64772ac970c0fdef089a7478ff4a1e16f4d9be1",
-      "operation": "White-background TIFF to PNG; remove blank margins with 4 percent padding; aspect-preserving Lanczos downsampling; no redesign or recoloring.",
-      "source": "author-selected replacement logo",
-      "source_file": "diagram_editable_16x9_02.tif",
-      "source_bytes": 132693594,
-      "source_sha256": "fb4e13c74be1ffa4591594f034a04ad586b474bc82226e9001bace8bcc17233c",
-      "source_size": [
-        7679,
-        4320
-      ],
-      "crop_bbox": [
-        1891,
-        7,
-        5824,
-        4309
-      ],
+      "bytes": 45946,
+      "sha256": "415280408da6f146132298fc6d72d0ebe045fe9323045f78e40120b8b03fa728",
       "output_size": [
-        768,
-        840
-      ]
+        1024,
+        1024
+      ],
+      "operation": "Unchanged artwork",
+      "source": "ChronoRegNet phase waveform logo, design A (light theme)",
+      "source_file": "ChronoRegNet_A_light.png",
+      "source_sha256": "415280408da6f146132298fc6d72d0ebe045fe9323045f78e40120b8b03fa728"
+    },
+    {
+      "file": "chronoregnet-logo-dark.png",
+      "bytes": 44963,
+      "sha256": "333b50d38bf46f428d8719a0db896de9fcd5fbc0011df82fb71c3714884761d4",
+      "output_size": [
+        1024,
+        1024
+      ],
+      "operation": "Unchanged artwork",
+      "source": "ChronoRegNet phase waveform logo, design A (dark theme)",
+      "source_file": "ChronoRegNet_A_dark.png",
+      "source_sha256": "333b50d38bf46f428d8719a0db896de9fcd5fbc0011df82fb71c3714884761d4"
     },
     {
       "file": "figure_1_workflow.png",
@@ -43,6 +45,79 @@
       "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
       "source_member": "word/media/image5.png",
       "figure": "Figure 4"
+    },
+    {
+      "file": "figure_2a.png",
+      "bytes": 367726,
+      "sha256": "d037db96c9b2ed41f63c92d94a3dec9e8bb78ee3be5981ed5a98c20c61e17ef2",
+      "output_size": [
+        2103,
+        466
+      ],
+      "operation": "Original panel extraction at native resolution",
+      "source_document": "Manuscript.docx",
+      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
+      "source_member": "word/media/image3.png",
+      "source_sha256": "c1f4510e902aa7e40b952c7621d1ab7b2cbafbeb42d23b51168058de51abba4c",
+      "figure": "Figure 2a",
+      "regions": [
+        {
+          "label": "a",
+          "source_xyxy": [
+            0,
+            0,
+            2103,
+            466
+          ],
+          "destination_xy": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "figure_4de.png",
+      "bytes": 336933,
+      "sha256": "729cde20a139858bb272110d370d095097d8a8cc848911ff06caf5fbdfca9720",
+      "output_size": [
+        1213,
+        1413
+      ],
+      "operation": "Original panel extraction at native resolution",
+      "source_document": "Manuscript.docx",
+      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
+      "source_member": "word/media/image5.png",
+      "source_sha256": "190960a1a6e752e3061ee7c589e7015698ccb5320e257f41ff22eca2390301f4",
+      "figure": "Figure 4d–e",
+      "regions": [
+        {
+          "label": "d and e",
+          "source_xyxy": [
+            912,
+            883,
+            2103,
+            2170
+          ],
+          "destination_xy": [
+            22,
+            0
+          ]
+        },
+        {
+          "label": "Shared heatmap legend",
+          "source_xyxy": [
+            912,
+            2820,
+            2103,
+            2946
+          ],
+          "destination_xy": [
+            22,
+            1287
+          ]
+        }
+      ]
     },
     {
       "file": "encoder_states.png",
@@ -91,5 +166,6 @@
       ]
     }
   ],
-  "scope": "Display files. Figure 1 and Figure 4 match the manuscript artwork. The three recipe views are separate renderings from reported estimates."
+  "scope": "The homepage uses manuscript artwork. The Gallery illustrates reusable plotting recipes with separate renderings of the study tables.",
+  "region_coordinates": "Pixel coordinates start at the upper left. Source rectangles exclude the right and bottom boundaries. Destination offsets place the original pixels on a white background."
 }
