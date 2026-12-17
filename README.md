@@ -17,7 +17,7 @@
 
 **CircaGRN** fits a periodic weight for each candidate transcription factor (TF)–target pair. We can trace a relationship through the cycle and compare the same network at any two phases, including times between samples. These inferred weights describe model predictions and require biological validation.
 
-![Figure 1. Paired inputs, phase estimation and circular pooling, chromatin-supported candidates and continuous edge weights](docs/images/figure_1_workflow.png)
+![Paired inputs, phase estimation and circular pooling, chromatin-supported candidates and continuous edge weights](docs/images/workflow.png)
 
 ## Installation
 
@@ -56,16 +56,36 @@ python examples/tiny_multiome/generate.py --output results/example_inputs --seed
 
 ## Reading the outputs
 
-We show selected views from [Figure 2a](docs/images/figure_2a.png) and [Figure 4d–e](docs/images/figure_4de.png). Select a column heading for the data and plotting commands, or open [the complete Figure 4](docs/images/liver_dynamics.png).
+Select an image to enlarge it or a heading to explore the source tables and plotting commands.
 
-| [Cellular phase](docs/gallery/README.md#cellular-phase) | [Continuous weights](docs/gallery/README.md#continuous-weights) |
-| :--- | :--- |
-| [<img src="docs/images/figure_2a_predicted_phase.png" width="420" alt="Figure 2a. Joint ClockVAE embedding colored by predicted phase"><br><img src="docs/images/figure_2a_phase_key.png" width="420" alt="Circadian phase from 0 to 24 hours">](docs/images/figure_2a.png) | [<img src="docs/images/figure_4d.png" width="280" alt="Figure 4d. Signed weights for 30 TF–target pairs in Hep.PV">](docs/images/figure_4d.png) |
-| Color marks predicted phase in the simulated cells. The two ends of the color scale meet at midnight. | In periportal hepatocytes (Hep.PV), red and blue show positive and negative weights. We scale each row independently. |
-
-[![Figure 4e. The same Hep.PV subnetwork at phases corresponding to ZT6 and ZT18](docs/images/figure_4e.png)](docs/images/figure_4e.png)
-
-**Hep.PV at 6 and 18 h.** We hold the nodes fixed so you can follow the same connections across phases. The fitted weight for Klf10 → Ppm1j changes from positive (red) to negative (blue). Gray arrows show connections without displaying their weights.
+<table>
+  <thead>
+    <tr>
+      <th width="39%"><a href="docs/gallery/README.md#cellular-phase">Cellular phase</a></th>
+      <th width="32%"><a href="docs/gallery/README.md#continuous-weights">Continuous weights</a></th>
+      <th width="29%"><a href="docs/gallery/README.md#two-network-snapshots">Network snapshots</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" valign="middle">
+        <a href="docs/images/figure_2a_predicted_phase.png"><img src="docs/images/figure_2a_predicted_phase.png" alt="Joint ClockVAE embedding of 20,000 simulated cells colored by phase" width="100%"></a><br>
+        <a href="docs/images/figure_2a_phase_key.png"><img src="docs/images/figure_2a_phase_key.png" alt="Circadian phase from 0 to 24 hours" width="100%"></a>
+      </td>
+      <td align="center" valign="middle">
+        <a href="docs/images/figure_4d.png"><img src="docs/images/figure_4d.png" alt="Signed weights of 30 TF–target pairs in periportal hepatocytes" width="100%"></a>
+      </td>
+      <td align="center" valign="middle">
+        <a href="docs/images/figure_4e.png"><img src="docs/images/figure_4e.png" alt="The same Hep.PV network at ZT6 above and ZT18 below" width="100%"></a>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top">Each dot represents one simulated cell. Color follows the phase that ClockVAE predicts around the 24-hour cycle.</td>
+      <td valign="top">In periportal hepatocytes (Hep.PV), we scale each TF–target pair by its peak absolute weight. Red is positive and blue is negative.</td>
+      <td valign="top">Follow Klf10 → Ppm1j. Its fitted weight is positive at ZT6 and negative at ZT18. Gray arrows show connections without their weights.</td>
+    </tr>
+  </tbody>
+</table>
 
 [Explore the Gallery](docs/gallery/README.md) · [Plot your own CSV files](visualization/README.md)
 

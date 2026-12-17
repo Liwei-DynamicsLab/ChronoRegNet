@@ -37,6 +37,45 @@
       "figure": "Figure 1"
     },
     {
+      "file": "workflow.png",
+      "bytes": 711400,
+      "sha256": "0bdf1fcc84e3c49695fa365ee9a78e4c154ece0ac05378f8ce79013f012aae30",
+      "output_size": [
+        2103,
+        1876
+      ],
+      "figure": "Figure 1",
+      "operation": "Omit the four panel letters for the homepage. All other pixels match the original.",
+      "source": "docs/images/figure_1_workflow.png",
+      "source_sha256": "5762142eb5a9b2645dedae81a60fa2f0169d35e65d14f243665ed8d68209ae56",
+      "omitted_xyxy": [
+        [
+          24,
+          28,
+          54,
+          70
+        ],
+        [
+          836,
+          28,
+          868,
+          70
+        ],
+        [
+          24,
+          908,
+          54,
+          950
+        ],
+        [
+          836,
+          908,
+          868,
+          950
+        ]
+      ]
+    },
+    {
       "file": "liver_dynamics.png",
       "bytes": 1251841,
       "sha256": "190960a1a6e752e3061ee7c589e7015698ccb5320e257f41ff22eca2390301f4",
@@ -121,73 +160,69 @@
     },
     {
       "file": "figure_2a_predicted_phase.png",
-      "bytes": 49411,
-      "sha256": "446201676049e8af5f97c6b6c425d9a7efa87ce9a5c47c6aee052ca33837aec8",
+      "bytes": 394639,
+      "sha256": "962581567d278ea40f60726abe5746fec4bddcf91057324c23856c746a551471",
       "output_size": [
-        250,
-        285
+        842,
+        774
       ],
-      "operation": "Original manuscript regions at native resolution",
-      "source_document": "Manuscript.docx",
-      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
-      "source_member": "word/media/image3.png",
-      "source_sha256": "c1f4510e902aa7e40b952c7621d1ab7b2cbafbeb42d23b51168058de51abba4c",
       "figure": "Figure 2a",
-      "regions": [
-        {
-          "label": "Joint encoder, predicted phase",
-          "source_xyxy": [
-            1305,
-            55,
-            1555,
-            340
-          ],
-          "destination_xy": [
-            0,
-            0
-          ]
-        }
-      ]
+      "source_file": "Figure2.svg",
+      "source_sha256": "d37dcb9529f7d745abd8a572c21f4b66861ab03c977350ff3d9360420c00661e",
+      "operation": "Use the embedded point layer at native resolution with its SVG vertical transform, a white background and margins. The title is outside the plot.",
+      "source_element": "adopted_ab_f2a_image0d6fa48379",
+      "source_element_sha256": "ac2dea19c81de1fe34a52d809935a405cce6295481b3919fc22d57a6e94f3de0",
+      "layer_size": [
+        754,
+        716
+      ],
+      "destination_xy": [
+        44,
+        32
+      ],
+      "transform": "scale(1 -1) translate(0 -35.641804)"
     },
     {
       "file": "figure_2a_phase_key.png",
-      "bytes": 12891,
-      "sha256": "6ef175cde15e034976445509383d7b784d8790f0bb2ba8e9e8fe160746a78f3e",
+      "bytes": 13798,
+      "sha256": "b46761bd88960fea46fdc0623a213921505000bc38d49c4da3daf179c35f4466",
       "output_size": [
-        1530,
-        126
+        842,
+        156
       ],
-      "operation": "Original manuscript regions at native resolution",
-      "source_document": "Manuscript.docx",
-      "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
-      "source_member": "word/media/image3.png",
-      "source_sha256": "c1f4510e902aa7e40b952c7621d1ab7b2cbafbeb42d23b51168058de51abba4c",
       "figure": "Figure 2a",
-      "regions": [
-        {
-          "label": "Shared phase scale",
-          "source_xyxy": [
-            20,
-            340,
-            1550,
-            466
-          ],
-          "destination_xy": [
-            0,
-            0
-          ]
-        }
+      "source_file": "Figure2.svg",
+      "source_sha256": "d37dcb9529f7d745abd8a572c21f4b66861ab03c977350ff3d9360420c00661e",
+      "operation": "Render the original cyclic gradient with tick labels sized for the column.",
+      "source_element": "colorkey_0",
+      "ticks_h": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24
+      ],
+      "colors": [
+        "#fed789",
+        "#023743",
+        "#72874e",
+        "#476f84",
+        "#a4bed5",
+        "#453947",
+        "#fed789"
       ]
     },
     {
       "file": "figure_4d.png",
-      "bytes": 181667,
-      "sha256": "6f25a62b245312d2960547a5e5576f7bee04f9bcbedf8e74283e7f07daeb49ec",
+      "bytes": 211778,
+      "sha256": "6693c8bf73b0a8916c8f4a03d39c11c1c2c0b15296534e7a29a068c967170a03",
       "output_size": [
-        758,
+        674,
         1394
       ],
-      "operation": "Original manuscript regions at native resolution",
+      "operation": "Original manuscript regions at native resolution, displayed without panel letters",
       "source_document": "Manuscript.docx",
       "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
       "source_member": "word/media/image5.png",
@@ -195,16 +230,29 @@
       "figure": "Figure 4d",
       "regions": [
         {
-          "label": "Signed weights",
+          "label": "Phase and relationship labels",
+          "source_xyxy": [
+            948,
+            883,
+            1562,
+            975
+          ],
+          "destination_xy": [
+            48,
+            0
+          ]
+        },
+        {
+          "label": "Signed weights, rows and axis",
           "source_xyxy": [
             912,
-            883,
+            975,
             1562,
             2120
           ],
           "destination_xy": [
-            54,
-            0
+            12,
+            92
           ]
         },
         {
@@ -216,20 +264,33 @@
             2882
           ],
           "destination_xy": [
-            189,
+            147,
             1237
           ]
         },
         {
-          "label": "Shared weight scale",
+          "label": "Scale label",
           "source_xyxy": [
-            1320,
+            1325,
             2825,
-            2063,
+            1537,
             2925
           ],
           "destination_xy": [
-            8,
+            19,
+            1294
+          ]
+        },
+        {
+          "label": "Weight scale and ticks",
+          "source_xyxy": [
+            1651,
+            2825,
+            2070,
+            2925
+          ],
+          "destination_xy": [
+            232,
             1294
           ]
         }
@@ -237,13 +298,13 @@
     },
     {
       "file": "figure_4e.png",
-      "bytes": 134448,
-      "sha256": "52996cec6586266a933d8dff0162e36211b64d468ab81741a0064eb1d7edcef3",
+      "bytes": 199441,
+      "sha256": "556356935796bb0d1520b6a06a3320354cff4d72f7c5c164478bcabfc6fb2680",
       "output_size": [
-        1100,
-        713
+        541,
+        1266
       ],
-      "operation": "Original manuscript regions at native resolution",
+      "operation": "Original manuscript regions at native resolution, displayed without panel letters",
       "source_document": "Manuscript.docx",
       "source_document_sha256": "c1aa755c2104b7a3dd7936fe2d40dac94eac02924e73d6f62cbf0ad841b8e850",
       "source_member": "word/media/image5.png",
@@ -251,55 +312,29 @@
       "figure": "Figure 4e",
       "regions": [
         {
-          "label": "ZT6",
+          "label": "ZT6 heading",
           "source_xyxy": [
-            1562,
-            913,
+            1600,
+            900,
             2103,
-            1352
+            961
           ],
           "destination_xy": [
-            14,
-            18
+            38,
+            0
           ]
         },
         {
-          "label": "ZT18",
+          "label": "Both phase snapshots and original legend",
           "source_xyxy": [
             1562,
-            1351,
+            961,
             2103,
-            1790
+            2166
           ],
           "destination_xy": [
-            555,
-            18
-          ]
-        },
-        {
-          "label": "TF program strength key",
-          "source_xyxy": [
-            1562,
-            1790,
-            2103,
-            1923
-          ],
-          "destination_xy": [
-            14,
-            475
-          ]
-        },
-        {
-          "label": "Edge key",
-          "source_xyxy": [
-            1562,
-            1923,
-            2103,
-            2150
-          ],
-          "destination_xy": [
-            555,
-            467
+            0,
+            61
           ]
         }
       ]
@@ -351,6 +386,6 @@
       ]
     }
   ],
-  "scope": "The homepage uses manuscript artwork. The Gallery illustrates reusable plotting recipes with separate renderings of the study tables.",
+  "scope": "The homepage presents the original study artwork without panel letters. The Gallery illustrates reusable plotting recipes with separate renderings of the study tables.",
   "region_coordinates": "Pixel coordinates start at the upper left. Source rectangles exclude the right and bottom boundaries. Destination offsets place the original pixels on a white background."
 }

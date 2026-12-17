@@ -1,6 +1,6 @@
 # Gallery
 
-See [Reading the outputs](../../README.md#reading-the-outputs) for the original manuscript panels. Here we show how to adapt the plots to your own data.
+Our [homepage](../../README.md#reading-the-outputs) highlights three views from the study. See the original [ClockVAE panels](../images/figure_2a.png) and [Hep.PV panels](../images/figure_4de.png) for the manuscript layout.
 
 We render these views from numerical study tables using our [16 CSV plotting recipes](../../visualization/README.md). They illustrate how to read the outputs, independently of the 1,000-cell software example. Run the commands from the repository root with the [core environment](../../INSTALL.md) or the [plotting requirements](../../visualization/requirements.txt). Choose a new output prefix for each run.
 
