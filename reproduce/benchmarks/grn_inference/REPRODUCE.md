@@ -1,6 +1,6 @@
 # Stage2 reproduction routes
 
-Read the [Simulation 1 RNA axis warning](README.md) before rendering or interpreting
+Read the [Simulation 1 input provenance](README.md#simulation-1-inputs) before rendering or interpreting
 the historical CircaGRN values in Figures 3 and S4.
 
 | Route | Entry and inputs | Current boundary |

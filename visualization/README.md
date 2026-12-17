@@ -17,7 +17,7 @@ For an optional test of the five phase plots, the [existing public embedding tab
 
 ## Chart index
 
-Each command takes a mode, a populated CSV and a new output prefix. We write SVG, PNG, PDF and a JSON record. The related figures below identify chart families, not exact panel replicas. Read the [Simulation 1 input warning](../reproduce/benchmarks/grn_inference/README.md) before using any archived method scores.
+Each command takes a mode, a populated CSV and a new output prefix. We write SVG, PNG, PDF and a JSON record. The related figures below identify chart families, not exact panel replicas. Read the [Simulation 1 input provenance](../reproduce/benchmarks/grn_inference/README.md#simulation-1-inputs) before using any archived method scores.
 
 | Script | Modes | Input headers | Related figure families |
 | --- | --- | --- | --- |

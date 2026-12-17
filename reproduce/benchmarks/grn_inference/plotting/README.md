@@ -1,6 +1,6 @@
 # Benchmark figure reproduction
 
-Read the [Simulation 1 RNA axis warning](../README.md) before using the
+Read the [Simulation 1 input provenance](../README.md#simulation-1-inputs) before using the
 historical CircaGRN values. Rendering reproduces the archived tables.
 
 `render_comparison.py` renders the historical six-method Global and ZT-resolved

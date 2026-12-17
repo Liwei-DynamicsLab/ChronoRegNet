@@ -2,8 +2,7 @@
 
 We map the main figures and supporting figures to public numerical sources below. Use the links for field definitions, selection rules and commands. Run commands from the repository root after [installation](../../INSTALL.md). The [plotting recipes](../../visualization/README.md) illustrate individual chart types. They do not assemble the submitted pages.
 
-> [!WARNING]
-> **Figures 3 and S4.** An earlier import transposed the square Simulation 1 RNA matrix used by CircaGRN. All 144 checked fixed-density entries match the historical run and none matches the corrected full-cohort evaluation at absolute tolerance `1e-9`. We retain the values, plots and input snapshots for provenance. Do not infer corrected performance or rankings from them. The check did not cover GT hit counts or full rankings. See the [audit](../benchmarks/grn_inference/README.md). Figure S10 uses different, matched inputs and a separate protocol.
+Figures 3 and S4 use the [historical Simulation 1 inputs](../benchmarks/grn_inference/README.md#simulation-1-inputs). The CircaGRN scores reflect a transposed RNA matrix. Figure S10 uses a separate matched subset with corrected inputs.
 
 ## Main figures
 
@@ -32,7 +31,7 @@ The text-only [modality comparison](../experiments/modality_ablation/README.md) 
 | S2b–d | [Phase summaries](source_data/phase_panels/README.md) | True phase by ZT, percentage within 2 h and circular correlation by cell type. |
 | S3a–e | [Stratified phase profiles](source_data/phase_panels/README.md) | Phase and error distributions for 2,500 cells per type. Binned data cannot reconstruct individual points or every empirical step. |
 | S3f | [Sample-size summary](source_data/phase_panels/sample_size.csv) and [bootstrap records](source_data/phase_benchmark/) | Four cohort sizes. Fixed predictions and calibration across 1,000 stratified draws. |
-| S4a–b | [ZT matrix](benchmarks/grn_inference/source_data/zt_resolved_performance_matrix.csv) and [profiles](benchmarks/grn_inference/source_data/zt_resolved_performance_radar.csv) | Historical comparison, subject to the warning above. |
+| S4a–b | [ZT matrix](benchmarks/grn_inference/source_data/zt_resolved_performance_matrix.csv) and [profiles](benchmarks/grn_inference/source_data/zt_resolved_performance_radar.csv) | Historical Simulation 1 comparison. |
 | S4c | [Resource measurements](source_data/manuscript_resources/README.md) | Simulation 1, ZT-resolved. Use the manuscript summary including measured supplements. |
 | S4d–e | [Fixed-density sources](benchmarks/grn_inference/source_data/fixed_density_per_ct.csv) and [PR renderer](../benchmarks/grn_inference/plotting/README.md) | Historical Global comparison at 0.5% and 2%. |
 | S4f | [Scaling tasks](../experiments/resource_scaling/README.md) and [measurements](../experiments/resource_scaling/source_data.csv) | Four cell counts and four gene counts. One seed per task. |

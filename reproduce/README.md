@@ -2,9 +2,6 @@
 
 Start with the [panel index for Figures 1–4 and S1–S10](figures/README.md). It separates source tables, available rendering commands and material needed to repeat the original analyses. For an installation check, use the [single 1,000-cell example](../examples/tiny_multiome/README.md).
 
-> [!WARNING]
-> A shape-based transpose exchanged cells and genes in the original square Simulation 1 RNA matrix. We retain the [historical CircaGRN benchmark](benchmarks/grn_inference/README.md) for traceability only. The corrected [phase-input experiment](experiments/phase_input_ablation/README.md) has its own design. It cannot replace the main comparison.
-
 ## Find an analysis
 
 | Question | Protocol and inputs |

@@ -3,7 +3,7 @@
 The first-party scripts in this directory evaluate already obtained, registered
 universes and prediction tables. They do not train CircaGRN, CellOracle,
 Dictys, GENIE3, LINGER or SCODE, and they do not download benchmark inputs or
-native results. Review the [Simulation 1 input warning](../README.md) first.
+native results. Review the [Simulation 1 input provenance](../README.md#simulation-1-inputs) first.
 Formal Stage2 evaluation requires the registered inputs and a suitable
 compute environment. Local validation covers small fixtures and frozen results only.
 

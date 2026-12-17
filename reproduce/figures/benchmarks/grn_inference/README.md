@@ -1,7 +1,6 @@
 # GRN benchmark figures
 
-> [!WARNING]
-> The historical Simulation 1 CircaGRN input was transposed. Do not use these archived scores or ranks to assess corrected performance. Read the [input audit](../../../benchmarks/grn_inference/README.md) and the separate [S10 protocol](../../../experiments/phase_input_ablation/README.md).
+The CircaGRN results in Figures 3 and S4 use historical Simulation 1 inputs with transposed RNA axes. See [input provenance](../../../benchmarks/grn_inference/README.md#simulation-1-inputs) and the separate [Figure S10 protocol](../../../experiments/phase_input_ablation/README.md).
 
 The selected cross-method figures are grouped by [global](global/) and [ZT-resolved](zt_resolved/) evaluation. Their numerical sources are in [source_data](source_data/), and the frozen public evidence is in [evidence](evidence/). The Dictys-only PR PDF and SVG are retained as historical method evidence; the author excluded its PNG from this repository.
 

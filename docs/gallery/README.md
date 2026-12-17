@@ -28,7 +28,7 @@ python visualization/recipes/dynamics.py heatmap reproduce/figures/liver/source/
 
 ![Fixed Hep.PV subnetwork at two inferred phases](../images/dynamics_network.png)
 
-We compare [24 Hep.PV relationships](../../reproduce/figures/liver/source/layout_arrows.csv) at 6 and 18 h. Boxes are TFs, circles are targets and arrow width uses one absolute-weight scale across the two panels. For example, follow Klf10 to Ppm1j to see the fitted sign change. The reusable drawing shows signed weights for every pair. In [manuscript Figure 4e](../images/liver_dynamics.png), gray background connections give context to the highlighted pairs.
+We compare [24 Hep.PV relationships](../../reproduce/figures/liver/source/layout_arrows.csv) at 6 and 18 h. Boxes are TFs, circles are targets and arrow width uses one absolute-weight scale across the two panels. For example, follow Klf10 to Ppm1j to see the fitted sign change. This example colors all 24 relationships by sign. In [manuscript Figure 4e](../images/liver_dynamics.png), we highlight eight representative relationships and draw the other 16 in gray.
 
 ```sh
 python visualization/recipes/dynamics.py network reproduce/figures/liver/source/layout_arrows.csv results/plots/network --phases 6 18

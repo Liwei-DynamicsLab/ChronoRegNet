@@ -53,7 +53,7 @@ python examples/tiny_multiome/generate.py --output results/example_inputs --seed
 
 ## Reading the outputs
 
-We generated these views from study tables. Select an image to see its data and plotting command.
+We redrew three examples from the study tables to demonstrate the plotting scripts. Select a plot for the data and command, or open [Figure 4 as it appears in the manuscript](docs/images/liver_dynamics.png).
 
 | [Cellular phase](docs/gallery/README.md#cellular-phase) | [Continuous weights](docs/gallery/README.md#continuous-weights) |
 | :--- | :--- |
@@ -69,9 +69,6 @@ We generated these views from study tables. Select an image to see its data and 
 ## Paper reproduction and data
 
 We keep the [software](src/chronoregnet/), [study workflows](reproduce/README.md) and [figure sources for Figures 1–4 and S1–S10](reproduce/figures/README.md) separate. The [data guide](docs/data_availability.md) links [mouse liver data at GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288579) and the [simulation generators](reproduce/simulation/README.md). Full training inputs and checkpoints are outside the repository.
-
-> [!WARNING]
-> The historical Simulation 1 CircaGRN benchmark used a transposed RNA matrix. Do not use its archived values or ranks to assess the corrected pipeline. See the [input audit](reproduce/benchmarks/grn_inference/README.md) and the separate [Figure S10 phase-input experiment](reproduce/experiments/phase_input_ablation/README.md).
 
 ## Citation, license and feedback
 

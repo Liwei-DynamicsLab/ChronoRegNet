@@ -1,11 +1,8 @@
 # Gene regulatory network benchmark
 
-> [!WARNING]
-> **Simulation 1, Figures 3 and S4.** The historical CircaGRN comparison used
-> transposed RNA observations. Both dimensions were 20,000, so a shape-based
-> transpose exchanged cells and genes without changing the dimensions.
-> Retain these values for historical comparisons only. They cannot establish
-> performance or rankings for the corrected pipeline.
+## Simulation 1 inputs
+
+The historical CircaGRN analysis in Figures 3 and S4 used a transposed RNA matrix. Both axes had 20,000 entries, so the shape remained unchanged when cells and genes were exchanged. The archived values and rankings describe that run only. They cannot establish performance for the corrected pipeline.
 
 We checked the CircaGRN rows of the [fixed-density table](../../figures/benchmarks/grn_inference/source_data/fixed_density_per_ct.csv)
 against the two sets of full-cohort records. All 144 values matched the
