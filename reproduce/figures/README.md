@@ -2,7 +2,7 @@
 
 We map the main figures and supporting figures to public numerical sources below. Use the links for field definitions, selection rules and commands. Run commands from the repository root after [installation](../../INSTALL.md). The [plotting recipes](../../visualization/README.md) illustrate individual chart types. They do not assemble the submitted pages.
 
-Figures 3 and S4 use the [historical Simulation 1 inputs](../benchmarks/grn_inference/README.md#simulation-1-inputs). The CircaGRN scores reflect a transposed RNA matrix. Figure S10 uses a separate matched subset with corrected inputs.
+Figures 3 and S4 summarize the network benchmark. Figure S10 compares phase inputs in a separate matched subset. See [Simulation 1 inputs and comparison limits](../benchmarks/grn_inference/README.md#simulation-1-inputs) for the scope of each analysis.
 
 ## Main figures
 
@@ -14,8 +14,8 @@ Figures 3 and S4 use the [historical Simulation 1 inputs](../benchmarks/grn_infe
 | 2d–f | [Metrics, error densities and cumulative curves](source_data/phase_panels/README.md) | Four methods and fixed training-ZT calibration. See the [evaluation protocol](../benchmarks/phase_inference/README.md) for scoring requirements. |
 | 2g–h | [Four concentrations](source_data/sample_zt_comparison/figure2gh.csv) and [plot](../experiments/sample_zt_comparison/figure2gh.py) | All 12 MAEs in g. Eight differences from the background-only model in h. Direct sampling ZT is a separate comparator. [Full sweep](../experiments/sample_zt_comparison/README.md). |
 | 3a–b | [Method capabilities](benchmarks/grn_inference/source_data/method_capabilities.public.csv) and [design](../benchmarks/grn_inference/REPRODUCE.md) | Capability table and workflow schematic. |
-| 3c–e | [Global matrix](benchmarks/grn_inference/source_data/global_performance_matrix.csv), [profiles](benchmarks/grn_inference/source_data/global_performance_radar.csv), [sensitivity](benchmarks/grn_inference/source_data/global_sparsity_sensitivity.csv) | Historical inputs. [Rendering instructions](../benchmarks/grn_inference/plotting/README.md). Error scores use reversed direction for relative performance. |
-| 3f | [Per-CT values](benchmarks/grn_inference/source_data/fixed_density_per_ct.csv) and [PR inputs](../benchmarks/grn_inference/plotting/input_snapshot/) | Global top 1%. Bars average four cell types with equal weights. Historical inputs. |
+| 3c–e | [Global matrix](benchmarks/grn_inference/source_data/global_performance_matrix.csv), [profiles](benchmarks/grn_inference/source_data/global_performance_radar.csv), [sensitivity](benchmarks/grn_inference/source_data/global_sparsity_sensitivity.csv) | [Rendering instructions](../benchmarks/grn_inference/plotting/README.md). Error scores use reversed direction for relative performance. |
+| 3f | [Per-CT values](benchmarks/grn_inference/source_data/fixed_density_per_ct.csv) and [PR inputs](../benchmarks/grn_inference/plotting/input_snapshot/) | Global top 1%. Bars average four cell types with equal weights. |
 | 3g | [Recorded resources](benchmarks/grn_inference/source_data/recorded_resources_by_scope.csv) | Select Global. Keep CPU-only GPU measurements missing. |
 | 4a–e | [Figure 4](../../docs/images/liver_dynamics.png) and [liver panel map](liver/README.md) | Workflow schematic, Hep.PV phases and TF programs, expression, retained targets, signed weights and a fixed network at 6 and 18 h. The redraw omits individual nuclear positions. |
 | 4f–h | [Clock and KLF10 sources](liver/source/) and [verification](liver/verify.py) | Six core factors, nine retained relationships and 832 fitted Hep.PV atlas targets before thresholding. The [separate functional check](liver/README.md#two-klf10-questions) matches 11 of 531 targets to the functional table. Seven have both ChIP fields. This comparison cannot estimate overall precision. |
@@ -31,9 +31,9 @@ The text-only [modality comparison](../experiments/modality_ablation/README.md) 
 | S2b–d | [Phase summaries](source_data/phase_panels/README.md) | True phase by ZT, percentage within 2 h and circular correlation by cell type. |
 | S3a–e | [Stratified phase profiles](source_data/phase_panels/README.md) | Phase and error distributions for 2,500 cells per type. Binned data cannot reconstruct individual points or every empirical step. |
 | S3f | [Sample-size summary](source_data/phase_panels/sample_size.csv) and [bootstrap records](source_data/phase_benchmark/) | Four cohort sizes. Fixed predictions and calibration across 1,000 stratified draws. |
-| S4a–b | [ZT matrix](benchmarks/grn_inference/source_data/zt_resolved_performance_matrix.csv) and [profiles](benchmarks/grn_inference/source_data/zt_resolved_performance_radar.csv) | Historical Simulation 1 comparison. |
+| S4a–b | [ZT matrix](benchmarks/grn_inference/source_data/zt_resolved_performance_matrix.csv) and [profiles](benchmarks/grn_inference/source_data/zt_resolved_performance_radar.csv) | Simulation 1, ZT-resolved. |
 | S4c | [Resource measurements](source_data/manuscript_resources/README.md) | Simulation 1, ZT-resolved. Use the manuscript summary including measured supplements. |
-| S4d–e | [Fixed-density sources](benchmarks/grn_inference/source_data/fixed_density_per_ct.csv) and [PR renderer](../benchmarks/grn_inference/plotting/README.md) | Historical Global comparison at 0.5% and 2%. |
+| S4d–e | [Fixed-density sources](benchmarks/grn_inference/source_data/fixed_density_per_ct.csv) and [PR renderer](../benchmarks/grn_inference/plotting/README.md) | Global comparison at 0.5% and 2%. |
 | S4f | [Scaling tasks](../experiments/resource_scaling/README.md) and [measurements](../experiments/resource_scaling/source_data.csv) | Four cell counts and four gene counts. One seed per task. |
 | S5a–f, S6a–f | [Liver sources and commands](liver/README.md#panel-map) | Endothelial cells and fibroblasts in S5, Hep.CV and Kupffer cells in S6. Panels a/d show TF programs, b/e profiles and weights, c/f networks. |
 | S7a–c | [Enrichment counts and terms](liver/source/) and [checks](liver/verify.py) | Recalculate 1% target-set statistics from counts. Sensitivity flags at 0.5% and 2% are archived values. |
