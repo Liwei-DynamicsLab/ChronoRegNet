@@ -8,7 +8,7 @@ neighbors. This comparison isolates the phase supplied to CircaGRN within
 those pools. It does not test three different ways to construct the pools.
 
 We use a matched subset for S10. These results cannot replace the
-[six-method comparison in Figures 3 and S4](../../benchmarks/grn_inference/README.md#simulation-1-inputs).
+[six-method comparison in Figures 3 and S4](../../benchmarks/grn_inference/README.md#comparison-files).
 
 ## Redraw from the public table
 

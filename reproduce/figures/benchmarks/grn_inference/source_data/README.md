@@ -1,8 +1,7 @@
 # Simulation 1 source tables
 
-Use the scores and rankings here to reconstruct the archived comparison in
-Figures 3 and S4. Read the [CircaGRN input provenance and comparison limits](../../../../benchmarks/grn_inference/README.md#simulation-1-inputs)
-before interpreting them.
+Use these scores and ranks to reconstruct Figures 3 and S4. The [CircaGRN run record](../../../../manifest.json#L58-L60)
+describes which comparisons the archived scores support.
 
 - [Fixed-density results](fixed_density_per_ct.csv) give the scores for each cell type, scope and density.
 - [Aggregate metrics](aggregate_metrics.csv) summarize the four cell types. The [panel index](../../../README.md) links the display tables to individual figures.

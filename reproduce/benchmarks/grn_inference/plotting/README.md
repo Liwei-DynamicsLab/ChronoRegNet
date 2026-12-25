@@ -1,6 +1,5 @@
 # Benchmark figure reproduction
 
-For Figures 3 and S4, see the [limits of the archived scores](../README.md#simulation-1-inputs).
 [render_comparison.py](render_comparison.py) redraws the six-method Global
 and ZT-resolved comparisons from [six CSVs and a color file](input_snapshot/README.md)
 without fitting or evaluating a model. [comparison_style.py](comparison_style.py)

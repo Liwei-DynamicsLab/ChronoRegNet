@@ -57,7 +57,7 @@
     {
       "id": "historical_grn_axis_error",
       "status": "HISTORICAL_ONLY",
-      "scope": "Figures 3 and S4 retain the archived CircaGRN scores. See the input comparison and limits in benchmarks/grn_inference/README.md#simulation-1-inputs."
+      "scope": "In Figures 3 and S4, CircaGRN scores and dependent ranks reflect the original run with reversed RNA axes. They cannot establish performance for the corrected pipeline."
     }
   ],
   "distribution_policy": {

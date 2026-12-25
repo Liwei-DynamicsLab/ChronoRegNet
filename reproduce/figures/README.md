@@ -2,7 +2,7 @@
 
 We map the main figures and supporting figures to public numerical sources below. Use the links for field definitions, selection rules and commands. Run commands from the repository root after [installation](../../INSTALL.md). The [plotting recipes](../../visualization/README.md) illustrate individual chart types. They do not assemble the submitted pages.
 
-For the archived CircaGRN scores in Figures 3 and S4, read the [Simulation 1 inputs and comparison limits](../benchmarks/grn_inference/README.md#simulation-1-inputs). [Figure S10](../experiments/phase_input_ablation/README.md) compares phase inputs in a separate matched subset.
+Figures 3 and S4 use [archived CircaGRN scores](../manifest.json#L58-L60). [Figure S10](../experiments/phase_input_ablation/README.md) compares phase inputs in a separate matched subset.
 
 ## Main figures
 

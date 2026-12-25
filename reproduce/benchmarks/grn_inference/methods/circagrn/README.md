@@ -1,7 +1,7 @@
 # CircaGRN
 
-For Figures 3 and S4, read the [limits of the archived CircaGRN scores](../../README.md#simulation-1-inputs)
-alongside the [benchmark figures and tables](../../../../figures/benchmarks/grn_inference/README.md).
+See the [archived CircaGRN run record](../../../../manifest.json#L58-L60) and the
+[benchmark figures and tables](../../../../figures/benchmarks/grn_inference/README.md) for Figures 3 and S4.
 
 The [selection record](configs/selection.json) identifies the four cell types
 and the Global and ZT-resolved scoring rules. The original export checked each

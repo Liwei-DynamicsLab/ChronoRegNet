@@ -1,6 +1,6 @@
 # Stage2 reproduction routes
 
-For Figures 3 and S4, check the [limits of the archived CircaGRN scores](README.md#simulation-1-inputs) before comparing runs.
+Use the [archived tables](../../figures/benchmarks/grn_inference/source_data/README.md) to redraw Figures 3 and S4.
 
 | Route | Entry and inputs | Current boundary |
 |---|---|---|

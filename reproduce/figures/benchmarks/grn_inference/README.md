@@ -1,8 +1,6 @@
 # GRN benchmark figures
 
-Figures 3 and S4 show the archived Simulation 1 comparison. See
-[CircaGRN input provenance and comparison limits](../../../benchmarks/grn_inference/README.md#simulation-1-inputs)
-before interpreting the scores and ranks. [Figure S10](../../../experiments/phase_input_ablation/README.md)
+Figures 3 and S4 show the [archived Simulation 1 comparison](../../../manifest.json#L58-L60). [Figure S10](../../../experiments/phase_input_ablation/README.md)
 addresses a separate phase-input question.
 
 - Browse the [Global](global/) and [ZT-resolved](zt_resolved/) figures or inspect their [source tables](source_data/README.md).
