@@ -2,7 +2,7 @@
 
 We map the main figures and supporting figures to public numerical sources below. Use the links for field definitions, selection rules and commands. Run commands from the repository root after [installation](../../INSTALL.md). The [plotting recipes](../../visualization/README.md) illustrate individual chart types. They do not assemble the submitted pages.
 
-Figures 3 and S4 summarize the network benchmark. Figure S10 compares phase inputs in a separate matched subset. See [Simulation 1 inputs and comparison limits](../benchmarks/grn_inference/README.md#simulation-1-inputs) for the scope of each analysis.
+For the archived CircaGRN scores in Figures 3 and S4, read the [Simulation 1 inputs and comparison limits](../benchmarks/grn_inference/README.md#simulation-1-inputs). [Figure S10](../experiments/phase_input_ablation/README.md) compares phase inputs in a separate matched subset.
 
 ## Main figures
 
@@ -40,7 +40,7 @@ The text-only [modality comparison](../experiments/modality_ablation/README.md) 
 | S7d–g | [Core factors](liver/README.md#panel-map) | Hep.CV, endothelial cells, Kupffer cells and fibroblasts in order. |
 | S8a–b, S9a–b | [Simulation 2](benchmarks/grn_inference/simulation2/README.md) and [Simulation 3](benchmarks/grn_inference/simulation3/README.md) | Random-offset harmonic and periodic spline simulations. Five available Global methods and six ZT-resolved methods. Dictys Global is unavailable for both. |
 | S8c–d, S9c–d | [Final resource summaries](source_data/manuscript_resources/README.md) | Global and ZT-resolved measurements. The earlier profiling artwork predates the supplements. See the measurement map for trace availability. |
-| S10a–f | [108 plotted values and CT contributions](../experiments/phase_input_ablation/source_data.csv) and [protocol](../experiments/phase_input_ablation/README.md) | Corrected observations, matched centers, a common source mask and point phase. Three fixed densities in two scopes. No full-ranking analysis. |
+| S10a–f | [108 plotted values and CT contributions](../experiments/phase_input_ablation/source_data.csv) and [protocol](../experiments/phase_input_ablation/README.md) | Matched centers, a common source mask and point phase. Three fixed densities in two scopes. No full-ranking analysis. |
 
 ## Replot from tables
 

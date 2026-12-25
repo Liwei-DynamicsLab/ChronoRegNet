@@ -1,13 +1,11 @@
 # Benchmark figure reproduction
 
-Read the [Simulation 1 input provenance](../README.md#simulation-1-inputs) before using the
-historical CircaGRN values. Rendering reproduces the archived tables.
-
-`render_comparison.py` renders the historical six-method Global and ZT-resolved
-tables. `comparison_style.py` contains the shared matrix, radar and sensitivity
-plot implementation. `input_snapshot/` supplies the seven frozen input tables
-and color records. The two JSON contracts in this directory retain the project
-palette and method order. No model is fitted or evaluated by this entry point.
+For Figures 3 and S4, see the [limits of the archived scores](../README.md#simulation-1-inputs).
+[render_comparison.py](render_comparison.py) redraws the six-method Global
+and ZT-resolved comparisons from [six CSVs and a color file](input_snapshot/README.md)
+without fitting or evaluating a model. [comparison_style.py](comparison_style.py)
+defines the matrix, radar and sensitivity plots. The two JSON files here
+specify the palette and method order.
 
 The reviewed implementation reproduces all 20 selected comparison PNGs pixel for pixel
 and all 14 quantitative source tables exactly in the tested environment.
@@ -49,7 +47,3 @@ values. Matrix GT hits are CT sums; comparison bars are equal-weight CT means.
 Weight errors are conditional on recovered true edges. The four CTs belong to
 one simulation seed and are not independent simulation replicates. Gray
 reference lines are CircaGRN means, not significance thresholds.
-
-`review_pending/legacy/` is retained only as excluded historical evidence.
-It is not an alternative current entry point. Existing manuscript figures and
-historical resource comparisons are not overwritten by this reproduction.

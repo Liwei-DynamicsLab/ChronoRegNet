@@ -2,17 +2,23 @@
 
 ## Simulation 1 inputs
 
-The historical CircaGRN analysis in Figures 3 and S4 used a transposed RNA matrix. Both axes had 20,000 entries, so the shape remained unchanged when cells and genes were exchanged. The archived values and rankings describe that run only. They cannot establish performance for the corrected pipeline.
+**Figures 3 and S4.** In the original CircaGRN run for Simulation 1, we
+swapped the cell and gene axes of the RNA count matrix. With 20,000 cells
+and 20,000 genes, the matrix shape stayed the same. The archived CircaGRN
+scores and any rankings that depend on them describe that run only.
+They cannot establish performance for the corrected pipeline.
 
-We checked the CircaGRN rows of the [fixed-density table](../../figures/benchmarks/grn_inference/source_data/fixed_density_per_ct.csv)
-against the two sets of full-cohort records. All 144 values matched the
-historical run and none matched the corrected run at absolute tolerance
-`1e-9`. The check covers four cell types, Global and ZT-resolved selection,
-three densities and six metrics (precision, recall, F0.1, MAE, MedAE, RMSE).
-The count excludes GT hits and full-ranking metrics. We keep the source table
-unchanged. The [Figure S10 phase-input comparison](../../experiments/phase_input_ablation/README.md)
-uses a separate matched subset and corrected inputs. Its values cannot be
-substituted for any of the six methods in the main benchmark.
+We compared the CircaGRN entries in the [fixed-density table](../../figures/benchmarks/grn_inference/source_data/fixed_density_per_ct.csv)
+with both full-cohort runs. At an absolute tolerance of `1e-9`, **144 of 144**
+values matched the original run and **0 of 144** matched the corrected run.
+That check covers four cell types, two selection scopes (Global and
+ZT-resolved), three densities and six metrics (precision, recall, F0.1,
+MAE, MedAE and RMSE). It excludes GT hits and full-ranking metrics.
+
+We retain the original tables. [Figure S10](../../experiments/phase_input_ablation/README.md)
+compares three phase inputs using corrected counts on a separate matched
+subset of 1,000 centers per cell type. Its values cannot replace any method's
+results in the six-method benchmark.
 
 ## RNA axes and cached observations
 
@@ -29,12 +35,12 @@ Keep `pooling_manifest.json` beside `rna_counts_pooled.npy`. Both observation
 preparation routes reject square counts without a matching, axis-verified
 manifest. If the axes change, start with fresh counts and rebuild depth,
 observations, technical correction, PCA and transport in new output folders.
-Never resume a pre-correction checkpoint.
+Start a new fit without reusing checkpoints from the previous axes.
 
 ## Comparison files
 
 We compare CircaGRN, CellOracle, Dictys, GENIE3, LINGER and SCODE on shared candidate universes. `methods/` contains method-specific adapters and environments; `evaluation/` contains the common ranking and fixed-density metrics, with supporting utilities under `evaluation/support/`. `profiling/` measures process resource use. `plotting/` renders the recorded multi-method comparison tables.
 
-The selected plots and source tables are centralized in [the figure collection](../../figures/benchmarks/grn_inference/README.md), separated into `global/` and `zt_resolved/`. Missing values retain their documented reasons and do not enter ranks or averages. We do not generate a separate Dictys-only PR PNG.
+Browse the [Global and ZT-resolved figures](../../figures/benchmarks/grn_inference/README.md) and their [source tables](../../figures/benchmarks/grn_inference/source_data/README.md). Missing values retain their documented reasons and do not enter ranks or averages.
 
 See [REPRODUCE.md](REPRODUCE.md) for frozen-table rendering and evaluation checks. A complete refit additionally requires registered input matrices, native method environments and third-party resources. Simulations 2 and 3 must retain their dataset identity; the Simulation 1 comparison tables must not be relabeled as their results.

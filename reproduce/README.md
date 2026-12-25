@@ -10,7 +10,7 @@ Start with the [panel index for Figures 1–4 and S1–S10](figures/README.md). 
 | How did we estimate and evaluate cellular phase? | [ClockVAE, Tempo, Cyclum and CYCLOPS](benchmarks/phase_inference/README.md), [phase summaries](figures/source_data/phase_panels/README.md) |
 | What does sampling time contribute? | [Direct ZT, background features and seed features](experiments/sample_zt_comparison/README.md). Four concentrations in Figure 2g–h, ten in the wider scan. |
 | What does the second modality contribute? | [Modality ablation](experiments/modality_ablation/README.md). The calibrated comparison uses 27 seed genes, 1,973 background genes and three initializations. |
-| How were GRNs compared? | [Six methods](benchmarks/grn_inference/README.md), [archived figures](figures/benchmarks/grn_inference/README.md) and the separate [S10 experiment](experiments/phase_input_ablation/README.md) |
+| How were GRNs compared? | [Six methods and Simulation 1 comparison limits](benchmarks/grn_inference/README.md#simulation-1-inputs), [archived figures](figures/benchmarks/grn_inference/README.md) and the separate [S10 experiment](experiments/phase_input_ablation/README.md) |
 | What did the computations cost? | [Scaling by cells and genes](experiments/resource_scaling/README.md) and [measured resource tables](figures/source_data/manuscript_resources/README.md) |
 | How did we study mouse liver? | [Liver analysis](liver/README.md) and [panel replay](figures/liver/README.md) for regulatory programs, clock factors, KLF10 and enrichment |
 

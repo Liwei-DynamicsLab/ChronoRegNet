@@ -57,7 +57,7 @@
     {
       "id": "historical_grn_axis_error",
       "status": "HISTORICAL_ONLY",
-      "scope": "144/144 checked CircaGRN metrics match the transposed Simulation 1 input run. None matches the corrected run within 1e-9. No main benchmark replacement. S10 uses an independent matched subset."
+      "scope": "Figures 3 and S4 retain the archived CircaGRN scores. See the input comparison and limits in benchmarks/grn_inference/README.md#simulation-1-inputs."
     }
   ],
   "distribution_policy": {

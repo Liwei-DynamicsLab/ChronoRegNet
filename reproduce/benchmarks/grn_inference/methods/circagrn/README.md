@@ -1,25 +1,15 @@
 # CircaGRN
 
-The Simulation 1 values in Figures 3 and S4 predate the RNA axis correction.
-See [scope and limitations](../../README.md) before interpreting the comparison.
+For Figures 3 and S4, read the [limits of the archived CircaGRN scores](../../README.md#simulation-1-inputs)
+alongside the [benchmark figures and tables](../../../../figures/benchmarks/grn_inference/README.md).
 
-`code/export_circagrn_scheme2.py` exports the selected four-CT Stage2 model
-results to the common candidate universe. The reviewed candidate checks each
-unit's recorded CT identity and exactly 500 completed epochs, and records the
-unit/model metadata, target-axis and exporter hashes. Four guard tests pass.
-Scientific parameters and accepted prediction tables are unchanged.
+The [selection record](configs/selection.json) identifies the four cell types
+and the Global and ZT-resolved scoring rules. The original export checked each
+cell type and the 500-epoch endpoint before mapping predictions to the common
+candidate universe.
 
-`code/ct1/launch_sequential.py` is the historical four-CT launcher despite its
-directory name. Its full source was inspected. It binds machine-local paths
-and does not provide a portable installation or the required attended visual
-handoff between formal stages. It remains historical, excluded from Git and
-must not be promoted to a supported public command without those changes.
-
-`configs/selection.json`, `data/manifest.json` and `environment/`
-record selection, shared inputs and environment status. The historical file inventory remains in internal provenance.
-The model implementation is reviewed under the separate Stage2 module, not
-duplicated here. Comparison figures are under `../../figures/`; large results
-remain in the submission archive. Formal execution requires the registered model environment.
-
-Reviewed candidate code and local tests are not full release acceptance.
-Stage2 clean installation and the shared-input release chain remain open.
+The [model implementation](../../../../../src/chronoregnet/circagrn/) is part
+of the main package. This directory records the [data requirements](data/manifest.json),
+[shared inputs](../../data/shared/method_inputs.json) and [environment status](environment/README.md).
+The original launcher, exporter and fitted models are outside this repository.
+Replaying the original workflow requires those external resources and a verified environment.

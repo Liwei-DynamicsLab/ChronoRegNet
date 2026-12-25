@@ -19,13 +19,9 @@ compute environment. Local validation covers small fixtures and frozen results o
 | `render_threshold_checkpoint.py` | Source-bound threshold diagnostic bundle |
 | Five `test_*.py` files | Boundary, mathematical and output-contract tests |
 
-The original `review_pending/` copies remain excluded from Git. Its loose
-`scheme2.py` and older color files remain historical and are not part of this
-entry point. The current importable implementation is exclusively
-`../evaluation/support/src/circagrn_benchmark/scheme2.py`; do not add the loose file to a
-Python package or treat it as a second evaluator.
+Use the [Scheme2 implementation](support/src/circagrn_benchmark/scheme2.py) in the [evaluation package](support/README.md).
 
-The threshold metrics script imports the installed `../evaluation/support/` package. Plotting
+The threshold metrics script imports the installed package. Plotting
 requires Matplotlib; the ordered controller also requires psutil. The split-environment
 controller accepts separate numeric and plotting Python executables and checks
 their roles. Pass an existing project palette and registered method colors as
@@ -43,7 +39,7 @@ CPU samples from the ordered controller measure evaluation overhead only.
 They are not method-training resource measurements. Unknown CPU/RSS samples
 remain missing; the controller's elapsed time includes sampling overhead.
 The separate runtime profiler uses process identity and an independent child
-exit timer. Neither repair retrospectively validates historical resource plots.
+exit timer. These checks do not validate previously recorded resource measurements.
 
 Small numeric fixture tests pass locally. The current twelve Python files
 pass all 28 fixture tests in the registered report environment

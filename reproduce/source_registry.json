@@ -4,14 +4,14 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 2638,
-      "sha256": "71e640a2c24f95c3dd4aeece4102cd82e9935f9fdcc193c39b9772c225fc10d4",
+      "bytes": 2693,
+      "sha256": "0b64484a1e48aa60fae47f7c8d1e32caf21da6d213951e25cfecd5dec95cfbcd",
       "origins": []
     },
     {
       "path": "benchmarks/grn_inference/README.md",
-      "bytes": 3128,
-      "sha256": "ad9659eb48da3bf9bc89fc937fe4e940b70e3e3ef201c6bddf0c610ccb9302ee",
+      "bytes": 3198,
+      "sha256": "4edee1d7934938880152cd1f79779ad6f2b0e758227e3d11e4a70da1ca39b4fa",
       "origins": [
         {
           "source_identifier": "sha256:9574e2debb07dedbe5adb1d9571a110081d40fbc641237abfe1eedcf3b5f20f7",
@@ -22,8 +22,8 @@
     },
     {
       "path": "benchmarks/grn_inference/REPRODUCE.md",
-      "bytes": 2086,
-      "sha256": "1ffb5fdbf547e3ba1839ead5769c3e64a5423697b5ec2855adb788ceddaa8ed6",
+      "bytes": 1997,
+      "sha256": "f668bba9f817d56d43e61004f32dbfea9e530061e4fe039a9d129a276d225b46",
       "origins": [
         {
           "source_identifier": "sha256:16d6c62282d5998b99f707f4fb0c088357cabf53ecaec5f423293d613c386117",
@@ -70,8 +70,8 @@
     },
     {
       "path": "benchmarks/grn_inference/evaluation/README.md",
-      "bytes": 4413,
-      "sha256": "21fc550fc32a3a15abf0e3289a46bae86fc0998c69cc4c1f750af1a710d063c6",
+      "bytes": 4154,
+      "sha256": "333d00f939ba47761e2320ddca0aa7a8b66581b66c3bdeed943cab8c44e80c47",
       "origins": [
         {
           "source_identifier": "sha256:52e02f0bb74018c9866c4794207800e07bedc2ee65fa05cb347b5e151ba383ef",
@@ -340,8 +340,8 @@
     },
     {
       "path": "benchmarks/grn_inference/methods/circagrn/README.md",
-      "bytes": 1535,
-      "sha256": "b9e7f399088bde6526d8d62cbbc2c7755f55db2ff59848e5bae50e06a7bd7e6c",
+      "bytes": 938,
+      "sha256": "1979022af3534e32ccb38ef3a48a3eb5ba960317516a84a3de3cb11e5de68a26",
       "origins": [
         {
           "source_identifier": "sha256:889eb63527e2dc41e4bda74bd8a015f76d6b1c6fd388aa1273c11e0b38e33a32",
@@ -652,8 +652,8 @@
     },
     {
       "path": "benchmarks/grn_inference/plotting/README.md",
-      "bytes": 3192,
-      "sha256": "8e5863c6a1f8d5a6557fd36a41dbf98dc3eab60e604609df1304605f791b5ee4",
+      "bytes": 2857,
+      "sha256": "fe30c7d4afb624ca8e53301e909b8510ceb2fc496e637621f808cb16d5be6967",
       "origins": [
         {
           "source_identifier": "sha256:59f3b1a85a3fef1d245f706901f748dcf773767d933f473f2cf2ad568d46a3fc",
@@ -673,6 +673,12 @@
           "sha256": "efb106507f58f2eb20b4674f798e7fab56e67e195b4e41bc0f649d405288c2d5"
         }
       ]
+    },
+    {
+      "path": "benchmarks/grn_inference/plotting/input_snapshot/README.md",
+      "bytes": 499,
+      "sha256": "7f2dbead8476a94702e02f31c3a8bc3d12303f49cbee0ffc8fa9de7a781c0b87",
+      "origins": []
     },
     {
       "path": "benchmarks/grn_inference/plotting/input_snapshot/global_high_confidence_macro.csv",
@@ -1401,8 +1407,8 @@
     {
       "path": "experiments/phase_input_ablation/README.md",
       "origins": [],
-      "bytes": 6041,
-      "sha256": "76bd6ccbe1356679f59f96ba72baa96c3d44bbb4e551322c1d3a3827e59a23ab"
+      "bytes": 5983,
+      "sha256": "de24850717dcc47f17e92f0f4549726d8fcdfdac5f20babcc1b9a978447848fb"
     },
     {
       "path": "experiments/phase_input_ablation/checksums.json",
@@ -1689,8 +1695,8 @@
     },
     {
       "path": "figures/README.md",
-      "bytes": 7971,
-      "sha256": "f420c7334171bd3c046bff3a953631367dc23ad8efc3113d42d847782f38f3cc",
+      "bytes": 7932,
+      "sha256": "02413b8b32002e3472bedd203773ec2a3028b9be68b6e6e6a18218f7851981b6",
       "origins": []
     },
     {
@@ -1701,8 +1707,8 @@
     },
     {
       "path": "figures/benchmarks/grn_inference/README.md",
-      "bytes": 1170,
-      "sha256": "28b0965da00328a5aa149b67d46091d5643a782919b1cca9b7821cc4656beb1c",
+      "bytes": 836,
+      "sha256": "eda1fb7be1f83cb6261627219017d7ccb9c93f5f092208e8a1b7cda4dfe20af8",
       "origins": []
     },
     {
@@ -2520,6 +2526,12 @@
           "sha256": "bdd7f031333ce05aefc426bf6c2647fd33e93bb957924b480b78ea98dd0aa2f1"
         }
       ]
+    },
+    {
+      "path": "figures/benchmarks/grn_inference/source_data/README.md",
+      "bytes": 764,
+      "sha256": "c03b3248fb651562bbe2ac1d1bb6996208bccb02f75c052bcc94c629f62daa73",
+      "origins": []
     },
     {
       "path": "figures/benchmarks/grn_inference/source_data/aggregate_metrics.csv",
@@ -3538,8 +3550,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 13577,
-      "sha256": "26544889d8f96f6c565b68e805cd3e61d5bffa840d41f9db6989ad550889ddd5",
+      "bytes": 13533,
+      "sha256": "e672f29518bd61f71118f71e122337bc99d3d6a9cf49e7a91e99c4abefe807d7",
       "origins": []
     },
     {

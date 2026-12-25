@@ -8,7 +8,7 @@ Use inferred phase, concentration, original RNA counts and matching metadata. `c
 
 Keep raw count sums, pooled circular summaries and the neighbor-index record. In the [1,000-cell workflow](../../examples/README.md) we pool within cell type using the inferred circular phase. Cells just before and after midnight can be neighbors.
 
-For a square RNA array, use labeled H5AD or supply the actual orientation (`--rna_orientation cells_by_genes` or `--rna_orientation genes_by_cells`) with an independently recorded per-cell total (`--rna_umi_key rna_target_umi`). Match the IDs and count totals on the same feature set before pooling. Recomputing a total from an ambiguously oriented matrix would repeat the same error. Start with a new output directory and retain the pooling manifest. See the [historical input issue](../../reproduce/benchmarks/grn_inference/README.md).
+For a square RNA array, use labeled H5AD or supply the actual orientation (`--rna_orientation cells_by_genes` or `--rna_orientation genes_by_cells`) and independent per-cell totals from the source metadata (`--rna_umi_key rna_target_umi`). Before pooling, verify cell IDs in order and compare totals over the same gene set. Start with a new output directory and retain the pooling manifest. See [RNA axes and cached observations](../../reproduce/benchmarks/grn_inference/README.md#rna-axes-and-cached-observations).
 
 ## Candidate skeleton
 

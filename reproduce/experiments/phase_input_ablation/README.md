@@ -7,9 +7,8 @@ uses the simulated phase. Every arm retains the original ClockVAE-derived
 neighbors. This comparison isolates the phase supplied to CircaGRN within
 those pools. It does not test three different ways to construct the pools.
 
-We use **corrected cells-by-genes observations** for S10. This matched subset
-is distinct from the [historical Simulation 1 benchmark](../../benchmarks/grn_inference/README.md)
-in Figures 3 and S4. It does not replace those results or compare six methods.
+We use a matched subset for S10. These results cannot replace the
+[six-method comparison in Figures 3 and S4](../../benchmarks/grn_inference/README.md#simulation-1-inputs).
 
 ## Redraw from the public table
 
@@ -67,8 +66,8 @@ diagnostic only.
 ## External inputs and verification
 
 The public table is sufficient for the redraw. Repeating the fits requires
-the exact original simulation inputs and corrected technical-expression
-arrays. We provide [checksums](checksums.json) to verify local copies. These
+the original simulation inputs and the batch-corrected expression arrays
+used for S10. We provide [checksums](checksums.json) to verify local copies. These
 records do not supply the arrays or a download location.
 
 1. For Simulation 1 the source matrix was cells by genes. We verified its
@@ -78,9 +77,9 @@ records do not supply the arrays or a download location.
    batch correction on all 5,000 rows per CT before selecting centers.
 2. [prepare.py](prepare.py) takes a folder with the eight `phase_inputs` files
    and a separate folder containing `<CT>/module_a/technical_corrected_expression.npy`
-   and `<CT>/module_a/gene_names.npy`. Only the recorded corrected caches
-   pass. We use `z_hat_source` from the phase archive, never its historical
-   depth or counts. We check the IDs, neighbor membership, selected indices,
+   and `<CT>/module_a/gene_names.npy`. We verify these files against
+   the registered checksums. We read `z_hat_source` from the phase archive
+   and exclude its counts and depth values. We check the IDs, neighbor membership, selected indices,
    phases and masks before using a prepared unit.
 3. [fit.py](fit.py) is an explicit, single-CT, single-arm CUDA entry point.
    It rechecks the prepared files and skeleton before starting a new fit.

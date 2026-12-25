@@ -1,7 +1,12 @@
 # GRN benchmark figures
 
-The CircaGRN results in Figures 3 and S4 use historical Simulation 1 inputs with transposed RNA axes. See [input provenance](../../../benchmarks/grn_inference/README.md#simulation-1-inputs) and the separate [Figure S10 protocol](../../../experiments/phase_input_ablation/README.md).
+Figures 3 and S4 show the archived Simulation 1 comparison. See
+[CircaGRN input provenance and comparison limits](../../../benchmarks/grn_inference/README.md#simulation-1-inputs)
+before interpreting the scores and ranks. [Figure S10](../../../experiments/phase_input_ablation/README.md)
+addresses a separate phase-input question.
 
-The selected cross-method figures are grouped by [global](global/) and [ZT-resolved](zt_resolved/) evaluation. Their numerical sources are in [source_data](source_data/), and the frozen public evidence is in [evidence](evidence/). The Dictys-only PR PDF and SVG are retained as historical method evidence; the author excluded its PNG from this repository.
+- Browse the [Global](global/) and [ZT-resolved](zt_resolved/) figures or inspect their [source tables](source_data/README.md).
+- Follow the [rendering instructions](../../../benchmarks/grn_inference/plotting/README.md) to redraw the comparisons.
+- Check [original paths and hashes](PUBLIC_FIGURE_INDEX.tsv) and [rendering checks](evidence/). The Dictys-only PR files document a single method.
 
-`PUBLIC_FIGURE_INDEX.tsv` preserves the original figure paths and hashes. Their mapping to the current layout remains in the internal provenance record. Relocation does not change plotted values, figure bytes or the original run identity. The current rendering entry point is [render_comparison.py](../../../benchmarks/grn_inference/plotting/render_comparison.py); see its [instructions](../../../benchmarks/grn_inference/plotting/README.md) and the stated input limitations before regenerating figures.
+[Simulation 2](simulation2/) and [Simulation 3](simulation3/) have separate results.
