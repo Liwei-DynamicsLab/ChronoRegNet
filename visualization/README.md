@@ -23,9 +23,9 @@ Each command takes a mode, a populated CSV and a new output prefix. We write SVG
 | --- | --- | --- | --- |
 | [phase.py](recipes/phase.py) | embedding, scatter, ring, density, cdf | phase.csv | 2, S1–S3 |
 | [profiles.py](recipes/profiles.py) | dispersion, radar, sensitivity | dispersion.csv, radar.csv, sensitivity.csv | 2, 3, S4 |
-| [comparison.py](recipes/comparison.py) | matrix, resources, phase | matrix.csv, resources.csv, phase_inputs.csv | 3, S4, S8–S10 |
-| [dynamics.py](recipes/dynamics.py) | curves, heatmap, network | curves.csv, edges.csv | 4, S5–S7 |
-| [enrichment.py](recipes/enrichment.py) | atlas, scatter | enrichment_atlas.csv, enrichment_scatter.csv | S7 |
+| [comparison.py](recipes/comparison.py) | matrix, resources, phase | matrix.csv, resources.csv, phase_inputs.csv | 3, S4–S7 |
+| [dynamics.py](recipes/dynamics.py) | curves, heatmap, network | curves.csv, edges.csv | 4, S8–S10 |
+| [enrichment.py](recipes/enrichment.py) | atlas, scatter | enrichment_atlas.csv, enrichment_scatter.csv | S10 |
 
 See the [phase guide](recipes/README_phase.md), [comparison guide](recipes/README_comparison.md) and [dynamics guide](recipes/README_dynamics.md) for field names, transformations and options. These templates use the standard ChronoRegNet labels where a semantic distinction is required. Adapt your own column names and units before plotting. The example comparison file names in the guides are descriptive. The shorter template names above specify the same required fields.
 

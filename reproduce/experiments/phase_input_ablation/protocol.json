@@ -57,6 +57,7 @@
     "phase_unit": "radians"
   },
   "figure": {
+    "id": "S7",
     "ct_means": "arithmetic, n=4",
     "bounds": [
       0.59,

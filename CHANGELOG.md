@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Guard square RNA matrices with explicit orientation and independent cell totals. Block reuse of unverified square pooled inputs.
-- Link the [GRN benchmark tables](reproduce/figures/benchmarks/grn_inference/source_data/README.md) and the separate [Figure S10 experiment](reproduce/experiments/phase_input_ablation/README.md).
+- Update Simulation 1 CircaGRN scores in Figures 3 and S4 and recalculate six-method ranks and relative scores. Retain the other methods and original resource measurements. See the [42 paired estimates](reproduce/figures/benchmarks/grn_inference/source_data/score_changes.csv).
+- Follow the [revised manuscript numbering](reproduce/figures/README.md#versions) for Simulations 2 and 3 (S5–S6), the independent [phase experiment](reproduce/experiments/phase_input_ablation/README.md) (S7) and liver analyses (S8–S10).
 - Link calibrated modality results, the four concentration points, liver programs and clock-factor comparisons to their sources.
 - Provide reusable CSV plotting recipes, worked chart views and a panel index through S10.
 - Retire inactive download links while preserving historical file identities. Cite the bioRxiv preprint separately from the software.

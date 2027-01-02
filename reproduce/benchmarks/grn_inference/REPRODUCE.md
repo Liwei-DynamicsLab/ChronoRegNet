@@ -1,6 +1,6 @@
 # Stage2 reproduction routes
 
-Use the [archived tables](../../figures/benchmarks/grn_inference/source_data/README.md) to redraw Figures 3 and S4.
+Use the [current performance tables](../../figures/benchmarks/grn_inference/source_data/README.md) to redraw Figures 3 and S4.
 
 | Route | Entry and inputs | Current boundary |
 |---|---|---|
@@ -9,7 +9,7 @@ Use the [archived tables](../../figures/benchmarks/grn_inference/source_data/REA
 | Repeat full benchmark evaluation | `evaluation/` plus selected method predictions and ground truth | Requires matching local inputs and method-specific environments |
 | Refit a compared method | See the [method guides](methods/) | The repository lacks some original fitting scripts. Full refits also require external inputs and method-specific environments. |
 
-To [render the 20 Global and ZT-resolved figure sets](plotting/README.md), use the six CSVs and color file in [the input snapshot](plotting/input_snapshot/README.md). This step requires no model fitting.
+To [render the 20 Global and ZT-resolved figure sets](plotting/README.md), use the CSVs and color file in [the input snapshot](plotting/input_snapshot/README.md). This step requires no model fitting.
 
 The [evaluation support guide](evaluation/support/README.md) describes the installable core.
 The [evaluation guide](evaluation/README.md) records how the complete versioned evaluation differs

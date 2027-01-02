@@ -19,7 +19,7 @@
   "loss_weights": {"lambda_rna": 1.0, "lambda_reg": 0.3, "lambda_kl": 0.1, "lambda_anch": 0.1, "lambda_unif": 0.0001},
   "checkpoint_selection": {"metric": "val_total_loss_post_kl_warmup", "first_epoch": 31, "use_true_phase": false},
   "calibration": "Fit a sign and global angular offset per fit with training sample ZT only",
-  "score": "Arithmetic mean across initializations of validation circular MAE in hours after calibration",
+  "score": "Arithmetic mean and sample standard deviation (ddof=1) across initializations of validation circular MAE in hours after calibration",
   "source_selection": {"feature_panel": "original_27", "comparison_dropout": 0.1, "shared_rna_only_fit_dropout": 0.0},
   "historical_comparison_sha256": "7666fbbf4cd6c5907407424e2b85cb9bbc01cf047c1c534385845b585c60e992",
   "registered_input_sha256": {

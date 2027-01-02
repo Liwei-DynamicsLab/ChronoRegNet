@@ -1,4 +1,4 @@
-"""Regression tests for RNA axis identity and the separate S10 point-phase protocol."""
+"""Regression tests for RNA axis identity and the separate S7 point-phase protocol."""
 
 import argparse
 import hashlib
@@ -22,11 +22,11 @@ from chronoregnet.circagrn import module_b, prepare_observation, prepare_observa
 from chronoregnet.circagrn.sde_model import optimal_transport_pairs, phase_moments
 
 
-S10 = Path(__file__).resolve().parents[2] / "reproduce/experiments/phase_input_ablation"
+S7 = Path(__file__).resolve().parents[2] / "reproduce/experiments/phase_input_ablation"
 
 
 def script(name):
-    spec = importlib.util.spec_from_file_location(f"s10_{name}", S10 / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(f"s7_{name}", S7 / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -198,13 +198,13 @@ class PhaseAblationTests(unittest.TestCase):
         self.assertFalse(mask[0])
         self.assertTrue(mask[4])
         with self.assertRaisesRegex(ValueError, "stale"):
-            prep.verify(S10 / "source_data.csv", prep.HASHES["corrected_module_a"]["CT1"])
+            prep.verify(S7 / "source_data.csv", prep.HASHES["corrected_module_a"]["CT1"])
 
     def test_figure_grid_and_missingness(self):
         prep = script("prepare")
         with patch.dict(sys.modules, {"prepare": prep}):
             plot = script("plot")
-        source = S10 / "source_data.csv"
+        source = S7 / "source_data.csv"
         prep.verify(source, prep.HASHES["figure_sources"]["source_data.csv"])
         table = pd.read_csv(source, float_precision="round_trip")
         expected = plot.values(table)
@@ -215,6 +215,42 @@ class PhaseAblationTests(unittest.TestCase):
         table.loc[0, "CT3"] = np.nan
         with self.assertRaises(ValueError):
             plot.values(table)
+
+    def test_phase_input_contrasts(self):
+        prep = script("prepare")
+        with patch.dict(sys.modules, {"prepare": prep}):
+            plot = script("plot")
+        self.assertEqual(plot.SPEC["id"], "S7")
+        self.assertEqual(plot.ARMS, ("Direct ZT", "ClockVAE", "True phase"))
+        self.assertEqual(plot.SPEC["scopes"], ["Global", "ZT-resolved"])
+        bars = plot.values(pd.read_csv(S7 / "source_data.csv", float_precision="round_trip"))
+        direct, inferred, true = np.moveaxis(bars, -1, 0)
+        self.assertTrue((inferred[:3] > direct[:3]).all())
+        self.assertTrue((true[3:] < inferred[3:]).all())
+        self.assertTrue((inferred[3:] < direct[3:]).all())
+        reduction = 100 * (1 - inferred[3] / direct[3])
+        np.testing.assert_array_equal(reduction.round(1), [[57.8, 41.4, 23.5], [12.5, 26.7, 15.1]])
+
+    def test_phase_table_verifier_detects_swapped_ct_values(self):
+        prep = script("prepare")
+        with patch.dict(sys.modules, {"prepare": prep}):
+            plot = script("plot")
+            with patch.dict(sys.modules, {"plot": plot}):
+                verifier = script("verify_summaries")
+        data = pd.read_csv(S7 / "source_data.csv", float_precision="round_trip")
+        keys = ["arm", "registered_scope", "sparsity"]
+        raw = data.rename(columns={"scope": "registered_scope", "density": "sparsity"})
+        raw["arm"] = raw.arm.str.lower().str.replace(" ", "_")
+        with tempfile.TemporaryDirectory() as tmp, patch.object(verifier, "verify"):
+            raw.pivot(index=keys, columns="metric", values="macro").to_csv(
+                Path(tmp) / "phase_macro_fixed_density.csv")
+            rows = raw.melt(id_vars=keys + ["metric"], value_vars=prep.PROTOCOL["ct_order"],
+                            var_name="cell_type")
+            rows.pivot(index=keys + ["cell_type"], columns="metric", values="value").to_csv(
+                Path(tmp) / "phase_fixed_density.csv")
+            verifier.check_tables(Path(tmp), data)
+            with self.assertRaisesRegex(ValueError, "differs from phase_fixed_density.csv"):
+                verifier.check_tables(Path(tmp), data.rename(columns={"CT1": "CT2", "CT2": "CT1"}))
 
     def test_fit_adapter_only_uses_verified_point_inputs(self):
         prep = script("prepare")

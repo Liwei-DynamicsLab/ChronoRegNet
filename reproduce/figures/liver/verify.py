@@ -33,6 +33,14 @@ def curves(edges):
 
 
 def check_curves():
+    density = read("phase_density")
+    cohorts = density[["cell_type", "ZT_group", "n_cells"]].drop_duplicates()
+    counts = cohorts.pivot(index="cell_type", columns="ZT_group", values="n_cells")
+    check(set(counts.columns) == {"ZT02", "ZT06", "ZT10", "ZT14", "ZT18", "ZT22"} and
+          counts.ge(31).all().all(), "Incomplete sampling ZT coverage")
+    check(counts.sum(axis=1).to_dict() == {"Hep.PV": 11545, "Hep.CV": 4857, "Endothelial": 2015,
+                                          "Fibroblasts": 964, "Kupffer cells": 955},
+          "Nuclear counts differ from Figures 4, S8 and S9")
     features = read("programs")
     check(len(features) == 60 and features.groupby(["cell_type", "tf_subgroup"]).size().eq(6).all(),
           "Expected six TFs per mode and cell type")
@@ -59,6 +67,9 @@ def check_curves():
     atlas = read("atlas_targets")
     pv = atlas[atlas.present_PV].sort_values("display_row")
     np.testing.assert_array_equal(pv.display_row, np.arange(1, 833))
+    first = curves(pv.head(1))[0]
+    check(pv.target.iloc[0] == "Dusp16" and first[6 * 4] > 0 > first[10 * 4],
+          "Expected a positive-to-negative change for Klf10 to Dusp16 in Figure 4H")
     np.testing.assert_allclose(programs.extrema(pv).peak_hour, pv.order_phase_h, atol=1e-10)
     np.testing.assert_allclose(np.abs(pv.mesor) + np.hypot(pv.cosine, pv.sine), pv.cycle_max_abs)
     net = read("layout_arrows").merge(read("network_edges"), on=["edge_index", "tf", "target"],

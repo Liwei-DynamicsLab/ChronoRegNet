@@ -10,7 +10,7 @@ python recipes/comparison.py resources inputs/resource_summary.csv plots/resourc
 
 ## Phase inputs
 
-Use the [Figure S10 table](../../reproduce/experiments/phase_input_ablation/source_data.csv) or a CSV with the same header. Each combination of `scope`, `density`, `metric`, and `arm` needs exactly one row. The two scopes are `Global` and `ZT-resolved`. Supply three selection fractions such as 0.005, 0.01 and 0.02. The arm order is Direct ZT, ClockVAE, True phase. The reader checks that `display` is `macro` times `multiplier`. Recovery metrics use 100 to convert fractions to percentages. Weight errors use 1. A shared scale within each metric allows comparison across scopes. Full ranking metrics are excluded.
+Use the [Figure S7 table](../../reproduce/experiments/phase_input_ablation/source_data.csv) or a CSV with the same header. Each combination of `scope`, `density`, `metric`, and `arm` needs exactly one row. The two scopes are `Global` and `ZT-resolved`. Supply three selection fractions such as 0.005, 0.01 and 0.02. The arm order is Direct ZT, ClockVAE, True phase. The reader checks that `display` is `macro` times `multiplier`. Recovery metrics use 100 to convert fractions to percentages. Weight errors use 1. A shared scale within each metric allows comparison across scopes. Full ranking metrics are excluded.
 
 ## Performance matrix
 

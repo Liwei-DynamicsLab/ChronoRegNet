@@ -45,6 +45,11 @@ def validate_table(table):
         raise ValueError("Raw scores differ from the historical comparison")
 
 
+def summarize(table):
+    errors = table.groupby("arm").calibrated_mae_h
+    return pd.DataFrame({"mean_h": errors.mean(), "sample_sd_h": errors.std(ddof=1)})
+
+
 def verify_predictions(table, directory):
     """Recompute all metrics from optional archived predictions, never the saved errors."""
     inputs = ROOT / "inputs"
@@ -82,9 +87,10 @@ def main():
     if args.predictions:
         verify_predictions(table, args.predictions)
         print("Recomputed training-ZT calibration and validation errors for nine fits.")
-    means = table.groupby("arm").calibrated_mae_h.mean()
+    summary = summarize(table)
+    means = summary.mean_h
     for arm in PROTOCOL["arms"]:
-        print(f"{arm}  {means[arm]:.3f} h")
+        print(f"{arm}  {means[arm]:.3f} +/- {summary.sample_sd_h[arm]:.3f} h (mean +/- sample SD)")
     for baseline in ("rna_only", "rna_atac_concat"):
         reduction = 1 - means["rna_atac_poe"] / means[baseline]
         print(f"PoE reduction relative to {baseline}  {reduction:.1%}")

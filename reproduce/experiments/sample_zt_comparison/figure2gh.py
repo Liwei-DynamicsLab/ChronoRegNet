@@ -67,7 +67,7 @@ def draw(table, output):
             g.plot(arm_data.kappa_bio, arm_data.mae_h, label=label, **line)
             if arm != "zt_only":
                 h.plot(arm_data.kappa_bio, arm_data.delta_mae_h, **line)
-        for axis, letter, title in ((g, "g", "Phase recovery"), (h, "h", "Relative MAE")):
+        for axis, letter, title in ((g, "G", "Phase recovery"), (h, "H", "Relative MAE")):
             axis.set_xticks(list(CONCENTRATIONS.values()))
             axis.set_xlabel(r"Biological concentration ($\kappa_{\mathrm{bio}}$)")
             axis.set_title(title, fontsize=10, weight="bold")

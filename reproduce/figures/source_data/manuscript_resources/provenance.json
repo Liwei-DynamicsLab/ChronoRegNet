@@ -1,11 +1,11 @@
 {
   "scope": "Selected manuscript resource measurements and their source identities; raw-trace reconstruction is recorded separately from summary-table verification.",
   "selected_panels": [
-    "Figure S4c",
-    "Figure S8c",
-    "Figure S8d",
-    "Figure S9c",
-    "Figure S9d"
+    "Figure S4C",
+    "Figure S5C",
+    "Figure S5D",
+    "Figure S6C",
+    "Figure S6D"
   ],
   "rows": 84,
   "normalization": "Local source paths replaced by stable source IDs. Numerical fields are unchanged. The GPU supplement acquisition description was corrected after author clarification; original source hashes are retained.",
@@ -88,7 +88,7 @@
     },
     "measurement_record_map.csv": {
       "bytes": 6556,
-      "sha256": "004cedfa85cb467d2af4dd42536b2168d432b2958e30cab7757cce72d2d2853d"
+      "sha256": "459e60a37166208ebe773652e88d9947a5f3f11631ce0d11e83a347ce2ba32ce"
     }
   },
   "limitations": [
@@ -251,7 +251,7 @@
     "file": "measurement_record_map.csv",
     "records": 18,
     "selected_value_matches": 18,
-    "scope": "Four Figure S4c records and fourteen Figure S8/S9 records.",
+    "scope": "Four Figure S4C records and fourteen Figure S5C–D and S6C–D records.",
     "raw_trace_recalculation_complete": false
   },
   "historical_artwork": [
@@ -272,8 +272,8 @@
       "embedded_artwork_byte_identity": true
     }
   ],
-  "historical_artwork_note": "Earlier supporting document only. These file identities do not represent the current layout.",
-  "current_artwork": [
+  "historical_artwork_note": "The two earlier sets of image hashes use the former S8 and S9 numbering. They correspond to S5 and S6 in the revised manuscript.",
+  "previous_artwork": [
     {
       "figure": "Figure S8",
       "document_member": "word/media/image10.png",
@@ -285,6 +285,26 @@
       "document_member": "word/media/image11.png",
       "sha256": "f822f6acbe602dc32f166fd9194126eb07cf33038fd4561cc8053d7fbb5481ba",
       "bytes": 906005
+    }
+  ],
+  "current_artwork": [
+    {
+      "figure": "Figure S4",
+      "width": 2103,
+      "height": 2705,
+      "rgb_pixel_sha256": "637378c7ea8deb37b84b4d7c45c9580cdbc9c98e0ae6a94226a3987f67225a93"
+    },
+    {
+      "figure": "Figure S5",
+      "width": 2103,
+      "height": 2709,
+      "rgb_pixel_sha256": "c2994562a2c1509101ee09975de376731c1d572956fdd921aa0fb176e3818b65"
+    },
+    {
+      "figure": "Figure S6",
+      "width": 2103,
+      "height": 2709,
+      "rgb_pixel_sha256": "9eb351b8bc9e35a7e3d2c45fae3a33c573c25512e5d8ed25d144be8760cf6d48"
     }
   ]
 }

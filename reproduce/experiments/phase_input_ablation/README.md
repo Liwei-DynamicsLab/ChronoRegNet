@@ -1,4 +1,4 @@
-# Figure S10 · How phase input affects network inference
+# Figure S7 · How phase input affects network inference
 
 We hold the pooled RNA, cell types, candidate edges and center cells fixed.
 We change only the phase assigned to each pool. Direct ZT uses the sample
@@ -7,27 +7,30 @@ uses the simulated phase. Every arm retains the original ClockVAE-derived
 neighbors. This comparison isolates the phase supplied to CircaGRN within
 those pools. It does not test three different ways to construct the pools.
 
-We use a matched subset for S10. These results cannot replace the
-[six-method comparison in Figures 3 and S4](../../benchmarks/grn_inference/README.md#comparison-files).
+For S7, we fit each of the three phase inputs separately in four cell types
+(CTs), giving 12 fits on a matched subset of Simulation 1. The
+[six-method comparison in Figures 3 and S4](../../benchmarks/grn_inference/README.md#comparison-files)
+uses the full cohort.
 
 ## Redraw from the public table
 
 With ChronoRegNet installed, run from the repository root into a new folder.
 
 ```sh
-python reproduce/experiments/phase_input_ablation/plot.py --output results/figure_s10
+python reproduce/experiments/phase_input_ablation/plot.py --output results/figure_s7
 ```
 
-The [table](source_data.csv) records each of the 108 plotted values and its
-four CT contributions. The script verifies the table checksum, completeness,
-cell-type means, scale and range before writing `figure_s10.png` (300 dpi),
-`figure_s10.svg` and `figure_s10.pdf`. This is a redraw from the recorded
+The [table](source_data.csv) records all 432 cell-type values (`CT1`–`CT4`),
+their 108 equal-weight means (`macro`) and the resulting bar heights
+(`display`). The script verifies the table checksum, completeness,
+cell-type means, scale and range before writing `figure_s7.png` (300 dpi),
+`figure_s7.svg` and `figure_s7.pdf`. This is a redraw from the recorded
 numbers. Font metrics and layout may differ from the submitted artwork.
 
 | Panels | Quantity | Plotted value |
 | --- | --- | --- |
-| a–c | Precision, recall and F0.1 | CT mean × 100, in percent |
-| d–f | MAE, MedAE and RMSE | CT mean of the conditional edge-weight error |
+| A–C | Precision, recall and F0.1 | CT mean × 100, in percent |
+| D–F | MAE, MedAE and RMSE | CT mean of the conditional edge-weight error |
 
 At each density (0.5%, 1%, 2%) we rank the 381,380 candidate edges per CT
 by continuous-cycle RMS for Global selection or by absolute weight separately
@@ -35,8 +38,15 @@ at ZT 0, 4, 8, 12, 16 and 20 for ZT-resolved selection. We use the native
 Fourier coefficients. ZT-resolved F0.1 combines the CT's mean precision and
 mean recall across ZTs. Errors use target-wise L1-normalized absolute weights
 on selected ground-truth hits. We then average each quantity equally across
-CT1–CT4. The four CTs come from one simulation. S10 reports fixed densities
+CT1–CT4. The four CTs come from one simulation. S7 reports fixed densities
 only and makes no full-ranking or resource comparisons.
+
+At each density we compute the relative reduction in mean absolute error as
+`100 × (1 − ClockVAE MAE / Direct ZT MAE)` using the two CT means. Across
+the three densities, these reductions range from 23.5% to 57.8% for Global
+selection and from 12.5% to 26.7% for ZT-resolved selection. Each fit can
+recover a different set of true edges, so the errors describe weights on
+that fit's recovered edges.
 
 ## Matched cohort and model settings
 
@@ -67,7 +77,7 @@ diagnostic only.
 
 The public table is sufficient for the redraw. Repeating the fits requires
 the original simulation inputs and the batch-corrected expression arrays
-used for S10. We provide [checksums](checksums.json) to verify local copies. These
+used for S7. We provide [checksums](checksums.json) to verify local copies. These
 records do not supply the arrays or a download location.
 
 1. For Simulation 1 the source matrix was cells by genes. We verified its
@@ -88,8 +98,8 @@ records do not supply the arrays or a download location.
    tutorial inputs cannot substitute for these files.
 
 ```sh
-python reproduce/experiments/phase_input_ablation/prepare.py --inputs inputs/phase --corrected inputs/corrected --output results/s10_prepared
-python reproduce/experiments/phase_input_ablation/fit.py --prepared results/s10_prepared --skeleton inputs/skeleton_integrated.npz --output results/s10_fits --ct CT1 --arm clockvae
+python reproduce/experiments/phase_input_ablation/prepare.py --inputs inputs/phase --corrected inputs/corrected --output results/s7_prepared
+python reproduce/experiments/phase_input_ablation/fit.py --prepared results/s7_prepared --skeleton inputs/skeleton_integrated.npz --output results/s7_fits --ct CT1 --arm clockvae
 ```
 
 The [fixed-density evaluator](../../benchmarks/grn_inference/evaluation/support/README.md)
@@ -106,5 +116,8 @@ point the verifier at a directory containing
 python reproduce/experiments/phase_input_ablation/verify_summaries.py results/fixed_density
 ```
 
-The verifier checks 432 CT entries and all 108 displayed bars. It reads
-existing summaries and runs no training or prediction.
+The verifier checks 432 CT entries and all 108 displayed bars. If you also
+have the original `phase_fixed_density.csv` and `phase_macro_fixed_density.csv`,
+append `--tables` followed by their directory to check both file hashes and
+compare each CT value and mean with the public table. Neither check runs
+training or prediction.

@@ -1,13 +1,18 @@
 # Benchmark figure reproduction
 
 [render_comparison.py](render_comparison.py) redraws the six-method Global
-and ZT-resolved comparisons from [six CSVs and a color file](input_snapshot/README.md)
+and ZT-resolved comparisons from [numerical tables and method colors](input_snapshot/README.md)
 without fitting or evaluating a model. [comparison_style.py](comparison_style.py)
 defines the matrix, radar and sensitivity plots. The two JSON files here
 specify the palette and method order.
 
-The reviewed implementation reproduces all 20 selected comparison PNGs pixel for pixel
-and all 14 quantitative source tables exactly in the tested environment.
+We generate 20 figure sets, including additional GT-hit summaries. For the exact
+manuscript layout, open [Figure 3](../../../figures/benchmarks/grn_inference/figure_3.png)
+or [Figure S4](../../../figures/benchmarks/grn_inference/figure_s4.png).
+The renderer exports the 252 manuscript entries in `plot_matrix.csv` and
+80,724 coordinates in `global_panel_coordinates.csv`. We checked the values
+against the manuscript sources at absolute tolerance 1e−12. The separate
+plots use probabilities where the manuscript labels percentages.
 The Dictys per-CT PR figure is not generated or required by this entry point.
 New outputs use PNG (300 dpi, white background), editable SVG and PDF.
 
@@ -36,7 +41,7 @@ Render the bundled source tables to a new directory:
 ```
 
 Choose a new output directory; existing output directories are refused.
-A clean plotting environment remains a separate release check.
+We also checked table replay with NumPy 2.2.6, pandas 2.3.3 and Matplotlib 3.10.8. Font and library versions can affect rendered pixels.
 `test_comparison.py` checks incomplete and duplicate CT records,
 missing PR endpoints, invalid values, ties and error direction.
 

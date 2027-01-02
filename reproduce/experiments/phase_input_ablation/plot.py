@@ -1,4 +1,4 @@
-"""Verify Figure S10 and redraw the six fixed-density panels without a model fit."""
+"""Verify Figure S7 and redraw the six fixed-density panels without a model fit."""
 
 import argparse
 import json
@@ -27,17 +27,17 @@ def values(table):
         raise ValueError("Expected 108 unique combinations of panel, scope, density and arm")
     data = data.loc[grid]
     if not np.isfinite(data[PROTOCOL["ct_order"] + ["macro", "display"]]).all().all():
-        raise ValueError("S10 contains a missing or nonfinite value")
+        raise ValueError("S7 contains a missing or nonfinite value")
     expected = data[PROTOCOL["ct_order"]].to_numpy().mean(axis=1)
     scale = np.repeat([100, 100, 100, 1, 1, 1], 18)
     if (not np.array_equal(data.metric, np.repeat(list(SPEC["panel_metrics"].values()), 18))
             or not np.array_equal(data.multiplier, scale)
             or not np.allclose(data.macro, expected, atol=1e-11, rtol=0)
             or not np.allclose(data.display, scale * data.macro, atol=1e-12, rtol=0)):
-        raise ValueError("S10 metric, CT average or plotted scale differs from the protocol")
+        raise ValueError("S7 metric, CT average or plotted scale differs from the protocol")
     heights = data.display.to_numpy().reshape(6, 2, 3, 3)
     if (heights < 0).any() or (heights >= np.array(SPEC["bounds"])[:, None, None, None]).any():
-        raise ValueError("S10 values outside the plotted range")
+        raise ValueError("S7 values outside the plotted range")
     return heights
 
 
@@ -68,7 +68,7 @@ def draw(heights):
                     ax.set_ylabel(scope)
                 if not j:
                     ax.set_title(label, fontsize=11, weight="bold", pad=6)
-                    ax.text(-.23, 1.08, panel, transform=ax.transAxes, fontsize=12, weight="bold")
+                    ax.text(-.23, 1.08, panel.upper(), transform=ax.transAxes, fontsize=12, weight="bold")
         return fig
 
 
@@ -82,7 +82,7 @@ def main():
     fig = draw(heights)
     args.output.mkdir(parents=True, exist_ok=False)
     for ext in ("png", "svg", "pdf"):
-        fig.savefig(args.output / f"figure_s10.{ext}", dpi=300, facecolor="white")
+        fig.savefig(args.output / f"figure_{SPEC['id'].lower()}.{ext}", dpi=300, facecolor="white")
     plt.close(fig)
 
 

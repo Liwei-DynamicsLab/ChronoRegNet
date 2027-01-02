@@ -20,7 +20,7 @@ python -m pytest --import-mode=prepend tests reproduce
 ## Before comparing results
 
 - Record the Git commit, input checksums, ordered cell and feature IDs, random seeds and environment. Start with an empty output directory when changing the input orientation or model settings.
-- Figures 3 and S4 use [archived CircaGRN scores](../reproduce/manifest.json#L58-L60). [Figure S10](../reproduce/experiments/phase_input_ablation/README.md) tests phase inputs on a matched subset.
+- For Figures 3 and S4, use the [current Simulation 1 scores](../reproduce/figures/benchmarks/grn_inference/source_data/README.md) and distinguish them from the original resource measurements. [Figure S7](../reproduce/experiments/phase_input_ablation/README.md) tests phase inputs on a matched subset.
 - Distinguish the [calibrated modality comparison](../reproduce/experiments/modality_ablation/README.md) from the uncalibrated records. For [sampling ZT](../reproduce/experiments/sample_zt_comparison/README.md) distinguish the four manuscript points from the wider scan.
 - Read the [resource notes](../reproduce/figures/source_data/manuscript_resources/README.md) before interpreting runtime or memory. CPU-only GPU entries are unavailable. We exclude missing values from numerical comparisons.
 - The [manifest](../reproduce/manifest.json) preserves earlier verification results with their original scope, including checks of archives that have since been withdrawn. See [current data availability](data_availability.md).

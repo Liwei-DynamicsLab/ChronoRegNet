@@ -1,6 +1,6 @@
 # Manuscript resource measurements
 
-We retain the numerical resource inputs used in Figure S4c and Figures S8c–d and S9c–d. We record the earlier artwork and current embedded images separately in [provenance.json](provenance.json). The two document versions have different image hashes.
+We retain the original measurements for Figures S4C, S5C–D and S6C–D. Earlier versions labeled the last two figures S8 and S9. The [source record](provenance.json) distinguishes the earlier files from the current RGB image checksums. The updated CircaGRN performance scores do not change measured resource costs.
 
 | File | Contents |
 | --- | --- |

@@ -49,6 +49,12 @@ class BindingTests(unittest.TestCase):
                                   "Mfold": [2., 1., 1.], "pval": [.1, None, .5]})
         self.assertEqual(klf10.match_network(df.target, reference), (3, 2, {"one", "two"}, {"one"}))
 
+    def test_atlas_union_and_pv_heatmap_use_different_sets(self):
+        atlas = pd.DataFrame({"target": ["both", "pv", "cv", "neither"],
+                              "present_PV": [True, True, False, False],
+                              "present_CV": [True, False, True, False]})
+        self.assertEqual(klf10.atlas_counts(atlas), (4, 3, 2))
+
     def test_duplicate_atlas_target_rejected(self):
         with self.assertRaisesRegex(ValueError, "one row"):
             klf10.atlas_counts(pd.DataFrame({"target": ["Gene", "GENE"]}))

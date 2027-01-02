@@ -10,7 +10,9 @@ We share the ChronoRegNet source code, analysis scripts, numerical figure tables
 | Generate simulations | [Baseline preparation](../reproduce/simulation/baseline/README.md) and [simulation protocols](../reproduce/simulation/README.md) | Prepare the scMultiSim background and matching design, reference and candidate files. A new background requires new downstream identities. |
 | Repeat the historical fits | [Reproduction guide](../reproduce/README.md) | Exact inputs, splits, native implementations and compatible environments. Reusing a fitted model also requires its weights. |
 
-We do not mirror raw sequencing files, complete training matrices or the study checkpoints. The code and summary tables alone cannot reproduce every historical fit. See the [archived GRN tables](../reproduce/figures/benchmarks/grn_inference/source_data/README.md) for Figures 3 and S4.
+We provide [numerical sources for Figures 3 and S4](../reproduce/figures/benchmarks/grn_inference/source_data/README.md). These tables support plotting and metric checks. Repeating every fit also requires the full inputs.
+
+For peer review, the corresponding authors can provide the full simulation matrices and trained model checkpoints. We plan to deposit the simulation data, essential checkpoints and study code version in Zenodo before publication. No Zenodo download is available here yet. We do not mirror raw sequencing data.
 
 ## Historical archives
 

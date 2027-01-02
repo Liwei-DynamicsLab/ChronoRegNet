@@ -70,12 +70,98 @@ def validate_inputs(ep, ranks, pct, curves):
     if not (np.isfinite(values).all() and (values >= 0).all() and (values <= 1).all()):
         raise ValueError('PR values must be finite probabilities')
     counts = curves.n_selected.to_numpy(dtype=float)
-    if not (np.isfinite(counts).all() and (counts >= 0).all() and (counts == np.floor(counts)).all()):
-        raise ValueError('Selection counts must be nonnegative integers')
+    if not (np.isfinite(counts).all() and (counts >= 1).all() and (counts <= 7628).all() and (counts == np.floor(counts)).all()):
+        raise ValueError('Selection counts must be integers from 1 to 7628')
     for method in METHODS:
         for _, fraction, _ in DENSITIES:
             if not ((curves.method == method) & (curves.n_selected == math.ceil(fraction * 381380))).any():
                 raise ValueError(f'Missing PR endpoint: {method}, {fraction}')
+
+
+def check_circagrn(ep, ranks, zt, curves, full, pr):
+    """Check the CT summaries against the individual time points and PR counts."""
+    if len(curves) != len(METHODS) * 7628 or curves.groupby('method').n_selected.nunique().ne(7628).any():
+        raise ValueError('Expected all 7,628 PR points per method, including each endpoint')
+    fields = list(RANK_FIELDS)
+    by_zt = full.loc[full.ZT.notna()]
+    global_rows = full.loc[full.ZT.isna()]
+    require_rows(global_rows, ('cell_type',), product(CTS), fields)
+    require_rows(by_zt, ('cell_type', 'ZT'), product(CTS, range(0, 24, 4)), fields)
+    if not full.method.eq('CircaGRN').all() or not (
+            global_rows.scope.eq('Global').all() and by_zt.scope.eq('ZT-resolved').all()):
+        raise ValueError('Unexpected method or scope in CircaGRN ranking table')
+    if not full.training_seed.eq(full.cell_type.map(dict(zip(CTS, range(2026, 2030))))).all():
+        raise ValueError('Unexpected CT seed')
+    def check(a, b):
+        np.testing.assert_allclose(a, b, rtol=1e-12, atol=1e-14)
+    check(global_rows.set_index('cell_type').sort_index()[fields],
+          ranks.loc[ranks.method == 'CircaGRN'].set_index('cell_type').sort_index()[['ap', 'paupr', 'max_f0_1']])
+    check(by_zt.groupby('cell_type')[fields].mean(),
+          zt.loc[zt.public_method == 'CircaGRN'].set_index('cell_type').sort_index()[fields])
+    require_rows(pr, ('cell_type', 'n_selected'), product(CTS, range(1, 7629)),
+                 ('tp', 'eligible', 'precision', 'recall'))
+    check(pr.eligible, pr.cell_type.map(global_rows.set_index('cell_type').n_gt_edges))
+    check(pr.tp / pr.n_selected, pr.precision)
+    check(pr.tp / pr.eligible, pr.recall)
+    macro = curves.loc[curves.method == 'CircaGRN'].set_index('n_selected').sort_index()
+    check(macro.index, np.arange(1, 7629))
+    fields = ['precision', 'recall']
+    check(pr.groupby('n_selected')[fields].mean(), macro[fields])
+    for _, fraction, _ in DENSITIES:
+        k = math.ceil(381380 * fraction)
+        end = pr.loc[pr.n_selected == k].sort_values('cell_type')
+        fixed = ep.loc[(ep.method == 'CircaGRN') & (ep.sparsity == fraction)].sort_values('cell_type')
+        check(end[fields + ['tp']], fixed[fields + ['gt_hits']])
+
+
+def aggregate(ep, ranks, zt):
+    """Give each CT equal weight after averaging ranking metrics over ZT within CT."""
+    rows = []
+    for scope, method in product(('global', 'zt_resolved'), METHODS):
+        global_scope = scope == 'global'
+        times = zt.loc[zt.public_method == method]
+        rank_rows = ranks.loc[ranks.method == method] if global_scope else times
+        row = dict(public_method=method, registered_scope=scope, n_cell_types=len(CTS))
+        for field, short in zip(RANK_FIELDS, ('ap', 'paupr', 'max_f0_1')):
+            values = rank_rows[short if global_scope else field]
+            row[style._aggregate_field(field, None)] = values.mean()
+            if short == 'ap':
+                row['population_sd_average_precision_across_ct'] = values.std(ddof=0)
+        for density, fraction, _ in DENSITIES:
+            global_ct = ep.loc[(ep.method == method) & (ep.sparsity == fraction)]
+            for field, short in zip(FIELDS, SHORT):
+                values = global_ct[short] if global_scope else times[f'{field}_{density}']
+                row[style._aggregate_field(field, density)] = values.sum() if short == 'gt_hits' else values.mean()
+                if short == 'gt_hits':
+                    unique = values if global_scope else times[f'n_unique_gt_hit_edges_{density}']
+                    row[f'n_unique_gt_hit_edges_{density}_sum'] = unique.sum()
+                if short == 'mae':
+                    row[f'population_sd_mean_edge_mae_{density}_across_ct'] = values.std(ddof=0)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def global_coordinates(ep, curves):
+    """Report probabilities and the corresponding percentages used in the paper."""
+    for (_, fraction, _), panel in zip(DENSITIES, ('FigureS4d', 'Figure3f', 'FigureS4e')):
+        for method in METHODS:
+            sub = ep.loc[(ep.method == method) & (ep.sparsity == fraction)].set_index('cell_type')
+            for metric in ('precision', 'recall', 'f0_1', 'mae'):
+                values = sub[metric].to_dict()
+                values['equal_CT_mean'] = sub[metric].mean()
+                for ct, raw in values.items():
+                    for name in (('Figure3e',) if metric == 'mae' else ('Figure3e', panel)):
+                        yield dict(panel=name, method=method, cell_type=ct, metric=metric,
+                                   selection_density=fraction, raw_value=raw,
+                                   display_value=raw if metric == 'mae' else 100 * raw,
+                                   display_unit='original weight unit' if metric == 'mae' else '%')
+            segment = curves.loc[(curves.method == method) &
+                                 (curves.n_selected <= math.ceil(381380 * fraction))]
+            for r in segment.itertuples():
+                yield dict(panel=panel + '_curve', method=method, cell_type='equal_CT_mean',
+                           metric='precision', selection_density=fraction, raw_value=r.precision,
+                           display_value=100 * r.precision, display_unit='%',
+                           recall_raw=r.recall, n_selected=r.n_selected)
 
 
 def main():
@@ -87,9 +173,10 @@ def main():
     args = p.parse_args()
     required = [args.palette, args.method_order]
     required.extend(args.inputs / name for name in (
-        'previous_aggregate.csv', 'previous_per_ct.csv', 'global_per_ct.csv',
+        'previous_aggregate.csv', 'zt_per_ct.csv', 'global_per_ct.csv',
         'global_ranking_per_ct.csv', 'global_high_confidence_macro.csv',
-        'previous_radar.csv', 'method_colors.json'))
+        'previous_radar.csv', 'method_colors.json', 'circagrn_full_ranking_per_ct.csv',
+        'circagrn_pr_per_ct.csv'))
     missing = [str(path) for path in required if not path.is_file()]
     if missing:
         raise FileNotFoundError('Required plot inputs are missing: ' + ', '.join(missing))
@@ -114,45 +201,43 @@ def main():
     colors = {m: palette_methods['circaGRN' if m == 'CircaGRN' else m] for m in METHODS}
     inventory = []
     def read(path, target):
-        inventory.append(dict(path=str(path), bytes=path.stat().st_size, sha256=sha(path), copied_to=target))
+        inventory.append(dict(path=path.name, bytes=path.stat().st_size, sha256=sha(path), copied_to=target))
         shutil.copy2(path, inputs / target)
         return pd.read_csv(path)
 
-    agg = read(args.inputs / 'previous_aggregate.csv', 'previous_aggregate.csv')
-    pct = read(args.inputs / 'previous_per_ct.csv', 'previous_per_ct.csv')
+    old_agg = read(args.inputs / 'previous_aggregate.csv', 'previous_aggregate.csv')
+    pct = read(args.inputs / 'zt_per_ct.csv', 'zt_per_ct.csv')
     ep = read(args.inputs / 'global_per_ct.csv', 'global_per_ct.csv')
     ranks = read(args.inputs / 'global_ranking_per_ct.csv', 'global_ranking_per_ct.csv')
     curves = read(args.inputs / 'global_high_confidence_macro.csv', 'global_high_confidence_macro.csv')
     old_radar = read(args.inputs / 'previous_radar.csv', 'previous_radar.csv')
     validate_inputs(ep, ranks, pct, curves)
-    agg = agg.drop(columns=[c for c in agg.columns if c.endswith('_rank')])
-    old_agg = agg.copy()
-    new = dict(public_method='Dictys', registered_scope='global', n_cell_types=4)
-    for density, fraction, label in DENSITIES:
-        for field, short in zip(FIELDS, SHORT):
-            values = ep.loc[(ep.method == 'Dictys') & (ep.sparsity == fraction), short]
-            assert len(values) == 4 and np.isfinite(values).all()
-            key = style._aggregate_field(field, density)
-            new[key] = values.sum() if short == 'gt_hits' else values.mean()
-    for field, short in zip(RANK_FIELDS, ('ap', 'paupr', 'max_f0_1')):
-        new[style._aggregate_field(field, None)] = ranks.loc[ranks.method == 'Dictys', short].mean()
-    agg = pd.concat([agg, pd.DataFrame([new])], ignore_index=True)
-    assert not agg.duplicated(['public_method', 'registered_scope']).any()
-    agg.to_csv(data_dir / 'aggregate_metrics.csv', index=False)
+    full = read(args.inputs / 'circagrn_full_ranking_per_ct.csv', 'circagrn_full_ranking_per_ct.csv')
+    pr = read(args.inputs / 'circagrn_pr_per_ct.csv', 'circagrn_pr_per_ct.csv')
+    check_circagrn(ep, ranks, pct, curves, full, pr)
+    agg = aggregate(ep, ranks, pct)
 
     comparisons = []
-    for density, fraction, label in DENSITIES:
-        for method in METHODS:
-            if method == 'Dictys':
-                continue
-            old = old_agg.loc[(old_agg.registered_scope == 'global') & (old_agg.public_method == method)].iloc[0]
-            measured = ep.loc[(ep.method == method) & (ep.sparsity == fraction)]
-            for field, short in zip(FIELDS, SHORT):
-                expected = measured[short].sum() if short == 'gt_hits' else measured[short].mean()
-                actual = old[style._aggregate_field(field, density)]
-                assert np.isclose(actual, expected, rtol=1e-12, atol=1e-14), (method, field)
-                comparisons.append(dict(method=method, density=density, metric=field, previous=actual, current=expected))
+    for _, previous in old_agg.loc[old_agg.public_method != 'CircaGRN'].iterrows():
+        method, scope = previous.public_method, previous.registered_scope
+        current = agg.loc[(agg.public_method == method) & (agg.registered_scope == scope)].iloc[0]
+        for density in [d[0] for d in DENSITIES] + [None]:
+            for field in (FIELDS if density else RANK_FIELDS):
+                key = style._aggregate_field(field, density)
+                np.testing.assert_allclose(previous[key], current[key], rtol=1e-12, atol=1e-14)
+                comparisons.append(dict(scope=scope, method=method, density=density or 'threshold_free',
+                                        metric=field, previous=previous[key], current=current[key]))
     pd.DataFrame(comparisons).to_csv(data_dir / 'unchanged_method_checks.csv', index=False)
+
+    # Preserve the exact published comparator decimals after checking their CT means.
+    baseline = old_agg.loc[old_agg.public_method != 'CircaGRN', agg.columns]
+    updated = agg.loc[(agg.public_method == 'CircaGRN') |
+                      ((agg.public_method == 'Dictys') & (agg.registered_scope == 'global'))].copy()
+    # The original Dictys Global export lacks ancillary SD and unique-hit fields.
+    absent = [c for c in updated if c.startswith(('population_sd_', 'n_unique_gt_hit_edges_'))]
+    updated.loc[updated.public_method == 'Dictys', absent] = np.nan
+    agg = pd.concat([updated, baseline], ignore_index=True)
+    agg.to_csv(data_dir / 'aggregate_metrics.csv', index=False)
 
     per_ct = []
     for scope in ('global', 'zt_resolved'):
@@ -169,6 +254,7 @@ def main():
                     per_ct.append(row)
     per_ct = pd.DataFrame(per_ct)
     assert np.isfinite(per_ct[list(FIELDS)].to_numpy()).all()
+    per_ct['n_gt_hit_edges_or_edge_timepoints'] = per_ct['n_gt_hit_edges_or_edge_timepoints'].astype(float)
     per_ct.to_csv(data_dir / 'fixed_density_per_ct.csv', index=False)
     records = agg.to_dict('records')
     exports, reference_rows = [], []
@@ -262,11 +348,24 @@ def main():
 
     pd.DataFrame(reference_rows).to_csv(data_dir / 'circagrn_reference_lines.csv', index=False)
     pd.DataFrame(radar_checks).to_csv(data_dir / 'radar_direction_checks.csv', index=False)
+    matrices = pd.concat([pd.read_csv(data_dir / f'{scope}_performance_matrix.csv',
+                                      float_precision='round_trip')
+                          for scope in ('global', 'zt_resolved')])
+    # The auxiliary GT-hit column is absent from both manuscript matrices.
+    paper = matrices.loc[matrices.metric != 'n_gt_hit_edges_or_edge_timepoints'].rename(columns={
+        'registered_scope': 'scope', 'public_method': 'method', 'endpoint_rank': 'rank',
+        'display_normalized_performance': 'relative_score'})
+    paper[['scope', 'density', 'metric', 'method', 'raw_value', 'higher_is_better',
+           'rank', 'relative_score']].to_csv(data_dir / 'plot_matrix.csv', index=False)
+    coordinates = pd.DataFrame(global_coordinates(ep, curves))
+    coordinates['n_selected'] = coordinates['n_selected'].astype('Int64')
+    coordinates.to_csv(data_dir / 'global_panel_coordinates.csv', index=False)
     new_radar = pd.read_csv(data_dir / 'global_performance_radar.csv')
     valid_old = old_radar.dropna(subset=['raw_value'])
     paired = valid_old.merge(new_radar, on=['public_method', 'density', 'metric'], suffixes=('_previous', '_current'))
     assert len(paired) == 105
-    np.testing.assert_allclose(paired.raw_value_previous, paired.raw_value_current, rtol=1e-12, atol=1e-14)
+    unchanged = paired.loc[paired.public_method != 'CircaGRN']
+    np.testing.assert_allclose(unchanged.raw_value_previous, unchanged.raw_value_current, rtol=1e-12, atol=1e-14)
     paired.to_csv(data_dir / 'radar_previous_current_comparison.csv', index=False)
     pd.DataFrame(inventory).to_csv(data_dir / 'input_inventory.csv', index=False)
     bundle = out / 'visualization'
@@ -278,19 +377,19 @@ def main():
         status='PENDING_VISUAL_REVIEW', device=sys.platform, scope='Frozen-table rendering only; no evaluation or fitting',
         scientific_claim='Six-method Global and ZT-resolved edge recovery and conditional weight fidelity are shown separately.',
         figures=exports, methods=METHODS, simulation_seed=42, independent_seed_count=1,
-        inputs=inventory, palette=dict(path=str(args.palette), sha256=sha(args.palette)),
-        method_palette=dict(path=str(method_palette_path), sha256=sha(method_palette_path)),
+        inputs=inventory, palette=dict(path=args.palette.name, sha256=sha(args.palette)),
+        method_palette=dict(path=method_palette_path.name, sha256=sha(method_palette_path)),
         implementation='Reviewed comparison_style.py; accepted layout and metric definitions retained',
         matrix='Area encodes min-max benefit; color encodes dense rank. CT-summed GT hits retained as in the original matrix.',
         radar='Per metric and density, lower errors map outward via 1 - (x-min)/(max-min); other metrics map outward via (x-min)/(max-min). Six methods share one scale.',
         bars='Equal-weight CT means and all four CT markers; ZT metrics retain their registered within-CT aggregation.',
         reference='Gray dashed line is the CircaGRN CT mean, not a significance threshold.',
         inference_limits=['Weight errors are conditional on recovered true edges.', 'CTs are not independent simulation replicates.', 'No significance test or composite/radar-area score.'],
-        resource_comparison_updated=False, manuscript_ppt_updated=False,
+        resource_comparison_updated=False, circagrn_seeds=dict(zip(CTS, range(2026, 2030))),
         plotting_code_sha256=sha(Path(__file__)), style_sha256=sha(Path(style.__file__)),
-        output_files=[dict(path=str(path.relative_to(out)), bytes=path.stat().st_size, sha256=sha(path)) for path in sorted((out / 'figures').rglob('*')) if path.is_file()]))
+        output_files=[dict(path=path.relative_to(out).as_posix(), bytes=path.stat().st_size, sha256=sha(path)) for path in sorted((out / 'figures').rglob('*')) if path.is_file()]))
     write_json(bundle / 'visual_qa_report.json', dict(technical_status='PASS', manual_review_status='PENDING',
-        old_method_metric_checks=len(comparisons), radar_direction_checks=len(radar_checks), old_radar_raw_values_unchanged=105,
+        old_method_metric_checks=len(comparisons), radar_direction_checks=len(radar_checks), comparator_radar_values_checked=len(unchanged),
         reference_lines=len(reference_rows), png_dpi=300, methods=METHODS))
     (bundle / 'decision.md').write_text('# Visual review\n\nNumeric and direction checks pass. Manual review is pending. Only frozen tables were rendered.\n', encoding='utf-8')
     print(json.dumps(dict(status='TECHNICAL_PASS', figure_sets=len(exports), output=str(out))))

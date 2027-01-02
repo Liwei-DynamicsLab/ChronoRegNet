@@ -23,9 +23,13 @@ class ModalityTests(unittest.TestCase):
         validation = np.load(inputs / "val_idx.npy")
         np.testing.assert_array_equal(np.sort(np.r_[train, validation]), np.arange(20000))
 
-    def test_calibrated_means_and_relative_reductions(self):
+    def test_calibrated_means_sample_sd_and_relative_reductions(self):
         modality.validate_table(self.table)
-        means = self.table.groupby("arm").calibrated_mae_h.mean()
+        summary = modality.summarize(self.table)
+        self.assertEqual(summary.sample_sd_h.round(3).to_dict(), {
+            "rna_only": 0.009, "rna_atac_concat": 0.639, "rna_atac_poe": 0.017,
+        })
+        means = summary.mean_h
         self.assertEqual(means.round(3).to_dict(), {
             "rna_only": 1.119, "rna_atac_concat": 1.047, "rna_atac_poe": 0.833,
         })
@@ -52,6 +56,16 @@ class ModalityTests(unittest.TestCase):
 
 
 class DispersionTests(unittest.TestCase):
+    def test_full_scan_and_exceptions_outside_displayed_points(self):
+        scan = pd.read_csv(dispersion.SOURCES / "metrics.csv")
+        errors = scan.pivot(index="kappa_bio", columns="arm", values="mae_h")
+        self.assertEqual(list(errors.index), [i / 5 for i in range(1, 11)])
+        self.assertTrue(errors[list(dispersion.SERIES)].notna().all().all())
+        self.assertEqual(list(errors.index[errors.selected_78 >= errors.direct_sample_zt]), [0.2])
+        contrast = errors.selected_78 - errors.zt_only
+        self.assertEqual(list(contrast.index[contrast >= 0]), [1.2, 1.4])
+        self.assertEqual(contrast.idxmin(), 1.6)
+
     def test_four_point_selection_and_reference(self):
         rows = dispersion.manuscript_table()
         self.assertEqual(set(rows.kappa_bio), {0.2, 0.8, 1.6, 2.0})

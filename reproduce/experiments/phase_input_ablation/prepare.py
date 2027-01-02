@@ -1,4 +1,4 @@
-"""Reconstruct the matched S10 cohort and subset only verified corrected observations."""
+"""Reconstruct the matched S7 cohort and subset only verified corrected observations."""
 
 import argparse
 import hashlib
@@ -20,7 +20,7 @@ def verify(path, record):
         for block in iter(lambda: stream.read(8 << 20), b""):
             digest.update(block)
     if path.stat().st_size != record["bytes"] or digest.hexdigest() != record["sha256"]:
-        raise ValueError(f"Unverified or stale S10 input: {path.name}")
+        raise ValueError(f"Unverified or stale S7 input: {path.name}")
 
 
 def select_centers(cell_types, sampling_zt):

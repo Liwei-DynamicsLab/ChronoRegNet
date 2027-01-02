@@ -1,9 +1,6 @@
 {
   "method": "circagrn",
-  "results_location": "Submission archive: benchmark/stage2/methods/circagrn/results/",
-  "publication_ready": false,
   "scientific_parameters_changed": false,
-  "code_review": "SELECTED_SOURCES_READ_GUARD_TESTS_PASS",
   "cell_types": [
     "CT1",
     "CT2",
@@ -14,12 +11,28 @@
     "global",
     "zt_resolved"
   ],
-  "source_manifest": "results/campaign_manifest.json",
-  "selection": "CT1 from registered v4; CT2-CT4 from registered v5 continuation",
-  "global_definition": "Fourier coefficient RMS; see unchanged source manifest",
-  "time_resolved_definition": "Evaluate the continuous model at the six registered ZT values",
-  "guard_tests": 4,
-  "formal_training_started": false,
+  "global_definition": "One score per candidate across the cycle using the Fourier RMS",
+  "time_resolved_definition": "Query the same fitted model at ZT0, 4, 8, 12, 16 and 20. Average ranking metrics over ZT within each CT.",
   "full_clean_install": false,
-  "frozen_launcher_portability": "OPEN"
+  "frozen_launcher_portability": "OPEN",
+  "selection": "Simulation 1, epoch 500 for each of the four cell types",
+  "training_seed": {
+    "CT1": 2026,
+    "CT2": 2027,
+    "CT3": 2028,
+    "CT4": 2029
+  },
+  "rna_orientation": "cells_by_genes",
+  "independent_total_column": "rna_target_umi",
+  "cells_per_ct": 5000,
+  "genes": 20000,
+  "candidates_per_ct": 381380,
+  "selected_edges_per_network": {
+    "0.005": 1907,
+    "0.01": 3814,
+    "0.02": 7628
+  },
+  "performance_tables": "../../../../../figures/benchmarks/grn_inference/source_data/",
+  "original_resources_retained": true,
+  "previous_repository_commit": "c69aff42c61d687597ec9852c409a244435756a2"
 }

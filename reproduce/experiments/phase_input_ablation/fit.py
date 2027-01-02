@@ -1,4 +1,4 @@
-"""Explicit single-arm S10 refit for holders of the verified, prepared inputs."""
+"""Explicit single-arm S7 refit for holders of the verified, prepared inputs."""
 
 import argparse
 from pathlib import Path

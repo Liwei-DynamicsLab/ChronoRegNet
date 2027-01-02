@@ -2,17 +2,20 @@
   "schema_version": 2,
   "status": "CODE_FOCUSED_RELEASE_WITH_DOCUMENTED_REPRODUCTION_LIMITS",
   "phase_benchmark": "native_official_zt_calibrated",
-  "grn_benchmark": "historical_simulation1_circagrn_rna_axes_transposed",
+  "grn_benchmark": "simulation1_verified_cells_by_genes_four_ct",
   "biology": "seed_genes_99_random_seed_42_lambda_reg_0.1",
   "final_manuscript_additions": [
-    "S10_phase_input_ablation",
+    "S7_phase_input_ablation",
     "figure2gh_four_concentrations",
     "calibrated_modality_27",
     "liver_0_12_and_12_24",
-    "core_clock_and_klf10"
+    "core_clock_and_klf10",
+    "figure3_s4_circagrn_performance",
+    "S5_S6_simulations_2_and_3",
+    "S8_S9_S10_mouse_liver"
   ],
   "formal_scientific_fits_rerun": false,
-  "selected_scientific_results_replaced": false,
+  "selected_scientific_results_replaced": true,
   "registered_results_independently_recalculated": false,
   "implemented_additions": [
     "simulation2",
@@ -22,7 +25,7 @@
     "modality_ablation"
   ],
   "complete_research_rerun_certified": false,
-  "data_access": "No archive URLs. Five withdrawn attachments and four local-only records. Use GEO GSE288579, the simulation generators and the listed numerical tables.",
+  "data_access": "GEO GSE288579 for public liver data. Full simulation matrices and trained model checkpoints are available from the corresponding authors for peer review. Zenodo deposition is planned before publication.",
   "open_gates": [
     {
       "id": "input_acquisition_and_generation_guidance",
@@ -53,11 +56,6 @@
       "id": "windows_conda_build_wrapper",
       "status": "DOCUMENTED_HOST_LIMITATION",
       "scope": "The earlier package artifact and independent installation passed for its historical source snapshot. Its original Windows build wrapper retained exit 1. The new loader is validated by the current wheel, not that old Conda archive; an updated Conda build or unadapted build-wrapper success is not certified."
-    },
-    {
-      "id": "historical_grn_axis_error",
-      "status": "HISTORICAL_ONLY",
-      "scope": "In Figures 3 and S4, CircaGRN scores and dependent ranks reflect the original run with reversed RNA axes. They cannot establish performance for the corrected pipeline."
     }
   ],
   "distribution_policy": {
@@ -153,5 +151,30 @@
       "scope": "The 16-file modality input archive passed unchanged-input identity, extraction and actual campaign checks. The nine-file scaling base passed identity, extraction, full expression finite-value and structural/axis checks. The optional four phase checkpoints passed documented metadata-only derivation and current-loader inference checks. These local preparations are retained; upload is not scheduled and new formal training or resource measurements were not performed."
     }
   ],
-  "recalculation_scope": "Only the task-specific checks listed in the respective READMEs apply. No claim of a complete independent recalculation."
+  "recalculation_scope": "We cross-checked CT means, full-ranking summaries, ranks, relative scores and plotted coordinates from the supplied evaluation records. This does not certify a new evaluation from raw predictions or training from scratch.",
+  "study_version": {
+    "status": "revised manuscript",
+    "preprint": "https://doi.org/10.64898/2026.12.07.771900",
+    "version_map": "figures/README.md#versions",
+    "previous_repository_commit": "c69aff42c61d687597ec9852c409a244435756a2"
+  },
+  "simulation1_update": {
+    "selection": "benchmarks/grn_inference/methods/circagrn/configs/selection.json",
+    "performance_panels": [
+      "3C",
+      "3D",
+      "3E",
+      "3F",
+      "S4A",
+      "S4B",
+      "S4D",
+      "S4E"
+    ],
+    "scope": "Only CircaGRN performance changed. We recomputed ranks and relative scores across methods. Panels 3G, S4C and S4F retain the original measurements.",
+    "previous_version": "Earlier CircaGRN scores used reversed RNA axes. The current tables use the four previously completed fits with verified cells-by-genes counts. No training was run for this repository update.",
+    "changes": "figures/benchmarks/grn_inference/source_data/score_changes.csv",
+    "paper_scores": "figures/benchmarks/grn_inference/source_data/plot_matrix.csv",
+    "coordinates": "figures/benchmarks/grn_inference/source_data/global_panel_coordinates.csv",
+    "matched_subset": "experiments/phase_input_ablation/README.md"
+  }
 }

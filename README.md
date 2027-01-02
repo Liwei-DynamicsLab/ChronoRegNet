@@ -91,7 +91,13 @@ Select an image to enlarge it or a heading to explore the source tables and plot
 
 ## Paper reproduction and data
 
-We keep the [software](src/chronoregnet/), [study workflows](reproduce/README.md) and [figure sources for Figures 1–4 and S1–S10](reproduce/figures/README.md) separate. The [data guide](docs/data_availability.md) links [mouse liver data at GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288579) and the [simulation generators](reproduce/simulation/README.md). Full training inputs and checkpoints are outside the repository.
+Start with the [figure index](reproduce/figures/README.md) to find a panel, its numerical sources and the steps we can replay from this repository.
+
+- **Phase inference** · [Four displayed concentrations from a ten-level scan](reproduce/experiments/sample_zt_comparison/README.md) and [RNA versus paired inputs](reproduce/experiments/modality_ablation/README.md).
+- **Network inference** · [Figures 3 and S4](reproduce/figures/benchmarks/grn_inference/README.md) compare six methods. [Figure S7](reproduce/experiments/phase_input_ablation/README.md) changes the phase input for CircaGRN on a separate matched subset.
+- **Mouse liver** · [Figure 4 and Figures S8–S10](reproduce/figures/liver/README.md) connect inferred phase with regulatory programs across five cell types.
+
+We provide [analysis scripts](reproduce/README.md), numerical figure tables and environment specifications. The [data guide](docs/data_availability.md) covers [GEO GSE288579](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288579), simulation inputs and access to full matrices and trained models. For differences from the preprint, see the [version guide](reproduce/figures/README.md#versions).
 
 ## Citation, license and feedback
 
